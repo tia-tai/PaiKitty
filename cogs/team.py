@@ -1,0 +1,415 @@
+import discord
+from discord.ext import commands
+from pymongo import MongoClient
+from easy.misc import Misc
+from easy.element import Element
+from easy.comma import Comma
+
+
+class TeamCog(commands.Cog):
+    def __init__(self, bot):
+        self.bot = bot
+
+        self.client = MongoClient("mongodb://localhost:27017")
+        self.playerdb = self.client.paikitty.player
+        self.chardb = self.client.paikitty.characters
+        self.characterdb = self.client.paikitty.character
+        self.weapondb = self.client.paikitty.weapons
+        self.artifactdb = self.client.paikitty.artifact
+        self.misc = Misc()
+        self.element = Element()
+        self.coma = Comma()
+
+    @commands.hybrid_command(name="teams", with_app_command=True)
+    async def teams(self, ctx):
+        user = ctx.author.id
+        query = self.playerdb.find_one({"uid": user})
+
+        if not bool(query):
+            await ctx.send("Use `7start` to began your adventure")
+        else:
+            teams = list(query["team"].keys())
+            embed = discord.Embed(
+                title=f"{ctx.author.display_name}'s Teams",
+                color=discord.Color.gold(),
+                description=f"Your teams are shown below:",
+            )
+            for x in teams:
+                percentage = 0
+                des = ""
+                for y in query["team"][x]:
+                    cquery = self.chardb.find_one({"character": y})
+                    if bool(cquery):
+                        percentage += 1
+                        des += self.element.ele_emo(cquery["element"])
+                embed.add_field(
+                    name=f"**__Team {x}__**",
+                    value=f"{percentage}/4 Full | {des}",
+                    inline=False,
+                )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            embed.set_thumbnail(
+                url="https://images-ext-1.discordapp.net/external/nUzg6CnEriXyHzF2ux1sgnOQFcDwxnetX4SUtQO0Rmw/%3Fsize%3D4096/https/cdn.discordapp.com/avatars/902284084741546014/9104d61c1b0933f0adc6a6a5485ec48d.png?width=624&height=624"
+            )
+            await ctx.send(embed=embed)
+
+    @commands.hybrid_group(
+        name="team",
+        with_app_command=True,
+        pass_context=True,
+        invoke_without_command=True,
+    )
+    async def team(self, ctx):
+        user = ctx.author.id
+        query = self.playerdb.find_one({"uid": user})
+
+        if not bool(query):
+            await ctx.send("Use `7start` to began your adventure")
+        else:
+            team_name = list(query["team"].keys())[query["seteam"] - 1]
+            team = query["team"][team_name]
+
+            embed = discord.Embed(title=f"Team {team_name}", color=discord.Color.gold())
+            hp = 0
+            atk = 0
+            defe = 0
+            spe = 0
+            id = 0
+
+            for x in team:
+                id += 1
+                cquery = self.chardb.find_one({"character": x})
+                if bool(cquery):
+                    query2 = self.characterdb.find_one({"uid": user, "character": x})
+                    level = query2["level"]
+                    con = query2["cons"]
+                    weapon = query2["weapon"]
+                    evo = query2["evo"]
+                    ele = cquery["element"]
+
+                    if weapon == "No Weapon":
+                        watk = 0
+                    else:
+                        wquery = self.weapondb.find_one({"weapon": weapon})
+                        watk = (
+                            wquery["atk"]
+                            + (wquery["atk"] * 0.1 * level)
+                            + (wquery["atk"] * 0.1 * 150 * (evo - 1))
+                        )
+
+                    hp_bonus = 0
+                    atk_percent = 1.0
+                    def_bonus = 0
+                    ele_bonus = 1.0
+                    for artifact in query2["artifact"]:
+                        if artifact == "Empty":
+                            pass
+                        else:
+                            query3 = self.artifactdb.find_one(
+                                {
+                                    "uid": user,
+                                    "artifact": artifact,
+                                    "equip": x,
+                                }
+                            )
+
+                            hp_bonus += query3["hp"]
+                            atk_percent += query3["atk"]
+                            def_bonus += query3["def"]
+
+                            if query3["element"] == ele:
+                                ele_bonus += float(query3["bonus"] / 100)
+
+                    hp += int(
+                        cquery["hp"]
+                        + (cquery["hp"] * 0.1 * level)
+                        + ((cquery["hp"]) * 0.1 * 150 * (evo - 1) + hp_bonus)
+                    )
+                    atk += int(
+                        (
+                            cquery["atk"]
+                            + (cquery["atk"] * 0.1 * level)
+                            + ((cquery["atk"]) * 0.1 * 150 * (evo - 1))
+                            + watk
+                        )
+                        * ele_bonus
+                        * atk_percent
+                    )
+                    defe += int(
+                        cquery["def"]
+                        + (cquery["def"] * 0.1 * level)
+                        + ((cquery["def"]) * 0.1 * 150 * (evo - 1) + def_bonus)
+                    )
+                    spe += int(
+                        cquery["spe"]
+                        + (cquery["spe"] * 0.1 * level)
+                        + ((cquery["spe"]) * 0.1 * 150 * (evo - 1))
+                    )
+
+                    embed.add_field(
+                        name=f"__Position #{id}__",
+                        value=f"C{con} __{self.misc.promo_rank(evo)}__ {x} [Lvl {level}] {self.element.ele_emo(ele)}",
+                        inline=False,
+                    )
+                else:
+                    embed.add_field(
+                        name=f"__Position #{id}__", value=f"Empty", inline=False
+                    )
+
+            embed.add_field(
+                name="__Total Stat__",
+                value=f"**HP:** {self.coma.comma(hp)}\n**ATK:** {self.coma.comma(atk)}\n**DEF:** {self.coma.comma(defe)}\n**SPE:** {self.coma.comma(spe)}\n\n**TOTAL:** {self.coma.comma(hp+atk+defe+spe)}",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            embed.set_thumbnail(
+                url="https://images-ext-1.discordapp.net/external/nUzg6CnEriXyHzF2ux1sgnOQFcDwxnetX4SUtQO0Rmw/%3Fsize%3D4096/https/cdn.discordapp.com/avatars/902284084741546014/9104d61c1b0933f0adc6a6a5485ec48d.png?width=624&height=624"
+            )
+            await ctx.send(embed=embed)
+
+    @team.command(name="select", with_app_command=True)
+    async def select(self, ctx, name: str = None):
+        user = ctx.author.id
+        query = self.playerdb.find_one({"uid": user})
+
+        if not bool(query):
+            await ctx.send("Use `7start` to began your adventure")
+        elif not bool(name):
+            await ctx.send("Use command like `7team select {team name}`")
+        elif name not in query["team"]:
+            await ctx.send(
+                "Team name is invalid, please try again. Team names are case sensitive"
+            )
+        else:
+            selected = list(query["team"].keys()).index(name) + 1
+            self.playerdb.update_one({"uid": user}, {"$set": {"seteam": selected}})
+
+            await ctx.send(f"You've successfully deployed **Team {name}**")
+
+    @team.command(name="view", with_app_command=True)
+    async def view(self, ctx, name: str = None):
+        user = ctx.author.id
+        query = self.playerdb.find_one({"uid": user})
+
+        if not bool(query):
+            await ctx.send("Use `7start` to began your adventure")
+        elif not bool(name):
+            await ctx.send("Use command like `7team view {team name}`")
+        elif name not in query["team"]:
+            await ctx.send(
+                "Team name is invalid, please try again. Team names are case sensitive"
+            )
+        else:
+            team = query["team"][name]
+
+            embed = discord.Embed(title=f"Team {name}", color=discord.Color.gold())
+            hp = 0
+            atk = 0
+            defe = 0
+            spe = 0
+            id = 0
+
+            for x in team:
+                id += 1
+                cquery = self.chardb.find_one({"character": x})
+                if bool(cquery):
+                    query2 = self.characterdb.find_one({"uid": user, "character": x})
+                    level = query2["level"]
+                    con = query2["cons"]
+                    weapon = query2["weapon"]
+                    evo = query2["evo"]
+                    ele = cquery["element"]
+
+                    if weapon == "No Weapon":
+                        watk = 0
+                    else:
+                        wquery = self.weapondb.find_one({"weapon": weapon})
+                        watk = (
+                            wquery["atk"]
+                            + (wquery["atk"] * 0.1 * level)
+                            + (wquery["atk"] * 0.1 * 150 * (evo - 1))
+                        )
+
+                    hp_bonus = 0
+                    atk_percent = 1.0
+                    def_bonus = 0
+                    ele_bonus = 1.0
+                    for artifact in query2["artifact"]:
+                        if artifact == "Empty":
+                            pass
+                        else:
+                            query3 = self.artifactdb.find_one(
+                                {
+                                    "uid": user,
+                                    "artifact": artifact,
+                                    "equip": x,
+                                }
+                            )
+
+                            hp_bonus += query3["hp"]
+                            atk_percent += query3["atk"]
+                            def_bonus += query3["def"]
+
+                            if query3["element"] == ele:
+                                ele_bonus += float(query3["bonus"] / 100)
+
+                    hp += int(
+                        cquery["hp"]
+                        + (cquery["hp"] * 0.1 * level)
+                        + ((cquery["hp"]) * 0.1 * 150 * (evo - 1) + hp_bonus)
+                    )
+                    atk += int(
+                        (
+                            cquery["atk"]
+                            + (cquery["atk"] * 0.1 * level)
+                            + ((cquery["atk"]) * 0.1 * 150 * (evo - 1))
+                            + watk
+                        )
+                        * ele_bonus
+                        * atk_percent
+                    )
+                    defe += int(
+                        cquery["def"]
+                        + (cquery["def"] * 0.1 * level)
+                        + ((cquery["def"]) * 0.1 * 150 * (evo - 1) + def_bonus)
+                    )
+                    spe += int(
+                        cquery["spe"]
+                        + (cquery["spe"] * 0.1 * level)
+                        + ((cquery["spe"]) * 0.1 * 150 * (evo - 1))
+                    )
+
+                    embed.add_field(
+                        name=f"__Position #{id}__",
+                        value=f"C{con} __{self.misc.promo_rank(evo)}__ {x} [Lvl {level}] {self.element.ele_emo(ele)}",
+                        inline=False,
+                    )
+                else:
+                    embed.add_field(
+                        name=f"__Position #{id}__", value=f"Empty", inline=False
+                    )
+
+            embed.add_field(
+                name="__Total Stat__",
+                value=f"**HP:** {self.coma.comma(hp)}\n**ATK:** {self.coma.comma(atk)}\n**DEF:** {self.coma.comma(defe)}\n**SPE:** {self.coma.comma(spe)}\n\n**TOTAL:** {self.coma.comma(hp+atk+defe+spe)}",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            embed.set_thumbnail(
+                url="https://images-ext-1.discordapp.net/external/nUzg6CnEriXyHzF2ux1sgnOQFcDwxnetX4SUtQO0Rmw/%3Fsize%3D4096/https/cdn.discordapp.com/avatars/902284084741546014/9104d61c1b0933f0adc6a6a5485ec48d.png?width=624&height=624"
+            )
+            await ctx.send(embed=embed)
+
+    @team.command(name="rename", with_app_command=True)
+    async def rename(self, ctx, name: str = None, new: str = None):
+        user = ctx.author.id
+        query = self.playerdb.find_one({"uid": user})
+
+        if not bool(query):
+            await ctx.send("Use `7start` to began your adventure")
+        elif not bool(name):
+            await ctx.send("Use command like `7team rename {team name} {new name}`")
+        elif name not in query["team"]:
+            await ctx.send(
+                "Team name is invalid, please try again. Team names are case sensitive"
+            )
+        elif not bool(new):
+            await ctx.send("New name is invalid, please try again.")
+        elif new in query["team"]:
+            await ctx.send(f"Team name, **{new}**, is already in use.")
+        else:
+            for x in query["team"]:
+                if x == name:
+                    self.playerdb.update_one(
+                        {"uid": user}, {"$rename": {f"team.{name}": f"team.{new}"}}
+                    )
+                else:
+                    self.playerdb.update_one(
+                        {"uid": user}, {"$rename": {f"team.{x}": f"team.t"}}
+                    )
+                    self.playerdb.update_one(
+                        {"uid": user}, {"$rename": {"team.t": f"team.{x}"}}
+                    )
+
+            await ctx.send(
+                f"Team {name} has been successfully renamed to **Team {new}**"
+            )
+
+    @team.command(name="add", with_app_command=True)
+    async def add(self, ctx, id: int = 0, name: str = None, pos: int = 0):
+        user = ctx.author.id
+        query = self.playerdb.find_one({"uid": user})
+
+        if not bool(query):
+            await ctx.send("Use `7start` to began your adventure")
+        elif not bool(name):
+            await ctx.send(
+                "Use command like `7team add {character id} {team name} {position}`"
+            )
+        elif name not in query["team"]:
+            await ctx.send(
+                "Team name is invalid, please try again. Team names are case sensitive"
+            )
+        elif id == 0 or id < 0:
+            await ctx.send("Invalid ID, please try again")
+        elif id > len(query["characters"]):
+            await ctx.send("Invalid ID, please try again")
+        elif pos < 1 or pos > 4:
+            await ctx.send("Invalid position. Positions go from 1-4, please try again")
+        else:
+            character = query["characters"][id - 1]
+            if character in query["team"][name]:
+                if query["team"][name].index(character) + 1 == pos:
+                    await ctx.send(f"**{character}** is already on the team")
+                else:
+                    index = query["team"][name].index(character)
+                    self.playerdb.update_one(
+                        {"uid": user}, {"$set": {f"team.{name}.{index}": "Empty"}}
+                    )
+                    self.playerdb.update_one(
+                        {"uid": user}, {"$set": {f"team.{name}.{pos-1}": character}}
+                    )
+
+                    await ctx.send(
+                        f"**{character}** successfully added to **Team {name}** in **Position {pos}**"
+                    )
+            else:
+                self.playerdb.update_one(
+                    {"uid": user}, {"$set": {f"team.{name}.{pos-1}": character}}
+                )
+
+                await ctx.send(
+                    f"**{character}** successfully added to **Team {name}** in **Position {pos}**"
+                )
+
+    @team.command(name="remove", with_app_command=True)
+    async def remove(self, ctx, name: str = None, pos: int = 0):
+        user = ctx.author.id
+        query = self.playerdb.find_one({"uid": user})
+
+        if not bool(query):
+            await ctx.send("Use `7start` to began your adventure")
+        elif not bool(name):
+            await ctx.send("Use command like `7team remove {team name} {position}`")
+        elif name not in query["team"]:
+            await ctx.send(
+                "Team name is invalid, please try again. Team names are case sensitive"
+            )
+        elif pos < 1 or pos > 4:
+            await ctx.send("Invalid position. Positions go from 1-4, please try again")
+        else:
+            self.playerdb.update_one(
+                {"uid": user}, {"$set": {f"team.{name}.{pos-1}": "Empty"}}
+            )
+
+            await ctx.send(
+                f"Successfully emptied **Position {pos}** in **Team {name}**"
+            )
+
+
+async def setup(bot):
+    await bot.add_cog(TeamCog(bot))

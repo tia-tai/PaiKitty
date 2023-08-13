@@ -1,0 +1,127 @@
+import discord
+from discord.ext import commands
+from pymongo import MongoClient
+
+
+class EquipCog(commands.Cog):
+    def __init__(self, bot):
+        self.bot = bot
+
+        self.client = MongoClient("mongodb://localhost:27017")
+        self.playerdb = self.client.paikitty.player
+        self.chardb = self.client.paikitty.characters
+        self.characterdb = self.client.paikitty.character
+        self.bagdb = self.client.paikitty.bag
+
+    @commands.hybrid_command(name="select", with_app_command=True)
+    async def select(self, ctx, id: int = 0):
+        user = ctx.author.id
+        query = self.playerdb.find_one({"uid": user})
+
+        if not bool(query):
+            await ctx.send("Use `7start` to began your adventure")
+        else:
+            if not bool(id):
+                await ctx.send("Use command like `7select {character id}`")
+            else:
+                if len(query["characters"]) < id or id < 0:
+                    await ctx.send("Invalid ID")
+                else:
+                    character_name = query["characters"][id - 1]
+                    self.playerdb.update_one(
+                        {"uid": user}, {"$set": {"selected": character_name}}
+                    )
+
+                    await ctx.send(
+                        f"{ctx.author.display_name}, you have selected **{character_name}** to aid you in defeating foes."
+                    )
+
+    @commands.hybrid_command(name="equip", with_app_command=True)
+    async def equip(self, ctx, character: int = 0, weapon: int = 0):
+        user = ctx.author.id
+        query = self.playerdb.find_one({"uid": user})
+
+        if not bool(query):
+            await ctx.send("Use `7start` to began your adventure")
+        elif character <= 0 or weapon <= 0:
+            await ctx.send("Use command like `7equip {character id} {weapon id}`")
+        else:
+            if len(query["characters"]) < character or len(query["bag"]) < weapon:
+                await ctx.send("Invalid ID")
+            else:
+                character_name = query["characters"][character - 1]
+                weapon_name = query["bag"][weapon - 1]
+                cquery = self.chardb.find_one({"character": character_name})
+                query2 = self.bagdb.find_one({"uid": user, "item": weapon_name})
+
+                if query2["in-use"] == query2["amount"]:
+                    await ctx.send(f"All of your **{weapon_name}** are in use.")
+                else:
+                    wtype = cquery["type"]
+                    if wtype != query2["type"]:
+                        await ctx.send(
+                            f"**{character_name}** can only be equip with **{wtype}** weapons"
+                        )
+                    else:
+                        self.bagdb.update_one(
+                            {"uid": user, "item": weapon_name},
+                            {"$set": {"in-use": query2["in-use"] + 1}},
+                        )
+                        query3 = self.characterdb.find_one(
+                            {"uid": user, "character": character_name}
+                        )
+                        if query3["weapon"] != "No Weapon":
+                            query4 = self.bagdb.find_one(
+                                {"uid": user, "item": query3["weapon"]}
+                            )
+                            self.bagdb.update_one(
+                                {"uid": user, "item": query3["weapon"]},
+                                {"$set": {"in-use": query4["in-use"] - 1}},
+                            )
+
+                        self.characterdb.update_one(
+                            {"uid": user, "character": character_name},
+                            {"$set": {"weapon": weapon_name}},
+                        )
+                        await ctx.send(
+                            f"**{character_name}** is equip with **{weapon_name}**"
+                        )
+
+    @commands.hybrid_command(name="unequip", with_app_command=True)
+    async def unequip(self, ctx, character: int = 0):
+        user = ctx.author.id
+        query = self.playerdb.find_one({"uid": user})
+
+        if not bool(query):
+            await ctx.send("Use `7start` to began your adventure")
+        elif character <= 0:
+            await ctx.send("Use command like `7unequip {character id}`")
+        else:
+            if len(query["characters"]) < character:
+                await ctx.send("Invalid ID")
+            else:
+                character_name = query["characters"][character - 1]
+                query2 = self.characterdb.find_one(
+                    {"uid": user, "character": character_name}
+                )
+                weapon_name = query2["weapon"]
+
+                if weapon_name == "No Weapon":
+                    await ctx.send(f"**{character_name}** has no weapon equipt")
+                else:
+                    query3 = self.bagdb.find_one({"uid": user, "item": weapon_name})
+                    self.bagdb.update_one(
+                        {"uid": user, "item": weapon_name},
+                        {"$set": {"in-use": query3["in-use"] - 1}},
+                    )
+                    self.characterdb.update_one(
+                        {"uid": user, "character": character_name},
+                        {"$set": {"weapon": "No Weapon"}},
+                    )
+                    await ctx.send(
+                        f"**{weapon_name}** has been unequip from **{character_name}**"
+                    )
+
+
+async def setup(bot):
+    await bot.add_cog(EquipCog(bot))

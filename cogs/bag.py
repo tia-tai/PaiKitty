@@ -1,0 +1,125 @@
+import discord
+from discord.ext import commands
+from pymongo import MongoClient
+from easy.interaction import Dex_Buttons
+from easy.autofill import AutoFill
+from easy.sort import Sort
+
+
+class BagCog(commands.Cog):
+    def __init__(self, bot):
+        self.bot = bot
+
+        self.client = MongoClient("mongodb://localhost:27017")
+        self.playerdb = self.client.paikitty.player
+        self.bagdb = self.client.paikitty.bag
+        self.weapondb = self.client.paikitty.weapons
+        self.mess = Sort()
+        self.weapon_types = ["sword", "claymore", "catalyst", "polearm", "bow"]
+
+    @commands.hybrid_group(
+        name="bag",
+        with_app_command=True,
+        pass_context=True,
+        invoke_without_command=True,
+    )
+    async def bag(self, ctx, filter: str = "None"):
+        user = ctx.author.id
+        query = self.playerdb.find_one({"uid": user})
+
+        if not bool(query):
+            await ctx.send("Use `7start` to began your adventure")
+        else:
+            if not bool(query["bag"]):
+                await ctx.send("Your bag is empty")
+            else:
+                filter = filter.lower()
+                if filter not in self.weapon_types:
+                    wquery = self.weapondb.find()
+                else:
+                    wquery = self.weapondb.find({"type": filter})
+
+                weapons = []
+                for x in wquery:
+                    weapons.append(x["weapon"])
+
+                composite_items = [
+                    query["bag"][x : x + 10] for x in range(0, len(query["bag"]), 10)
+                ]
+                pages = []
+                page = 0
+                id = 0
+
+                stuff = {}
+
+                for elements in composite_items:
+                    for element in elements:
+                        id += 1
+                        if element in weapons:
+                            query2 = self.bagdb.find_one({"uid": user, "item": element})
+                            query3 = self.weapondb.find_one({"weapon": element})
+                            amount = query2["amount"]
+                            inuse = query2["in-use"]
+                            itype = query2["type"]
+                            tier = ""
+
+                            for x in range(0, query3["star"]):
+                                tier += "⭐"
+
+                            title = f"ID: {id} | {element} [{itype}]"
+                            des = f"{tier} | Amount: {amount} | {inuse} In-Use"
+
+                            stuff.update({title: des})
+
+                stuffs = list(stuff.keys())
+                composite_embed = [
+                    stuffs[x : x + 10] for x in range(0, len(stuffs), 10)
+                ]
+
+                for items in composite_embed:
+                    page += 1
+                    embed = discord.Embed(
+                        title=f"{ctx.author.display_name}'s Bag",
+                        colour=discord.Colour.gold(),
+                        description="Your items are shown below:",
+                    )
+                    embed.set_author(
+                        name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                    )
+                    for x in items:
+                        embed.add_field(name=x, value=stuff[x], inline=False)
+                    embed.set_footer(text=f"Page {page} of {len(composite_embed)}")
+                    embed.set_thumbnail(
+                        url="https://images-ext-1.discordapp.net/external/nUzg6CnEriXyHzF2ux1sgnOQFcDwxnetX4SUtQO0Rmw/%3Fsize%3D4096/https/cdn.discordapp.com/avatars/902284084741546014/9104d61c1b0933f0adc6a6a5485ec48d.png?width=624&height=624"
+                    )
+                    pages.append(embed)
+
+                dex_buttons = Dex_Buttons()
+                dex_buttons.data = pages
+                dex_buttons.author = ctx.author
+                await dex_buttons.send(ctx)
+
+    @bag.command(name="sort", with_app_command=True)
+    async def sort(self, ctx):
+        user = ctx.author.id
+        query = self.playerdb.find_one({"uid": user})
+
+        if not bool(query):
+            await ctx.send("Use `7start` to began your adventure")
+        else:
+            weapons = query["bag"]
+            new = []
+            tiers = []
+            for x in weapons:
+                new.append(x)
+                query2 = self.weapondb.find_one({"weapon": x})
+                tiers.append(query2["star"])
+
+            new = self.mess.sort(tiers, new)
+            self.playerdb.update_one({"uid": user}, {"$set": {"bag": new}})
+
+            await ctx.send("You bag is not sorted by **Rarity**")
+
+
+async def setup(bot):
+    await bot.add_cog(BagCog(bot))

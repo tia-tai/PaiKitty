@@ -1,0 +1,282 @@
+import discord
+from discord.ext import commands
+from pymongo import MongoClient
+from easy.interaction import Dex_Buttons
+from easy.autofill import AutoFill
+from easy.filter import Filter
+from easy.misc import Misc
+from easy.element import Element
+from easy.sort import Sort
+
+
+class InvCog(commands.Cog):
+    def __init__(self, bot):
+        self.bot = bot
+
+        self.client = MongoClient("mongodb://localhost:27017")
+        self.playerdb = self.client.paikitty.player
+        self.chardb = self.client.paikitty.characters
+        self.characterdb = self.client.paikitty.character
+        self.weapondb = self.client.paikitty.weapons
+        self.artifactdb = self.client.paikitty.artifact
+        self.misc = Misc()
+        self.element = Element()
+        self.mess = Sort()
+
+    @commands.hybrid_group(
+        name="inventory",
+        with_app_command=True,
+        aliases=["inv"],
+        pass_context=True,
+        invoke_without_command=True,
+    )
+    async def inventory(self, ctx, *, filter: str = "None"):
+        user = ctx.author.id
+        query = self.playerdb.find_one({"uid": user})
+
+        if not bool(query):
+            await ctx.send("Use `7start` to began your adventure")
+        else:
+            fil_ele, fil_ability, fil_wtype = Filter().cfilter(filter)
+
+            characters = []
+            for x in query["characters"]:
+                cquery = self.chardb.find_one({"character": x})
+                if cquery["element"] in fil_ele and cquery["ability"] in fil_ability:
+                    if cquery["type"] in fil_wtype:
+                        characters.append(x)
+
+            composite_characters = [
+                characters[x : x + 10] for x in range(0, len(characters), 10)
+            ]
+            pages = []
+            page = 0
+            stuff = {}
+
+            for elements in composite_characters:
+                for element in elements:
+                    cquery = self.chardb.find_one({"character": element})
+                    id = query["characters"].index(element) + 1
+                    query2 = self.characterdb.find_one(
+                        {"uid": user, "character": element}
+                    )
+                    evo = query2["evo"]
+                    cons = query2["cons"]
+                    exp = query2["exp"]
+                    level = query2["level"]
+                    weapon = query2["weapon"]
+                    if exp == 300000:
+                        xp = 5970
+                        xp_needed = 5970
+                    else:
+                        xp = exp - (level**2 * 30)
+                        xp_needed = ((level + 1) ** 2 * 30) - (level**2 * 30)
+                    ele = cquery["element"]
+
+                    title = f"ID: {id} | __{self.misc.promo_rank(evo)}__ {element} {self.element.ele_emo(ele)}"
+                    des = f"C{cons} | {weapon} | Level {level} | {xp} / {xp_needed} EXP"
+
+                    stuff.update({title: des})
+
+            stuffs = list(stuff.keys())
+            composite_embed = [stuffs[x : x + 10] for x in range(0, len(stuffs), 10)]
+
+            for items in composite_embed:
+                page += 1
+                embed = discord.Embed(
+                    title=f"{ctx.author.display_name}'s Inventory",
+                    colour=discord.Colour.gold(),
+                    description="Your characters are shown below:",
+                )
+                embed.set_author(
+                    name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                )
+                for x in items:
+                    embed.add_field(name=x, value=stuff[x], inline=False)
+                embed.set_footer(text=f"Page {page} of {len(composite_embed)}")
+                embed.set_thumbnail(
+                    url="https://images-ext-1.discordapp.net/external/nUzg6CnEriXyHzF2ux1sgnOQFcDwxnetX4SUtQO0Rmw/%3Fsize%3D4096/https/cdn.discordapp.com/avatars/902284084741546014/9104d61c1b0933f0adc6a6a5485ec48d.png?width=624&height=624"
+                )
+                pages.append(embed)
+
+            dex_buttons = Dex_Buttons()
+            dex_buttons.data = pages
+            dex_buttons.author = ctx.author
+            await dex_buttons.send(ctx)
+
+    @inventory.command(name="sort", with_app_command=True)
+    async def sort(self, ctx, category: str = None):
+        user = ctx.author.id
+        query = self.playerdb.find_one({"uid": user})
+
+        if not bool(query):
+            await ctx.send("Use `7start` to began your adventure")
+        elif not bool(category):
+            await ctx.send("Use command like `7inventory sort {Level/Promotion/Tier}`")
+        else:
+            group = category.lower()
+            characters = query["characters"]
+            new = []
+            if "level" == group:
+                levels = []
+                for x in characters:
+                    query2 = self.characterdb.find_one({"uid": user, "character": x})
+                    level = query2["level"]
+                    new.append(x)
+                    levels.append(level)
+                new = self.mess.sort(levels, new)
+                self.playerdb.update_one({"uid": user}, {"$set": {"characters": new}})
+                await ctx.send("Your inventory is now sorted by **Level**")
+            elif "promotion" == group:
+                promos = []
+                for x in characters:
+                    query2 = self.characterdb.find_one({"uid": user, "character": x})
+                    promo = query2["evo"]
+                    new.append(x)
+                    promos.append(promo)
+                new = self.mess.sort(promos, new)
+                self.playerdb.update_one({"uid": user}, {"$set": {"characters": new}})
+                await ctx.send("Your inventory is now sorted by **Promotion Ranking**")
+            elif "tier" == group:
+                tiers = []
+                for x in characters:
+                    cquery = self.chardb.find_one({"character": x})
+                    tiers.append(cquery["star"])
+                    new.append(x)
+                new = self.mess.sort(tiers, new)
+                self.playerdb.update_one({"uid": user}, {"$set": {"characters": new}})
+                await ctx.send("Your inventory is now sorted by **Tier Ranking**")
+            else:
+                await ctx.send(
+                    "The categories that inventory are sort by are level, promotion, or tier"
+                )
+
+    @commands.hybrid_command(name="info", with_app_command=True)
+    async def info(self, ctx, character: int = 0):
+        user = ctx.author.id
+        query = self.playerdb.find_one({"uid": user})
+
+        if not bool(query):
+            await ctx.send("Use `7start` to began your adventure")
+        else:
+            if not bool(character):
+                await ctx.send("Use command like `7info {character ID}`")
+            else:
+                if len(query["characters"]) < character or character < 0:
+                    await ctx.send("Invalid ID")
+                else:
+                    character_name = query["characters"][character - 1]
+                    id = character
+
+                    query2 = self.characterdb.find_one(
+                        {"uid": user, "character": character_name}
+                    )
+                    cquery = self.chardb.find_one({"character": character_name})
+
+                    weapon = query2["weapon"]
+                    evo = query2["evo"]
+                    c = query2["cons"]
+                    exp = query2["exp"]
+                    level = query2["level"]
+
+                    ability = cquery["ability"]
+                    ability_des = self.misc.abil_describe(c, ability)
+                    ele = cquery["element"]
+                    image = cquery["image"]
+                    origin = cquery["origin"]
+
+                    if exp == 300000:
+                        xp = 5970
+                        xp_needed = 5970
+                    else:
+                        xp = exp - (query2["level"] ** 2 * 30)
+                        xp_needed = ((query2["level"] + 1) ** 2 * 30) - (
+                            query2["level"] ** 2 * 30
+                        )
+
+                    stars = ""
+                    for x in range(0, cquery["star"]):
+                        stars += "⭐"
+
+                    if weapon == "No Weapon":
+                        watk = 0
+                    else:
+                        wquery = self.weapondb.find_one({"weapon": weapon})
+                        watk = (
+                            int(wquery["atk"])
+                            + (int(wquery["atk"]) * 0.1 * level)
+                            + (int(wquery["atk"]) * 0.1 * 150 * (evo - 1))
+                        )
+
+                    hp_bonus = 0
+                    atk_percent = 1.0
+                    def_bonus = 0
+                    ele_bonus = 1.0
+                    for artifact in query2["artifact"]:
+                        if artifact == "Empty":
+                            pass
+                        else:
+                            query3 = self.artifactdb.find_one(
+                                {
+                                    "uid": user,
+                                    "artifact": artifact,
+                                    "equip": character_name,
+                                }
+                            )
+
+                            hp_bonus += query3["hp"]
+                            atk_percent += query3["atk"]
+                            def_bonus += query3["def"]
+
+                            if query3["element"] == ele:
+                                ele_bonus += float(query3["bonus"] / 100)
+
+                    hp = (
+                        cquery["hp"]
+                        + (cquery["hp"] * 0.1 * level)
+                        + (cquery["hp"] * 0.1 * 150 * (evo - 1))
+                        + hp_bonus
+                    )
+                    atk = (
+                        (
+                            cquery["atk"]
+                            + (cquery["atk"] * 0.1 * level)
+                            + watk
+                            + (cquery["atk"] * 0.1 * 150 * (evo - 1))
+                        )
+                        * ele_bonus
+                        * atk_percent
+                    )
+                    defe = (
+                        cquery["def"]
+                        + (cquery["def"] * 0.1 * level)
+                        + (cquery["def"] * 0.1 * 150 * (evo - 1))
+                        + def_bonus
+                    )
+                    spe = (
+                        cquery["spe"]
+                        + (cquery["spe"] * 0.1 * level)
+                        + (cquery["spe"] * 0.1 * 150 * (evo - 1))
+                    )
+
+                    embed = discord.Embed(
+                        title=f"__{self.misc.promo_rank(evo)}__ {character_name} | Level {level}",
+                        color=self.element.ele_color(ele),
+                    )
+                    embed.set_author(
+                        name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                    )
+                    embed.add_field(
+                        name=f"{xp} / {xp_needed} EXP",
+                        value=f"**Tier:** {stars}\n**Origin:** {origin}\n**Element:** {ele.title()} {self.element.ele_emo(ele)}\n**HP:** {int(hp)}\n**ATK:** {int(atk)}\n**DEF:** {int(defe)}\n**SPEED:** {int(spe)}\n**Constellation:** {c}\n**Weapon:** {weapon}\n\n**__Ability__**\n**{ability}:** {ability_des}",
+                    )
+                    embed.set_image(url=image)
+                    embed.set_footer(text=f"Character ID: {id}")
+                    embed.set_thumbnail(
+                        url="https://images-ext-1.discordapp.net/external/nUzg6CnEriXyHzF2ux1sgnOQFcDwxnetX4SUtQO0Rmw/%3Fsize%3D4096/https/cdn.discordapp.com/avatars/902284084741546014/9104d61c1b0933f0adc6a6a5485ec48d.png?width=624&height=624"
+                    )
+                    await ctx.send(embed=embed)
+
+
+async def setup(bot):
+    await bot.add_cog(InvCog(bot))

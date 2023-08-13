@@ -1,0 +1,162 @@
+import discord
+from discord.ext import commands
+from easy.comma import Comma
+from pymongo import MongoClient
+import random
+
+
+class SimpleEconCog(commands.Cog):
+    def __init__(self, bot):
+        self.bot = bot
+
+        self.client = MongoClient("mongodb://localhost:27017")
+        self.playerdb = self.client.paikitty.player
+        self.coma = Comma()
+
+    @commands.hybrid_command(name="balance", with_app_command=True, aliases=["bal"])
+    async def balance(self, ctx):
+        user = ctx.author.id
+        query = self.playerdb.find_one({"uid": user})
+
+        if not bool(query):
+            await ctx.send("Use `7start` to began your adventure")
+        else:
+            # Loads all of the player's assets
+            painom = query["painom"]
+            paigem = query["paigem"]
+            wish = query["wish"]
+            lucky = query["lucky"]
+
+            embed = discord.Embed(
+                title=ctx.author.display_name + "'s Balance",
+                color=discord.Color.gold(),
+                description=f"\n**Painom:** {self.coma.comma(painom)}\n**Paigem:** {self.coma.comma(paigem)}\n**Wish:** {self.coma.comma(wish)}\n**Lucky Wish:** {self.coma.comma(lucky)}",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            embed.set_thumbnail(
+                url="https://images-ext-1.discordapp.net/external/nUzg6CnEriXyHzF2ux1sgnOQFcDwxnetX4SUtQO0Rmw/%3Fsize%3D4096/https/cdn.discordapp.com/avatars/902284084741546014/9104d61c1b0933f0adc6a6a5485ec48d.png?width=624&height=624"
+            )
+            await ctx.send(embed=embed)
+
+    @commands.hybrid_command(name="beg", with_app_command=True)
+    async def beg(self, ctx):
+        user = ctx.author.id
+        query = self.playerdb.find_one({"uid": user})
+
+        if not bool(query):
+            await ctx.send("Use `7start` to began your adventure")
+        else:
+            amount = random.randint(0, 200)
+            # Loading painom into the player's balance
+            self.playerdb.update_one(
+                {"uid": user}, {"$set": {"painom": query["painom"] + amount}}
+            )
+
+            await ctx.send(
+                f"**{ctx.author.display_name}**, it seems today was your lucky day. Morax shat **{amount}** painoms into your hands"
+            )
+
+    @commands.hybrid_command(name="give", with_app_command=True)
+    async def give(self, ctx, user: discord.Member = None, amount: int = 0):
+        author = ctx.author.id
+        query = self.playerdb.find_one({"uid": author})
+
+        if not bool(query):
+            await ctx.send("Use `7start` to began your adventure")
+        else:
+            if not bool(user):
+                await ctx.send("Use command like `7give {@user} {amount}`")
+            elif amount <= 0:
+                await ctx.send("Amount must be positive and non-zero")
+            else:
+                userid = user.id
+                query2 = self.playerdb.find_one({"uid": userid})
+
+                if not bool(query2):
+                    await ctx.send(f"User **{user.display_name}** is not registered")
+                else:
+                    if query["painom"] < amount:
+                        await ctx.send("Amount is greater than balance")
+                    else:
+                        # Take Paimon from your balance and give it to the other user
+                        self.playerdb.update_one(
+                            {"uid": author},
+                            {"$set": {"painom": query["painom"] - amount}},
+                        )
+                        self.playerdb.update_one(
+                            {"uid": userid},
+                            {"$set": {"painom": query2["painom"] + amount}},
+                        )
+
+                        await ctx.send(
+                            f"**{user.display_name}** recieved **{amount}** painoms"
+                        )
+                        await user.send(
+                            f"You recieved **{amount}** painoms from **{ctx.author.display_name}**"
+                        )
+
+    @commands.hybrid_command(name="shop", with_app_command=True)
+    async def shop(self, ctx):
+        embed = discord.Embed(
+            title="PaiKitty Shop",
+            color=discord.Color.gold(),
+            description="\n**ID: 1 | Wish:** 160 Painoms\n**ID: 2 | Lucky Wish:** 16000 Painoms",
+        )
+        embed.set_image(
+            url="https://cdn.discordapp.com/attachments/1128005707971711066/1132110226552782938/mJGAGONcia2hXGu2iuvX--1--ndrjd.png"
+        )
+        embed.set_footer(
+            text="Format [id# | item: price] Use command [7buy {id} {amount}] (Shop is limited to wishes ATM)"
+        )
+        await ctx.send(embed=embed)
+
+    @commands.hybrid_command(name="buy", with_app_command=True)
+    async def buy(self, ctx, id: int = 0, amount: int = 1):
+        user = ctx.author.id
+        query = self.playerdb.find_one({"uid": user})
+
+        if not bool(query):
+            await ctx.send("Use `7start` to began your adventure")
+        else:
+            if amount <= 0:
+                await ctx.send("Amount must be positive and non-zero")
+            elif id == 1:
+                if query["painom"] >= 160 * amount:
+                    self.playerdb.update_one(
+                        {"uid": user},
+                        {
+                            "$set": {
+                                "painom": query["painom"] - (amount * 160),
+                                "wish": query["wish"] + amount,
+                            }
+                        },
+                    )
+                    await ctx.send(
+                        f"**Transaction Successful** You bought **{amount} wish** for **{amount*160}** painoms"
+                    )
+                else:
+                    await ctx.send("The price is greater than your balance")
+            elif id == 2:
+                if query["painom"] >= 16000 * amount:
+                    self.playerdb.update_one(
+                        {"uid": user},
+                        {
+                            "$set": {
+                                "painom": query["painom"] - (amount * 16000),
+                                "lucky": query["lucky"] + amount,
+                            }
+                        },
+                    )
+                    await ctx.send(
+                        f"**Transaction Successful** You bought **{amount} lucky wish** for **{amount*16000}** painoms"
+                    )
+                else:
+                    await ctx.send("The price is greater than your balance")
+            else:
+                await ctx.send("Use command like `7buy {id} {amount(Optional)}`")
+
+
+async def setup(bot):
+    await bot.add_cog(SimpleEconCog(bot))

@@ -1,0 +1,1587 @@
+import discord
+from discord.ext import commands
+from pymongo import MongoClient
+from easy.misc import Misc
+from easy.element import Element
+from easy.comma import Comma
+from easy.filter import Filter
+import random
+import datetime
+from bson.timestamp import Timestamp
+import pytz
+import time
+from easy.interaction import TwoPage_Buttons
+from PIL import Image
+import requests
+import os
+import asyncio
+from easy.battle import Battle
+
+
+class RaidCog(commands.Cog):
+    def __init__(self, bot):
+        self.bot = bot
+
+        self.client = MongoClient("mongodb://localhost:27017")
+        self.playerdb = self.client.paikitty.player
+        self.chardb = self.client.paikitty.characters
+        self.characterdb = self.client.paikitty.character
+        self.weapondb = self.client.paikitty.weapons
+        self.artifactdb = self.client.paikitty.artifact
+        self.raiddb = self.client.paikitty.raid
+        self.abildb = self.client.paikitty.ability
+        self.misc = Misc()
+        self.element = Element()
+        self.coma = Comma()
+        self.filter = Filter()
+        self.bat = Battle()
+        self.dif = {
+            1: "easy",
+            2: "hard",
+            3: "impossible",
+            "e": "easy",
+            "h": "hard",
+            "i": "impossible",
+        }
+
+    @commands.hybrid_group(
+        name="raid",
+        with_app_command=True,
+        pass_context=True,
+        invoke_without_command=True,
+        aliases=["rd"],
+    )
+    async def raid(self, ctx):
+        user = ctx.author.id
+        query = self.playerdb.find_one({"uid": user})
+
+        if not bool(query):
+            await ctx.send("Use `7start` to began your adventure")
+        else:
+            raids = query["completed_raids"]
+            embed = discord.Embed(
+                title=f"Raid Log",
+                color=discord.Color.gold(),
+                description=f"**Raids Completed:** {raids} Raids",
+            )
+            await ctx.send(embed=embed)
+
+    @raid.command(name="spawn", with_app_command=True)
+    async def spawn(self, ctx, difficulty: str = "easy"):
+        user = ctx.author.id
+        difficulty = difficulty.lower()
+        query = self.playerdb.find_one({"uid": user})
+
+        if not bool(query):
+            await ctx.send("Use `7start` to began your adventure")
+        elif difficulty not in self.dif.values() and difficulty not in self.dif.keys():
+            await ctx.send("Use command like `7raid spawn {easy, hard, impossible}`")
+        else:
+            if difficulty == "easy" or difficulty == "e":
+                dif_rate = 1
+                level = random.randint(75, 650)
+                difi = "Easy"
+                amount = 6
+            elif difficulty == "hard" or difficulty == "h":
+                dif_rate = 2
+                level = random.randint(650, 1750)
+                difi = "Hard"
+                amount = 14
+            elif difficulty == "impossible" or difficulty == "i":
+                dif_rate = 3
+                level = random.randint(1750, 3000)
+                difi = "Impossible"
+                amount = 36
+
+            bosses = []
+
+            for x in self.chardb.find():
+                bosses.append(x["character"])
+
+            boss = random.choice(bosses)
+
+            id = random.randint(100000, 999999)
+            query2 = self.raiddb.find_one({"id": id})
+
+            while bool(query2) == True:
+                id = random.randint(100000, 999999)
+                query2 = self.raiddb.find_one({"id": id})
+
+            cquery = self.chardb.find_one({"character": boss})
+
+            hp = int(cquery["hp"] + (cquery["hp"] * 0.1 * level))
+            atk = int(cquery["atk"] + (cquery["atk"] * 0.1 * level))
+            defe = int(cquery["def"] + (cquery["def"] * 0.1 * level))
+            spe = int(cquery["spe"] + (cquery["spe"] * 0.1 * level))
+            ele = cquery["element"]
+            image = cquery["image"]
+            ability = cquery["ability"]
+
+            abil_d = self.abildb.find_one({"ability": ability})
+
+            ability_des = abil_d["description"]
+            crystals = ele.title() + " Spirit Crystals"
+            rate = int(0.033 * level)
+
+            timestamp = Timestamp(
+                int(datetime.datetime.now(tz=pytz.timezone("US/Eastern")).timestamp()),
+                1,
+            )
+
+            insert_raid = {
+                "boss": boss,
+                "level": level,
+                "health": hp * 50,
+                "squad": [],
+                "dmg": [],
+                "battles": [],
+                "difficulty": dif_rate,
+                "active": False,
+                "id": id,
+                "started": False,
+                "summoned": timestamp,
+                "public": False,
+            }
+
+            self.raiddb.insert_one(insert_raid)
+
+            embed = discord.Embed(
+                title=f"{boss} [{difi}]", color=self.element.ele_color(ele)
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            embed.add_field(
+                name=f"Level {self.coma.comma(level)}",
+                value=f"**Element:** {ele.title()} {self.element.ele_emo(ele)}\n**HP:** {self.coma.comma(int(hp))}\n**ATK:** {self.coma.comma(int(atk))}\n**DEF:** {self.coma.comma(int(defe))}\n**SPEED:** {self.coma.comma(int(spe))}\n**TOTAL:** {self.coma.comma(int(hp+atk+defe+spe))}\n\n**Ability-**\n**{ability}:** {ability_des}",
+            )
+            embed.add_field(
+                name="Raid Loot",
+                value=f"Guarantee **__2__ {crystals} {self.element.ele_crystal(ele)}**\nUp to **__{amount}__ {crystals} {self.element.ele_crystal(ele)} BONUS** ({rate}% chance)",
+                inline=False,
+            )
+            embed.set_image(url=image)
+            embed.set_footer(text=f"Use 7raid join {id} to join the raid")
+            embed.set_thumbnail(
+                url="https://images-ext-1.discordapp.net/external/nUzg6CnEriXyHzF2ux1sgnOQFcDwxnetX4SUtQO0Rmw/%3Fsize%3D4096/https/cdn.discordapp.com/avatars/902284084741546014/9104d61c1b0933f0adc6a6a5485ec48d.png?width=624&height=624"
+            )
+            await ctx.author.send(embed=embed)
+
+    @raid.command(name="join", with_app_command=True)
+    async def join(self, ctx, id: int = None):
+        user = ctx.author.id
+        query = self.playerdb.find_one({"uid": user})
+
+        if not bool(query):
+            await ctx.send("Use `7start` to began your adventure")
+        elif not bool(id):
+            await ctx.send("Use command like `7raid join {raid ID}`")
+        else:
+            query2 = self.raiddb.find_one({"id": id})
+            if not bool(query2):
+                await ctx.send("Invalid ID, please try again")
+            elif len(query2["squad"]) == 4:
+                await ctx.send("The raid lobby is full")
+            elif query["raid"] != 0:
+                await ctx.send("You are currently in another raid")
+            else:
+                if not query2["active"]:
+                    self.raiddb.update_one({"id": id}, {"$set": {"active": True}})
+                self.raiddb.update_one(
+                    {"id": id},
+                    {"$push": {"squad": ctx.author.id, "dmg": 0, "battles": 0}},
+                )
+                self.playerdb.update_one({"uid": user}, {"$set": {"raid": id}})
+                character = query2["boss"]
+                level = query2["level"]
+
+                await ctx.send(
+                    f"You have successfully joined the **__Level {level} {character}__** raid"
+                )
+
+    @raid.command(name="leave", with_app_command=True)
+    async def leave(self, ctx):
+        user = ctx.author.id
+        query = self.playerdb.find_one({"uid": user})
+
+        if not bool(query):
+            await ctx.send("Use `7start` to began your adventure")
+        elif not bool(query["raid"]):
+            await ctx.send("You are not currently in a raid")
+        else:
+            query2 = self.raiddb.find_one({"id": query["raid"]})
+            if not bool(len(query2["squad"]) - 1):
+                self.raiddb.update_one(
+                    {"id": query["raid"]}, {"$set": {"active": False}}
+                )
+            self.raiddb.update_one(
+                {"id": query["raid"]},
+                {"$pull": {"squad": ctx.author.id, "dmg": 0, "battles": 0}},
+            )
+            self.playerdb.update_one({"uid": user}, {"$set": {"raid": 0}})
+
+            await ctx.send(f"You have successfully left the raid")
+
+    @raid.command(name="view", with_app_command=True)
+    async def view(self, ctx, id: int = None):
+        user = ctx.author.id
+        query = self.playerdb.find_one({"uid": user})
+
+        if not bool(query):
+            await ctx.send("Use `7start` to began your adventure")
+        elif not bool(query["raid"]) and not bool(id):
+            await ctx.send("Use the command like `7raid view {raid id (optional)}`")
+        else:
+            if not bool(id):
+                id = query["raid"]
+            query2 = self.raiddb.find_one({"id": id})
+            if not bool(query2):
+                await ctx.send("Invalid ID, please try again")
+            else:
+                boss = query2["boss"]
+                level = query2["level"]
+                difi = self.dif[query2["difficulty"]]
+                if difi == "easy":
+                    amount = 6
+                elif difi == "hard":
+                    amount = 14
+                elif difi == "impossible":
+                    amount = 36
+
+                cquery = self.chardb.find_one({"character": boss})
+
+                hp = int(cquery["hp"] + (cquery["hp"] * 0.1 * level))
+                atk = int(cquery["atk"] + (cquery["atk"] * 0.1 * level))
+                defe = int(cquery["def"] + (cquery["def"] * 0.1 * level))
+                spe = int(cquery["spe"] + (cquery["spe"] * 0.1 * level))
+                ele = cquery["element"]
+                image = cquery["image"]
+                ability = cquery["ability"]
+
+                abil_d = self.abildb.find_one({"ability": ability})
+
+                ability_des = abil_d["description"]
+                crystals = ele.title() + " Spirit Crystals"
+                rate = int(0.033 * level)
+
+                embed = discord.Embed(
+                    title=f"{boss} [{difi.title()}]", color=self.element.ele_color(ele)
+                )
+                embed.set_author(
+                    name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                )
+                embed.add_field(
+                    name=f"Level {self.coma.comma(level)}",
+                    value=f"**Element:** {ele.title()} {self.element.ele_emo(ele)}\n**HP:** {self.coma.comma(int(hp))}\n**ATK:** {self.coma.comma(int(atk))}\n**DEF:** {self.coma.comma(int(defe))}\n**SPEED:** {self.coma.comma(int(spe))}\n**TOTAL:** {self.coma.comma(int(hp+atk+defe+spe))}\n\n**Ability-**\n**{ability}:** {ability_des}",
+                )
+                embed.add_field(
+                    name="Raid Loot",
+                    value=f"Guarantee **__2__ {crystals} {self.element.ele_crystal(ele)}**\nUp to **__{amount}__ {crystals} {self.element.ele_crystal(ele)} BONUS** ({rate}% chance)",
+                    inline=False,
+                )
+                embed.set_image(url=image)
+                embed.set_footer(text=f"Raid ID: {id}")
+                embed.set_thumbnail(
+                    url="https://images-ext-1.discordapp.net/external/nUzg6CnEriXyHzF2ux1sgnOQFcDwxnetX4SUtQO0Rmw/%3Fsize%3D4096/https/cdn.discordapp.com/avatars/902284084741546014/9104d61c1b0933f0adc6a6a5485ec48d.png?width=624&height=624"
+                )
+                await ctx.send(embed=embed)
+
+    @raid.command(name="public", with_app_command=True, aliases=["pub"])
+    async def public(self, ctx):
+        user = ctx.author.id
+        query = self.playerdb.find_one({"uid": user})
+
+        if not bool(query):
+            await ctx.send("Use `7start` to began your adventure")
+        elif not bool(query["raid"]):
+            await ctx.send("You are not currently in a raid")
+        else:
+            query2 = self.raiddb.find_one({"id": query["raid"]})
+            index = query2["squad"].index(user)
+            if not bool(index):
+                self.raiddb.update_one(
+                    {"id": query["raid"]}, {"$set": {"public": True}}
+                )
+                await ctx.send("The raid is now **Public**")
+            else:
+                await ctx.send("Only the raid leader can make the raid public")
+
+    @raid.command(name="private", with_app_command=True, aliases=["priv"])
+    async def priv(self, ctx):
+        user = ctx.author.id
+        query = self.playerdb.find_one({"uid": user})
+
+        if not bool(query):
+            await ctx.send("Use `7start` to began your adventure")
+        elif not bool(query["raid"]):
+            await ctx.send("You are not currently in a raid")
+        else:
+            query2 = self.raiddb.find_one({"id": query["raid"]})
+            index = query2["squad"].index(user)
+            if not bool(index):
+                self.raiddb.update_one(
+                    {"id": query["raid"]}, {"$set": {"public": False}}
+                )
+                await ctx.send("The raid is now **Private**")
+            else:
+                await ctx.send("Only the raid leader can make the raid private")
+
+    @raid.command(name="parties", with_app_command=True)
+    async def parties(self, ctx, *, filter: str = "None"):
+        user = ctx.author.id
+        query = self.playerdb.find_one({"uid": user})
+
+        if not bool(query):
+            await ctx.send("Use `7start` to began your adventure")
+        else:
+            (
+                fil_characters,
+                fil_element,
+                fil_ability,
+                fil_difficulty,
+            ) = self.filter.raid_filter(filter)
+
+            query2 = self.raiddb.count_documents({"public": True, "started": False})
+
+            if query2 == 0:
+                await ctx.send("There are no raids currently public")
+            else:
+                query3 = self.raiddb.find({"public": True, "started": False})
+                raids = []
+                for raid in query3:
+                    boss = raid["boss"]
+                    cquery = self.chardb.find_one({"character": boss})
+                    difi = self.dif[raid["difficulty"]]
+                    if boss in fil_characters and cquery["element"] in fil_element:
+                        if cquery["ability"] in fil_ability and difi in fil_difficulty:
+                            raids.append(raid["id"])
+
+                composite_raids = [raids[x : x + 10] for x in range(0, len(raids), 10)]
+                pages = []
+                page = 0
+
+                for elements in composite_raids:
+                    stuff = {}
+                    page += 1
+                    for element in elements:
+                        query4 = self.raiddb.find_one({"id": element})
+                        id = element
+                        boss = query4["boss"]
+                        level = query4["level"]
+                        cquery = self.chardb.find_one({"character": boss})
+                        ele = cquery["element"]
+                        dif = self.dif[query4["difficulty"]]
+                        lobby = len(query4["squad"])
+
+                        title = f"{boss} [{dif.title()}] {self.element.ele_emo(ele)}"
+                        des = (
+                            f"Level {self.coma.comma(level)} | ID: {id} | **{lobby}/4**"
+                        )
+
+                        stuff.update({title: des})
+
+                    stuffs = list(stuff.keys())
+
+                    embed = discord.Embed(
+                        title="PaiKitty.Raids",
+                        colour=discord.Colour.gold(),
+                        description="All available raid parties are shown below:",
+                    )
+                    embed.set_author(
+                        name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                    )
+                    for x in stuffs:
+                        embed.add_field(name=x, value=stuff[x], inline=False)
+                    embed.set_footer(text=f"Page {page} of {len(composite_raids)}")
+                    embed.set_thumbnail(
+                        url="https://images-ext-1.discordapp.net/external/nUzg6CnEriXyHzF2ux1sgnOQFcDwxnetX4SUtQO0Rmw/%3Fsize%3D4096/https/cdn.discordapp.com/avatars/902284084741546014/9104d61c1b0933f0adc6a6a5485ec48d.png?width=624&height=624"
+                    )
+                    pages.append(embed)
+
+                dex_buttons = TwoPage_Buttons()
+                dex_buttons.data = pages
+                dex_buttons.author = ctx.author
+                await dex_buttons.send(ctx)
+
+    @raid.command(name="party", with_app_command=True)
+    async def party(self, ctx):
+        user = ctx.author.id
+        query = self.playerdb.find_one({"uid": user})
+
+        if not bool(query):
+            await ctx.send("Use `7start` to began your adventure")
+        elif not bool(query["raid"]):
+            await ctx.send("You are not in a raid currently")
+        else:
+            query2 = self.raiddb.find_one({"id": query["raid"]})
+            boss = query2["boss"]
+            cquery = self.chardb.find_one({"character": boss})
+            level = query2["level"]
+            difi = self.dif[query2["difficulty"]]
+            max_hp = query2["health"]
+            real_hp = int(cquery["hp"] + (cquery["hp"] * 0.1 * level)) * 50
+            squad = query2["squad"]
+            ele = cquery["element"]
+            image = cquery["image"]
+            id = query["raid"]
+            summoned = query2["summoned"].time + 43200
+            timestamp = Timestamp(
+                int(datetime.datetime.now(tz=pytz.timezone("US/Eastern")).timestamp()),
+                1,
+            ).time
+            leftover = summoned - timestamp
+            if leftover < 0:
+                leftover = 0
+            timer = ""
+            if time.strftime("%H", time.gmtime(leftover)) != "00":
+                timer += time.strftime("%Hh ", time.gmtime(leftover))
+            if time.strftime("%M", time.gmtime(leftover)) != "00":
+                timer += time.strftime("%Mm ", time.gmtime(leftover))
+            if time.strftime("%S", time.gmtime(leftover)) != "00":
+                timer += time.strftime("%Ss", time.gmtime(leftover))
+
+            embed = discord.Embed(
+                title=f"{ctx.author.display_name}'s Raid Party",
+                color=self.element.ele_color(ele),
+                description=f"\n**Level {self.coma.comma(level)} {boss} [{difi}]** {self.element.ele_emo(ele)}\n**[{timer} Till End]**\nHealth: {self.coma.comma(max_hp)} / {self.coma.comma(real_hp)}",
+            )
+            for x in squad:
+                index = squad.index(x)
+                person = await self.bot.fetch_user(x)
+                query3 = self.playerdb.find_one({"uid": x})
+                plevel = query3["level"]
+                battle = query2["battles"][index]
+                dmg = query2["dmg"][index]
+                selected = query3["seteam"]
+                team_name = list(query3["team"].keys())
+                team = query3["team"][team_name[selected - 1]]
+                Total_power = 0
+                for y in team:
+                    cquery = self.chardb.find_one({"character": y})
+                    if bool(cquery):
+                        query4 = self.characterdb.find_one({"uid": x, "character": y})
+                        clevel = query4["level"]
+                        weapon = query4["weapon"]
+                        evo = query4["evo"]
+
+                        if weapon == "No Weapon":
+                            watk = 0
+                        else:
+                            wquery = self.weapondb.find_one({"weapon": weapon})
+                            watk = (
+                                wquery["atk"]
+                                + (wquery["atk"] * 0.1 * level)
+                                + (wquery["atk"] * 0.1 * 150 * (evo - 1))
+                            )
+
+                        hp_bonus = 0
+                        atk_percent = 1.0
+                        def_bonus = 0
+                        ele_bonus = 1.0
+                        for artifact in query4["artifact"]:
+                            if artifact == "Empty":
+                                pass
+                            else:
+                                query5 = self.artifactdb.find_one(
+                                    {
+                                        "uid": user,
+                                        "artifact": artifact,
+                                        "equip": y,
+                                    }
+                                )
+
+                                hp_bonus += query5["hp"]
+                                atk_percent += query5["atk"]
+                                def_bonus += query5["def"]
+
+                                if query5["element"] == ele:
+                                    ele_bonus += float(query5["bonus"] / 100)
+
+                        Total_power += int(
+                            cquery["hp"]
+                            + (cquery["hp"] * 0.1 * clevel)
+                            + ((cquery["hp"]) * 0.1 * 150 * (evo - 1))
+                            + hp_bonus
+                        )
+                        Total_power += int(
+                            (
+                                cquery["atk"]
+                                + (cquery["atk"] * 0.1 * clevel)
+                                + ((cquery["atk"]) * 0.1 * 150 * (evo - 1))
+                                + watk
+                            )
+                            * ele_bonus
+                            * atk_percent
+                        )
+                        Total_power += int(
+                            cquery["def"]
+                            + (cquery["def"] * 0.1 * clevel)
+                            + ((cquery["def"]) * 0.1 * 150 * (evo - 1))
+                            + def_bonus
+                        )
+                        Total_power += int(
+                            cquery["spe"]
+                            + (cquery["spe"] * 0.1 * clevel)
+                            + ((cquery["spe"]) * 0.1 * 150 * (evo - 1))
+                        )
+                if not bool(index):
+                    embed.add_field(
+                        name=f"Leader | {person.display_name} | Level {plevel} | Total Power: {self.coma.comma(Total_power)}",
+                        value=f"Total Battles: {battle}\nDamage Dealt: {self.coma.comma(dmg)}",
+                        inline=False,
+                    )
+                else:
+                    embed.add_field(
+                        name=f"Member #{index} | {person.display_name} | Level {plevel} | Total Power: {self.coma.comma(Total_power)}",
+                        value=f"Total Battles: {battle}\nDamage Dealt: {self.coma.comma(dmg)}",
+                        inline=False,
+                    )
+            embed.set_thumbnail(url=image)
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            embed.set_footer(text=f"Raid ID: {id}")
+            await ctx.send(embed=embed)
+
+    @raid.command(name="start", with_app_command=True)
+    async def start(self, ctx):
+        user = ctx.author.id
+        query = self.playerdb.find_one({"uid": user})
+
+        if not bool(query):
+            await ctx.send("Use `7start` to began your adventure")
+        elif not bool(query["raid"]):
+            await ctx.send("You are not in a raid currently")
+        else:
+            query2 = self.raiddb.find_one({"id": query["raid"]})
+            if bool(query2["started"]):
+                await ctx.send("Your raid has already begun")
+            else:
+                team = query2["squad"]
+                if not bool(team.index(ctx.author.id)):
+                    self.raiddb.update_one(
+                        {"id": query["raid"]}, {"$set": {"started": True}}
+                    )
+                    await ctx.send("Raid is starting")
+                    for x in team:
+                        person = await self.bot.fetch_user(x)
+                        await person.send(
+                            "Your raid has been started. Use `7raid battle` to fight the boss."
+                        )
+                else:
+                    await ctx.send(
+                        "You are not the raid leader, you can't start the raid."
+                    )
+
+    @raid.command(name="battle", with_app_command=True, aliases=["bt"])
+    async def battle(self, ctx):
+        user = ctx.author.id
+        query = self.playerdb.find_one({"uid": user})
+
+        if not bool(query):
+            await ctx.send("Use `7start` to began your adventure")
+        elif not bool(query["raid"]):
+            await ctx.send("You aren't in a raid")
+        elif bool(query["in_rdbt"]):
+            await ctx.send(
+                "You are already in a raid battle, only **__1__** raid battle is allowed at any instant"
+            )
+        else:
+            query2 = self.raiddb.find_one({"id": query["raid"]})
+            if not bool(query2["started"]):
+                await ctx.send("The raid has not been started yet.")
+            else:
+                self.playerdb.update_one({"uid": user}, {"$set": {"in_rdbt": True}})
+                round = 0
+
+                selected = query["seteam"]
+                team_name = list(query["team"].keys())[selected - 1]
+                team = query["team"][team_name]
+                if team == ["Empty", "Empty", "Empty", "Empty"]:
+                    await ctx.send("Please set up your team to raid")
+                else:
+                    bossquery = self.chardb.find_one({"character": query2["boss"]})
+                    elements = []
+                    cons = []
+                    abilities = []
+                    hp = 0
+                    atk = 0
+                    defe = 0
+                    speed = 0
+                    lvl = 0
+                    evos = 0
+                    div = 0
+                    image = Image.open(
+                        requests.get(
+                            self.element.ele_background(bossquery["element"]),
+                            stream=True,
+                        ).raw
+                    )
+                    image = image.resize((1000, 700), Image.LANCZOS)
+                    width = 0
+                    height = 0
+                    teampos = 0
+                    real_team = []
+
+                    for y in team:
+                        teampos += 1
+                        cquery = self.chardb.find_one({"character": y})
+                        if y == "Empty":
+                            width += 250
+                            if teampos == 4:
+                                width = 375
+                                height = 350
+                                teampos += 1
+                        elif bool(cquery):
+                            query3 = self.characterdb.find_one(
+                                {"uid": user, "character": y}
+                            )
+                            level = query3["level"]
+                            con = query3["cons"]
+                            weapon = query3["weapon"]
+                            evo = query3["evo"]
+                            if weapon == "No Weapon":
+                                watk = 0
+                            else:
+                                wquery = self.weapondb.find_one({"weapon": weapon})
+                                watk = (
+                                    wquery["atk"]
+                                    + (wquery["atk"] * 0.1 * level)
+                                    + (wquery["atk"] * 0.1 * 150 * (evo - 1))
+                                )
+
+                            hp_bonus = 0
+                            atk_percent = 1.0
+                            def_bonus = 0
+                            ele_bonus = 1.0
+                            for artifact in query3["artifact"]:
+                                if artifact == "Empty":
+                                    pass
+                                else:
+                                    query4 = self.artifactdb.find_one(
+                                        {
+                                            "uid": user,
+                                            "artifact": artifact,
+                                            "equip": y,
+                                        }
+                                    )
+
+                                    hp_bonus += query4["hp"]
+                                    atk_percent += query4["atk"]
+                                    def_bonus += query4["def"]
+
+                                    if query4["element"] == cquery["element"]:
+                                        ele_bonus += float(query3["bonus"] / 100)
+
+                            hp += (
+                                int(
+                                    cquery["hp"]
+                                    + (cquery["hp"] * 0.1 * level)
+                                    + ((cquery["hp"]) * 0.1 * 150 * (evo - 1))
+                                    + hp_bonus
+                                )
+                                * 4
+                            )
+                            atk += int(
+                                (
+                                    cquery["atk"]
+                                    + (cquery["atk"] * 0.1 * level)
+                                    + ((cquery["atk"]) * 0.1 * 150 * (evo - 1))
+                                    + watk
+                                )
+                                * ele_bonus
+                                * atk_percent
+                            )
+                            defe += int(
+                                cquery["def"]
+                                + (cquery["def"] * 0.1 * level)
+                                + ((cquery["def"]) * 0.1 * 150 * (evo - 1))
+                                + def_bonus
+                            )
+                            speed += int(
+                                cquery["spe"]
+                                + (cquery["spe"] * 0.1 * level)
+                                + ((cquery["spe"]) * 0.1 * 150 * (evo - 1))
+                            )
+                            elements.append(cquery["element"])
+                            cons.append(con)
+                            abilities.append(cquery["ability"])
+                            lvl += level
+                            div += 1
+                            real_team.append(y)
+                            evos += evo
+                            img = Image.open(
+                                requests.get(cquery["image"], stream=True).raw
+                            )
+                            img = img.resize((250, 350), Image.LANCZOS)
+                            image.paste(img, (width, height))
+                            width += 250
+                            if teampos == 4:
+                                width = 375
+                                height = 350
+                                teampos += 1
+                    if teampos == 5:
+                        img = Image.open(
+                            requests.get(bossquery["image"], stream=True).raw
+                        )
+                        img = img.resize((250, 350), Image.LANCZOS)
+                        image.paste(img, (width, height))
+
+                    image.save(f"./raidmg/{user}.jpg")
+                    file = discord.File(fp=f"raidmg/{user}.jpg", filename="image.jpg")
+                    channel = self.bot.get_channel(1130292278745890818)
+                    theOne = await channel.send(file=file)
+                    url = theOne.attachments[0].url
+                    os.remove(f"raidmg/{user}.jpg")
+
+                    lvl = int(lvl / div)
+                    evos = int(evos / div)
+
+                    boss = query2["boss"]
+                    boss_level = query2["level"]
+                    boss_element = bossquery["element"]
+                    boss_speed = bossquery["spe"] + (
+                        bossquery["spe"] * 0.1 * boss_level
+                    )
+                    boss_hp = query2["health"]
+
+                    multiplier, boss_multiplier = self.element.team_ele_multiplier(
+                        elements, boss_element
+                    )
+
+                    if speed >= boss_speed:
+                        # You will be Player 1, Enemy will be player 2
+                        p1 = team_name
+                        p1_team = real_team
+                        p1_oghp = hp
+                        p1_hp = p1_oghp
+                        p1_ogatk = atk
+                        p1_multiplier = multiplier
+                        p1_atk = int(p1_ogatk * multiplier)
+                        p1_def = int(defe / 4)
+                        p1_element = elements
+                        p1_evade = 0.05
+                        p1_crit = 0.05
+                        p1_shield = 0
+                        p1_turns = 0
+                        p1_con = cons
+                        p1_level = lvl
+                        p1_evo = evos
+                        p1_abilities = abilities
+
+                        p2 = boss
+                        p2_team = [boss]
+                        p2_oghp = query2["health"]
+                        p2_hp = query2["health"]
+                        p2_ogatk = int(
+                            bossquery["atk"] + (bossquery["atk"] * 0.1 * boss_level)
+                        )
+                        p2_multiplier = boss_multiplier
+                        p2_atk = int(p2_ogatk * boss_multiplier)
+                        p2_def = int(
+                            (bossquery["def"] + (bossquery["def"] * 0.1 * boss_level))
+                            / 4
+                        )
+                        p2_element = [boss_element]
+                        p2_evade = 0.05
+                        p2_crit = 0.05
+                        p2_shield = 0
+                        p2_turns = 0
+                        p2_con = [0]
+                        p2_level = boss_level
+                        p2_evo = 1
+                        p2_abilities = [bossquery["ability"]]
+                    else:
+                        # You will be Player 2, Enemy will be player 1
+                        p2 = team_name
+                        p2_team = real_team
+                        p2_oghp = hp
+                        p2_hp = p2_oghp
+                        p2_ogatk = atk
+                        p2_multiplier = multiplier
+                        p2_atk = int(p2_ogatk * multiplier)
+                        p2_def = int(defe / 4)
+                        p2_element = elements
+                        p2_evade = 0.05
+                        p2_crit = 0.05
+                        p2_shield = 0
+                        p2_turns = 0
+                        p2_con = cons
+                        p2_level = lvl
+                        p2_evo = evos
+                        p2_abilities = abilities
+
+                        p1 = boss
+                        p1_team = [boss]
+                        p1_oghp = query2["health"]
+                        p1_hp = query2["health"]
+                        p1_ogatk = int(
+                            bossquery["atk"] + (bossquery["atk"] * 0.1 * boss_level)
+                        )
+                        p1_multiplier = boss_multiplier
+                        p1_atk = int(p1_ogatk * boss_multiplier)
+                        p1_def = int(
+                            (bossquery["def"] + (bossquery["def"] * 0.1 * boss_level))
+                            / 4
+                        )
+                        p1_element = [boss_element]
+                        p1_evade = 0.05
+                        p1_crit = 0.05
+                        p1_shield = 0
+                        p1_turns = 0
+                        p1_con = [0]
+                        p1_level = boss_level
+                        p1_evo = 1
+                        p1_abilities = [bossquery["ability"]]
+
+                    embed = discord.Embed(
+                        title="The battle has begun!", color=discord.Color.gold()
+                    )
+                    embed.set_author(
+                        name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                    )
+                    message = await ctx.send(embed=embed)
+
+                    # If player's hp reaches <= 0, the battle is over
+                    while p1_hp > 0:
+                        round += 1
+                        statement = ""
+
+                        p1_atk = int(p1_ogatk * p1_multiplier * (200 / (115 + p2_def)))
+                        if random.random() < p1_crit:
+                            crit = 1
+                        else:
+                            crit = 0
+
+                        if random.random() < p1_evade:
+                            evade = 1
+                        else:
+                            evade = 0
+
+                        for character in p1_team:
+                            index = p1_team.index(character)
+                            p1_ability = p1_abilities[index]
+                            p1_cons = p1_con[index]
+                            if p1_ability == "Asclepius\u2019s Blessing":
+                                p1_hp, statement = self.bat.asclepius_blessing(
+                                    round, p1_hp, p1_oghp, p1_cons, p1, statement
+                                )
+
+                            elif p1_ability == "Fervor":
+                                p1_atk, p1_ogatk, p1_hp, statement = self.bat.fervor(
+                                    round,
+                                    p1_atk,
+                                    p1_ogatk,
+                                    p1_cons,
+                                    p1_multiplier,
+                                    p2_def,
+                                    p1_hp,
+                                    p1_oghp,
+                                    p1,
+                                    statement,
+                                )
+
+                            elif p1_ability == "Analytical Eyes":
+                                p1_atk, statement = self.bat.analytical_eyes(
+                                    crit, p1_atk, p1_cons, p1, statement
+                                )
+
+                            elif p1_ability == "Weapon Mastery":
+                                p1_atk, p1_ogatk, statement = self.bat.weapon_mastery(
+                                    round,
+                                    p1_atk,
+                                    p1_ogatk,
+                                    p1_cons,
+                                    p1_multiplier,
+                                    p2_def,
+                                    p1,
+                                    statement,
+                                )
+
+                            elif p1_ability == "Arrow Rain":
+                                (
+                                    p2_shield,
+                                    p2_hp,
+                                    p1_turns,
+                                    statement,
+                                ) = self.bat.arrow_rain(
+                                    round,
+                                    p1_ogatk,
+                                    p1_cons,
+                                    p1_turns,
+                                    p2_shield,
+                                    p2_hp,
+                                    p1,
+                                    p2,
+                                    statement,
+                                )
+
+                            elif p1_ability == "Elemental Shield":
+                                p1_shield, statement = self.bat.elemental_shield(
+                                    round, p1_oghp, p1_shield, p1_cons, p1, statement
+                                )
+
+                            elif p1_ability == "Split Shot":
+                                p1_atk, statement = self.bat.split_shot(
+                                    round, p1_atk, p1, p2, statement
+                                )
+
+                            elif p1_ability == "Crippling Chill":
+                                p2_ogatk, statement = self.bat.crippling_chill(
+                                    round, p1_cons, p2_ogatk, p1, p2, statement
+                                )
+
+                            elif p1_ability == "Archon\u2019s Might":
+                                p2_shield, p2_hp, statement = self.bat.archon_might(
+                                    round,
+                                    p1_oghp,
+                                    p1_cons,
+                                    p2_shield,
+                                    p2_hp,
+                                    p1,
+                                    p2,
+                                    statement,
+                                )
+
+                            elif p1_ability == "Dvalin\u2019s Wings":
+                                p1_evade, statement = self.bat.dvalin_wings(
+                                    round, p1_cons, p1_evade, p1, statement
+                                )
+
+                            elif p1_ability == "Eternity Seeker":
+                                p1_atk, statement = self.bat.eternity_seeker(
+                                    round, p1_atk, p1_ogatk, p1_cons, p1, statement
+                                )
+
+                            elif p1_ability == "Yaksha\u2019s Madness":
+                                p1_ogatk, p1_atk, statement = self.bat.yaksha_madness(
+                                    round,
+                                    p1_atk,
+                                    p1_ogatk,
+                                    p1_cons,
+                                    p1_multiplier,
+                                    p2_def,
+                                    p1,
+                                    statement,
+                                )
+
+                            elif p1_ability == "Adaptive Armor":
+                                (
+                                    p1_element,
+                                    p2_element,
+                                    p1_multiplier,
+                                    p2_multiplier,
+                                    p1_atk,
+                                    statement,
+                                ) = self.bat.team_adaptive_armor(
+                                    round,
+                                    p1_element,
+                                    p2_element,
+                                    p1_multiplier,
+                                    p2_multiplier,
+                                    p1_atk,
+                                    p1_ogatk,
+                                    p2_def,
+                                    p1,
+                                    statement,
+                                )
+
+                            elif p1_ability == "Elemental Strike":
+                                p2_shield, p2_hp, statement = self.bat.elemental_strike(
+                                    round,
+                                    p1_ogatk,
+                                    p1_cons,
+                                    p2_shield,
+                                    p2_hp,
+                                    p1,
+                                    p2,
+                                    statement,
+                                )
+
+                        if bool(evade):
+                            statement = (
+                                statement + f"\n**{p2}** evaded **{p1}'s** attack"
+                            )
+                        elif bool(crit):
+                            if p2_shield >= int(p1_atk * 1.25):
+                                p2_shield -= int(p1_atk * 1.25)
+                            else:
+                                p2_hp -= int(p1_atk * 1.25) - p2_shield
+                                p2_shield = 0
+
+                            for character in p1_team:
+                                index = p1_team.index(character)
+                                p1_ability = p1_abilities[index]
+                                p1_cons = p1_con[index]
+                                if p1_ability == "Ocean\u2019s Pulse":
+                                    p1_hp, statement = self.bat.ocean_pulse_crit(
+                                        round,
+                                        p1_hp,
+                                        p1_oghp,
+                                        p1_cons,
+                                        p1_atk,
+                                        p2_shield,
+                                        p1,
+                                        statement,
+                                    )
+
+                            statement = (
+                                statement
+                                + f"\n**{p1}** deals __{int(p1_atk*1.25)} DMG__ to **{p2}**. **CRITICAL HIT**"
+                            )
+                        else:
+                            if p2_shield >= p1_atk:
+                                p2_shield -= p1_atk
+                            else:
+                                p2_hp -= p1_atk - p2_shield
+                                p2_shield = 0
+
+                            for character in p1_team:
+                                index = p1_team.index(character)
+                                p1_ability = p1_abilities[index]
+                                p1_cons = p1_con[index]
+                                if p1_ability == "Ocean\u2019s Pulse":
+                                    p1_hp, statement = self.bat.ocean_pulse(
+                                        round,
+                                        p1_hp,
+                                        p1_oghp,
+                                        p1_cons,
+                                        p1_atk,
+                                        p2_shield,
+                                        p1,
+                                        statement,
+                                    )
+
+                            statement = (
+                                statement
+                                + f"\n**{p1}** deals __{p1_atk} DMG__ to **{p2}**"
+                            )
+
+                        p1_emoji = ""
+                        p2_emoji = ""
+                        for x in p1_element:
+                            p1_emoji += self.element.ele_emo(x)
+                        for x in p2_element:
+                            p2_emoji += self.element.ele_emo(x)
+
+                        embed = discord.Embed(
+                            title=f"Round {round}",
+                            color=discord.Color.gold(),
+                            description=statement,
+                        )
+                        embed.add_field(
+                            name=f"Level {p1_level} __{self.misc.promo_rank(p1_evo)}__ {p1} {p1_emoji}",
+                            value=f"**HP:** {p1_hp} / {p1_oghp}\n**Shield:** {p1_shield}",
+                        )
+                        embed.add_field(
+                            name=f"Level {p2_level} __{self.misc.promo_rank(p2_evo)}__ {p2} {p2_emoji}",
+                            value=f"**HP:** {p2_hp} / {p2_oghp}\n**Shield:** {p2_shield}",
+                        )
+                        embed.set_image(url=url)
+                        embed.set_author(
+                            name=ctx.author.display_name,
+                            icon_url=ctx.author.display_avatar,
+                        )
+                        await message.edit(embed=embed)
+                        await asyncio.sleep(2)
+                        if round == 21:
+                            if p1 == boss:
+                                p2_hp = 0
+                            else:
+                                p1_hp = 0
+
+                        if p2_hp > 0:
+                            statement = ""
+
+                            p2_atk = int(
+                                p2_ogatk * p2_multiplier * (200 / (115 + p1_def))
+                            )
+                            if random.random() < p2_crit:
+                                crit = 1
+                            else:
+                                crit = 0
+
+                            if random.random() < p2_evade:
+                                evade = 1
+                            else:
+                                evade = 0
+
+                            for character in p2_team:
+                                index = p2_team.index(character)
+                                p2_ability = p2_abilities[index]
+                                p2_cons = p2_con[index]
+
+                                if p2_ability == "Asclepius\u2019s Blessing":
+                                    p2_hp, statement = self.bat.asclepius_blessing(
+                                        round, p2_hp, p2_oghp, p2_cons, p2, statement
+                                    )
+
+                                elif p2_ability == "Fervor":
+                                    (
+                                        p2_atk,
+                                        p2_ogatk,
+                                        p2_hp,
+                                        statement,
+                                    ) = self.bat.fervor(
+                                        round,
+                                        p2_atk,
+                                        p2_ogatk,
+                                        p2_cons,
+                                        p2_multiplier,
+                                        p1_def,
+                                        p2_hp,
+                                        p2_oghp,
+                                        p2,
+                                        statement,
+                                    )
+
+                                elif p2_ability == "Analytical Eyes":
+                                    p2_atk, statement = self.bat.analytical_eyes(
+                                        crit, p2_atk, p2_cons, p2, statement
+                                    )
+
+                                elif p2_ability == "Weapon Mastery":
+                                    (
+                                        p2_atk,
+                                        p2_ogatk,
+                                        statement,
+                                    ) = self.bat.weapon_mastery(
+                                        round,
+                                        p2_atk,
+                                        p2_ogatk,
+                                        p2_cons,
+                                        p2_multiplier,
+                                        p1_def,
+                                        p2,
+                                        statement,
+                                    )
+
+                                elif p2_ability == "Arrow Rain":
+                                    (
+                                        p1_shield,
+                                        p1_hp,
+                                        p2_turns,
+                                        statement,
+                                    ) = self.bat.arrow_rain(
+                                        round,
+                                        p2_ogatk,
+                                        p2_cons,
+                                        p2_turns,
+                                        p1_shield,
+                                        p1_hp,
+                                        p2,
+                                        p1,
+                                        statement,
+                                    )
+
+                                elif p2_ability == "Elemental Shield":
+                                    p2_shield, statement = self.bat.elemental_shield(
+                                        round,
+                                        p2_oghp,
+                                        p2_shield,
+                                        p2_cons,
+                                        p2,
+                                        statement,
+                                    )
+
+                                elif p2_ability == "Split Shot":
+                                    p2_atk, statement = self.bat.split_shot(
+                                        round, p2_atk, p2, p1, statement
+                                    )
+
+                                elif p2_ability == "Crippling Chill":
+                                    p1_ogatk, statement = self.bat.crippling_chill(
+                                        round, p2_cons, p1_ogatk, p2, p1, statement
+                                    )
+
+                                elif p2_ability == "Archon\u2019s Might":
+                                    p1_shield, p1_hp, statement = self.bat.archon_might(
+                                        round,
+                                        p2_oghp,
+                                        p2_cons,
+                                        p1_shield,
+                                        p1_hp,
+                                        p2,
+                                        p1,
+                                        statement,
+                                    )
+
+                                elif p2_ability == "Dvalin\u2019s Wings":
+                                    p2_evade, statement = self.bat.dvalin_wings(
+                                        round, p2_cons, p2_evade, p2, statement
+                                    )
+
+                                elif p2_ability == "Eternity Seeker":
+                                    p2_atk, statement = self.bat.eternity_seeker(
+                                        round, p2_atk, p2_ogatk, p2_cons, p2, statement
+                                    )
+
+                                elif p2_ability == "Yaksha\u2019s Madness":
+                                    (
+                                        p2_ogatk,
+                                        p2_atk,
+                                        statement,
+                                    ) = self.bat.yaksha_madness(
+                                        round,
+                                        p2_atk,
+                                        p2_ogatk,
+                                        p2_cons,
+                                        p2_multiplier,
+                                        p1_def,
+                                        p2,
+                                        statement,
+                                    )
+
+                                elif p2_ability == "Adaptive Armor":
+                                    (
+                                        p2_element,
+                                        p1_element,
+                                        p2_multiplier,
+                                        p1_multiplier,
+                                        p2_atk,
+                                        statement,
+                                    ) = self.bat.team_adaptive_armor(
+                                        round,
+                                        p2_element,
+                                        p1_element,
+                                        p2_multiplier,
+                                        p1_multiplier,
+                                        p2_atk,
+                                        p2_ogatk,
+                                        p1_def,
+                                        p2,
+                                        statement,
+                                    )
+
+                                elif p2_ability == "Elemental Strike":
+                                    (
+                                        p1_shield,
+                                        p1_hp,
+                                        statement,
+                                    ) = self.bat.elemental_strike(
+                                        round,
+                                        p2_ogatk,
+                                        p2_cons,
+                                        p1_shield,
+                                        p1_hp,
+                                        p2,
+                                        p1,
+                                        statement,
+                                    )
+
+                            if bool(evade):
+                                statement = (
+                                    statement + f"\n**{p1}** evaded **{p2}'s** attack"
+                                )
+                            elif bool(crit):
+                                if p1_shield >= int(p2_atk * 1.25):
+                                    p1_shield -= int(p2_atk * 1.25)
+                                else:
+                                    p1_hp -= int(p2_atk * 1.25) - p1_shield
+                                    p1_shield = 0
+
+                                for character in p2_team:
+                                    index = p2_team.index(character)
+                                    p2_ability = p2_abilities[index]
+                                    p2_cons = p2_con[index]
+                                    if p2_ability == "Ocean\u2019s Pulse":
+                                        p2_hp, statement = self.bat.ocean_pulse_crit(
+                                            round,
+                                            p2_hp,
+                                            p2_oghp,
+                                            p2_cons,
+                                            p2_atk,
+                                            p1_shield,
+                                            p2,
+                                            statement,
+                                        )
+
+                                statement = (
+                                    statement
+                                    + f"\n**{p2}** deals __{int(p2_atk*1.25)} DMG__ to **{p1}**. **CRITICAL HIT**"
+                                )
+                            else:
+                                if p1_shield >= p2_atk:
+                                    p1_shield -= p2_atk
+                                else:
+                                    p1_hp -= p2_atk - p1_shield
+                                    p1_shield = 0
+
+                                for character in p2_team:
+                                    index = p2_team.index(character)
+                                    p2_ability = p2_abilities[index]
+                                    p2_cons = p2_con[index]
+                                    if p2_ability == "Ocean\u2019s Pulse":
+                                        p2_hp, statement = self.bat.ocean_pulse(
+                                            round,
+                                            p2_hp,
+                                            p2_oghp,
+                                            p2_cons,
+                                            p2_atk,
+                                            p1_shield,
+                                            p2,
+                                            statement,
+                                        )
+
+                                statement = (
+                                    statement
+                                    + f"\n**{p2}** deals __{p2_atk} DMG__ to **{p1}**"
+                                )
+
+                            p1_emoji = ""
+                            p2_emoji = ""
+                            for x in p1_element:
+                                p1_emoji += self.element.ele_emo(x)
+                            for x in p2_element:
+                                p2_emoji += self.element.ele_emo(x)
+
+                            embed = discord.Embed(
+                                title=f"Round {round}",
+                                color=discord.Color.gold(),
+                                description=statement,
+                            )
+                            embed.add_field(
+                                name=f"Level {p1_level} __{self.misc.promo_rank(p1_evo)}__ {p1} {p1_emoji}",
+                                value=f"**HP:** {p1_hp} / {p1_oghp}\n**Shield:** {p1_shield}",
+                            )
+                            embed.add_field(
+                                name=f"Level {p2_level} __{self.misc.promo_rank(p2_evo)}__ {p2} {p2_emoji}",
+                                value=f"**HP:** {p2_hp} / {p2_oghp}\n**Shield:** {p2_shield}",
+                            )
+                            embed.set_image(url=url)
+                            embed.set_author(
+                                name=ctx.author.display_name,
+                                icon_url=ctx.author.display_avatar,
+                            )
+                            await message.edit(embed=embed)
+                            await asyncio.sleep(2)
+
+                            if round == 21:
+                                if p1 == boss:
+                                    p2_hp = 0
+                                else:
+                                    p1_hp = 0
+                        else:
+                            self.playerdb.update_one(
+                                {"uid": user}, {"$set": {"in_rdbt": False}}
+                            )
+                            query3 = self.raiddb.find_one({"id": query["raid"]})
+                            if p1 == boss:
+                                dmg = int(boss_hp - p1_hp)
+                                self.raiddb.update_one(
+                                    {"id": query["raid"]},
+                                    {"$set": {"health": int(p1_hp)}},
+                                )
+                                index = query3["squad"].index(user)
+                                battles = query3["battles"]
+                                dmgs = query3["dmg"]
+                                for x in range(index + 1):
+                                    if x == index:
+                                        self.raiddb.update_one(
+                                            {"id": query["raid"]},
+                                            {"$set": {f"battles.{x}": battles[x] + 1}},
+                                        )
+                                        self.raiddb.update_one(
+                                            {"id": query["raid"]},
+                                            {"$set": {f"dmg.{x}": dmgs[x] + dmg}},
+                                        )
+                                    else:
+                                        self.raiddb.update_one(
+                                            {"id": query["raid"]},
+                                            {"$set": {f"battles.{x}": battles[x]}},
+                                        )
+                                        self.raiddb.update_one(
+                                            {"id": query["raid"]},
+                                            {"$set": {f"dmg.{x}": dmgs[x]}},
+                                        )
+
+                                await ctx.send(f"You dealed **{dmg} DMG**")
+                                break
+                            else:
+                                dmg = int(boss_hp - p2_hp)
+                                self.raiddb.update_one(
+                                    {"id": query["raid"]},
+                                    {"$set": {"health": int(p2_hp)}},
+                                )
+                                index = query3["squad"].index(user)
+                                battles = query3["battles"]
+                                dmgs = query3["dmg"]
+                                for x in range(index + 1):
+                                    if x == index:
+                                        self.raiddb.update_one(
+                                            {"id": query["raid"]},
+                                            {"$set": {f"battles.{x}": battles[x] + 1}},
+                                        )
+                                        self.raiddb.update_one(
+                                            {"id": query["raid"]},
+                                            {"$set": {f"dmg.{x}": dmgs[x] + dmg}},
+                                        )
+                                    else:
+                                        self.raiddb.update_one(
+                                            {"id": query["raid"]},
+                                            {"$set": {f"battles.{x}": battles[x]}},
+                                        )
+                                        self.raiddb.update_one(
+                                            {"id": query["raid"]},
+                                            {"$set": {f"dmg.{x}": dmgs[x]}},
+                                        )
+
+                                await ctx.send(f"You dealed **{dmg} DMG**")
+                                break
+                    else:
+                        self.playerdb.update_one(
+                            {"uid": user}, {"$set": {"in_rdbt": False}}
+                        )
+                        query3 = self.raiddb.find_one({"id": query["raid"]})
+                        if p1 == boss:
+                            dmg = int(boss_hp - p1_hp)
+                            self.raiddb.update_one(
+                                {"id": query["raid"]}, {"$set": {"health": int(p1_hp)}}
+                            )
+                            index = query3["squad"].index(user)
+                            battles = query3["battles"]
+                            dmgs = query3["dmg"]
+                            for x in range(index + 1):
+                                if x == index:
+                                    self.raiddb.update_one(
+                                        {"id": query["raid"]},
+                                        {"$set": {f"battles.{x}": battles[x] + 1}},
+                                    )
+                                    self.raiddb.update_one(
+                                        {"id": query["raid"]},
+                                        {"$set": {f"dmg.{x}": dmgs[x] + dmg}},
+                                    )
+                                else:
+                                    self.raiddb.update_one(
+                                        {"id": query["raid"]},
+                                        {"$set": {f"battles.{x}": battles[x]}},
+                                    )
+                                    self.raiddb.update_one(
+                                        {"id": query["raid"]},
+                                        {"$set": {f"dmg.{x}": dmgs[x]}},
+                                    )
+
+                            await ctx.send(f"You dealed **{dmg} DMG**")
+                        else:
+                            dmg = int(boss_hp - p2_hp)
+                            self.raiddb.update_one(
+                                {"id": query["raid"]}, {"$set": {"health": int(p2_hp)}}
+                            )
+                            index = query3["squad"].index(user)
+                            battles = query3["battles"]
+                            dmgs = query3["dmg"]
+                            for x in range(index):
+                                if x == index:
+                                    self.raiddb.update_one(
+                                        {"id": query["raid"]},
+                                        {"$set": {f"battles.{x}": battles[x] + 1}},
+                                    )
+                                    self.raiddb.update_one(
+                                        {"id": query["raid"]},
+                                        {"$set": {f"dmg.{x}": dmgs[x] + dmg}},
+                                    )
+                                else:
+                                    self.raiddb.update_one(
+                                        {"id": query["raid"]},
+                                        {"$set": {f"battles.{x}": battles[x]}},
+                                    )
+                                    self.raiddb.update_one(
+                                        {"id": query["raid"]},
+                                        {"$set": {f"dmg.{x}": dmgs[x]}},
+                                    )
+
+                            await ctx.send(f"You dealed **{dmg} DMG**")
+
+                    query4 = self.raiddb.find_one({"id": query["raid"]})
+                    if query4["health"] <= 0:
+                        boss = query4["boss"]
+                        cquery = self.chardb.find_one({"character": boss})
+                        level = query4["level"]
+                        boss_element = cquery["element"]
+                        img = cquery["image"]
+                        max_hp = int(cquery["hp"] + (cquery["hp"] * 0.1 * level) * 50)
+                        rate = int(0.033 * level)
+                        crystals = boss_element + " spirit crystal"
+                        difi = self.dif[query4["difficulty"]]
+                        full = []
+                        quarter = []
+
+                        for x in range(rate):
+                            full.append(rate)
+                        for x in range(100 - rate):
+                            full.append(0)
+
+                        for x in range(int(rate / 4)):
+                            quarter.append(rate)
+                        for x in range(int(100 - (rate / 4))):
+                            quarter.append(0)
+
+                        random.shuffle(full)
+                        random.shuffle(quarter)
+
+                        if difi == "easy":
+                            amount = [1, 6]
+                        elif difi == "hard":
+                            amount = [4, 14]
+                        elif difi == "impossible":
+                            amount = [10, 36]
+                        await ctx.send(
+                            f"You have defeated a **Level {level} {boss}** raid."
+                        )
+
+                        for x in query4["squad"]:
+                            query5 = self.playerdb.find_one({"uid": x})
+                            puch = self.pouchdb.find_one({"uid": x})
+                            index = query4["squad"].index(x)
+                            dmg = query4["dmg"][index]
+                            if dmg < max_hp * 0.05:
+                                result = random.choice(quarter)
+                            else:
+                                result = random.choice(full)
+
+                            if result == rate:
+                                bonus = random.randint(amount[0], amount[1])
+                            else:
+                                bonus = 0
+                            total = 2 + bonus
+
+                            self.pouchdb.update_one(
+                                {"uid": x},
+                                {
+                                    "$set": {
+                                        f"{crystals}.l1": puch[crystals]["l1"] + total
+                                    }
+                                },
+                            )
+
+                            self.playerdb.update_one(
+                                {"uid": x},
+                                {
+                                    "$set": {
+                                        "raid": 0,
+                                        "completed_raids": query5["completed_raids"]
+                                        + 1,
+                                    }
+                                },
+                            )
+                            person = await self.bot.fetch_user(x)
+                            embed = discord.Embed(
+                                title=f"**Level {level} {boss}** has been defeated",
+                                color=self.element.ele_color(boss_element),
+                            )
+                            embed.add_field(
+                                name="Raid Loot",
+                                value=f"**__{total}__ {crystals.title()}**",
+                            )
+                            embed.set_thumbnail(url=img)
+                            embed.set_author(
+                                name=ctx.author.display_name,
+                                icon_url=ctx.author.display_avatar,
+                            )
+                            await person.send(embed=embed)
+
+                        self.raiddb.delete_one({"id": query4["id"]})
+
+
+async def setup(bot):
+    await bot.add_cog(RaidCog(bot))

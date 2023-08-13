@@ -1,0 +1,253 @@
+import discord
+from pymongo import MongoClient
+
+
+class Dex_Buttons(discord.ui.View):
+    # Buttons for navigating through dex
+    page: int = 0
+
+    async def send(self, ctx):
+        # First message, the page is 0, so start and previous buttons are disabled
+        self.start_button.disabled = True
+        self.prev_button.disabled = True
+        if len(self.data) == 1:
+            self.next_button.disabled = True
+            self.end_button.disabled = True
+        self.message = await ctx.send(embed=self.data[0], view=self)
+
+    async def edit_msg(self, data):
+        await self.message.edit(embed=data, view=self)
+
+    # This function makes sure that only the author can use the button
+    async def interaction_check(self, interaction: discord.Interaction):
+        return interaction.user.id == self.author.id
+
+    @discord.ui.button(style=discord.ButtonStyle.secondary, emoji="⏪")
+    async def start_button(
+        self, interaction: discord.Interaction, button: discord.ui.Button
+    ):
+        await interaction.response.defer()
+        self.page = 0
+        button.disabled = True
+        self.prev_button.disabled = True
+        if self.page < len(self.data) - 1:
+            self.next_button.disabled = False
+            self.end_button.disabled = False
+        await self.edit_msg(self.data[self.page])
+
+    @discord.ui.button(style=discord.ButtonStyle.secondary, emoji="◀️")
+    async def prev_button(
+        self, interaction: discord.Interaction, button: discord.ui.Button
+    ):
+        await interaction.response.defer()
+        self.page -= 1
+        if self.page == 0:
+            button.disabled = True
+            self.start_button.disabled = True
+
+        if self.page < len(self.data) - 1:
+            self.next_button.disabled = False
+            self.end_button.disabled = False
+        await self.edit_msg(self.data[self.page])
+
+    @discord.ui.button(style=discord.ButtonStyle.secondary, emoji="▶️")
+    async def next_button(
+        self, interaction: discord.Interaction, button: discord.ui.Button
+    ):
+        await interaction.response.defer()
+        self.page += 1
+        if self.page > 0:
+            self.prev_button.disabled = False
+            self.start_button.disabled = False
+
+        if self.page == len(self.data) - 1:
+            button.disabled = True
+            self.end_button.disabled = True
+        await self.edit_msg(self.data[self.page])
+
+    @discord.ui.button(style=discord.ButtonStyle.secondary, emoji="⏩")
+    async def end_button(
+        self, interaction: discord.Interaction, button: discord.ui.Button
+    ):
+        await interaction.response.defer()
+        self.page = len(self.data) - 1
+        button.disabled = True
+        self.next_button.disabled = True
+        if self.page > 0:
+            self.prev_button.disabled = False
+            self.start_button.disabled = False
+        await self.edit_msg(self.data[self.page])
+
+    @discord.ui.button(style=discord.ButtonStyle.danger, emoji="🗑️")
+    async def trash_button(
+        self, interaction: discord.Interaction, button: discord.ui.Button
+    ):
+        await self.message.delete()
+
+
+class TwoPage_Buttons(discord.ui.View):
+    # Used to navigate smaller paginations and wishes
+    page: int = 0
+
+    async def send(self, ctx):
+        self.prev_button.disabled = True
+        self.message = await ctx.send(embed=self.data[0], view=self)
+
+    async def edit_msg(self, data):
+        await self.message.edit(embed=data, view=self)
+
+    async def interaction_check(self, interaction: discord.Interaction):
+        return interaction.user.id == self.author.id
+
+    @discord.ui.button(style=discord.ButtonStyle.secondary, emoji="◀️")
+    async def prev_button(
+        self, interaction: discord.Interaction, button: discord.ui.Button
+    ):
+        await interaction.response.defer()
+        self.page -= 1
+        if self.page == 0:
+            button.disabled = True
+
+        if self.page < len(self.data) - 1:
+            self.next_button.disabled = False
+        await self.edit_msg(self.data[self.page])
+
+    @discord.ui.button(style=discord.ButtonStyle.secondary, emoji="▶️")
+    async def next_button(
+        self, interaction: discord.Interaction, button: discord.ui.Button
+    ):
+        await interaction.response.defer()
+        self.page += 1
+        if self.page > 0:
+            self.prev_button.disabled = False
+
+        if self.page == len(self.data) - 1:
+            button.disabled = True
+        await self.edit_msg(self.data[self.page])
+
+    @discord.ui.button(style=discord.ButtonStyle.danger, emoji="🗑️")
+    async def trash_button(
+        self, interaction: discord.Interaction, button: discord.ui.Button
+    ):
+        await self.message.delete()
+
+
+class Promote_Button(discord.ui.View):
+    # Used this to confirm promotions
+
+    def shark(self, *, shard: str):
+        # Function used to convert string of shard to an image
+        shards = {
+            "Pyro Spirit Crystal": {
+                "image": "https://cdn.discordapp.com/attachments/925823271113474159/1130300872954486835/D7MpY4TqzovKAAAAAElFTkSuQmCC.png"
+            },
+            "Dendro Spirit Crystal": {
+                "image": "https://cdn.discordapp.com/attachments/925823271113474159/1130300731883257956/c1qgKUhFat9fIwxxhhjjAUFEXHYZewmcEkDY4wxtoa5XC5lZGRETU5O1hGRxwczxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhj7tf8fSvwZ9s03yRIAAAAASUVORK5CYII.png"
+            },
+            "Hydro Spirit Crystal": {
+                "image": "https://cdn.discordapp.com/attachments/925823271113474159/1130300797444436019/wGfLF9xBYs9DAAAAABJRU5ErkJggg.png"
+            },
+            "Electro Spirit Crystal": {
+                "image": "https://cdn.discordapp.com/attachments/925823271113474159/1130300553105260654/ziEukyfoI0QAAAAABJRU5ErkJggg.png"
+            },
+            "Anemo Spirit Crystal": {
+                "image": "https://cdn.discordapp.com/attachments/925823271113474159/1130300496792518756/VqjaG19hwDgAAgLmJsAt8PzS8AwAwg4XtC46IeMYYjg8GAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHzhfwVhz47d88CAAAAAElFTkSuQmCC.png"
+            },
+            "Geo Spirit Crystal": {
+                "image": "https://cdn.discordapp.com/attachments/925823271113474159/1130300609652858880/w8HFR6fD6EQAAAABJRU5ErkJggg.png"
+            },
+            "Cryo Spirit Crystal": {
+                "image": "https://cdn.discordapp.com/attachments/925823271113474159/1130300672085069955/WjhaAAAAAASUVORK5CYII.png"
+            },
+            "Shado Spirit Crystal": {
+                "image": "https://cdn.discordapp.com/attachments/925823271113474159/1130300312192819320/cNfNHgKRY8AAAAASUVORK5CYII.png"
+            },
+            "Photo Spirit Crystal": {
+                "image": "https://cdn.discordapp.com/attachments/925823271113474159/1130300397282660502/x9LCuCseLmyNQAAAABJRU5ErkJggg.png"
+            },
+        }
+
+        image = shards[shard.title()]["image"]
+
+        return image
+
+    def ele_crystal(self, ele):
+        # Converts element to an emoji of the crystal
+        crystal = {
+            "pyro": "<:pyrorel:1130646389290963044>",
+            "cryo": "<:cryorel:1130646275122024518>",
+            "hydro": "<:hydrorel:1130646352620175400>",
+            "geo": "<:georel:1130646198668247130>",
+            "electro": "<:electrorel:1130646174135758888>",
+            "dendro": "<:dendrorel:1130646321850761296>",
+            "shado": "<:shadowrel:1130646107244998676>",
+            "photo": "<:photorel:1130646132301758484>",
+            "anemo": "<:anemorel:1130646153025814548>",
+        }
+
+        return crystal[ele.lower()]
+
+    # Promo_rank function used to convert the number to the name of the promotion rank
+    def promo_rank(self, rank: int):
+        promotion = {1: "Genesis", 2: "Zenith", 3: "Terminus"}
+
+        return promotion[rank]
+
+    async def send(self, ctx):
+        self.client = MongoClient("mongodb://localhost:27017")
+
+        self.playerdb = self.client.paikitty.player
+        self.chardb = self.client.paikitty.characters
+        self.pouchdb = self.client.paikitty.pouch
+        self.characterdb = self.client.paikitty.character
+
+        self.cquery = self.chardb.find_one({"character": self.card})
+        self.element = self.cquery["element"]
+        self.img = self.cquery["image"]
+
+        embed = discord.Embed(
+            title="Promotion",
+            color=discord.Color.gold(),
+            description=f"Are you sure you want to promote **__{self.promo_rank(self.evo)}__ {self.card}**?",
+        )
+        embed.add_field(
+            name="Requirement",
+            value=f"**__{self.cost}__ Painoms**\n**__{self.material}__ {self.level} {self.crystal.title()} {self.ele_crystal(self.element)}**",
+        )
+        embed.set_thumbnail(url=self.img)
+        embed.set_author(
+            name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+        )
+        self.message = await ctx.send(embed=embed, view=self)
+
+    async def interaction_check(self, interaction: discord.Interaction):
+        return interaction.user.id == self.author.id
+
+    @discord.ui.button(label="Promote", style=discord.ButtonStyle.secondary)
+    async def promote_button(
+        self, interaction: discord.Interaction, button: discord.ui.Button
+    ):
+        await interaction.response.defer()
+        self.pouchdb.update_one(
+            {"uid": self.user},
+            {"$set": {f"{self.crystal}.{self.l}": int(self.pouch - self.material)}},
+        )
+        self.playerdb.update_one(
+            {"uid": self.user}, {"$set": {"painom": int(self.painom - self.cost)}}
+        )
+        self.characterdb.update_one(
+            {"uid": self.user, "character": self.card},
+            {"$set": {"evo": int(self.evo + 1), "level": 0, "exp": 0}},
+        )
+        await self.message.edit(
+            content=f"**{self.card}** has been promoted to **__{self.promo_rank(self.evo+1)}__**",
+            embed=None,
+            view=None,
+        )
+
+    @discord.ui.button(label="Cancel", style=discord.ButtonStyle.danger)
+    async def cancel_button(
+        self, interaction: discord.Interaction, button: discord.ui.Button
+    ):
+        await interaction.response.defer()
+        await self.message.delete()
