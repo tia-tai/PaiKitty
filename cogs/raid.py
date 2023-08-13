@@ -1,5 +1,5 @@
 import discord
-from discord.ext import commands
+from discord.ext import commands, tasks
 from pymongo import MongoClient
 from easy.misc import Misc
 from easy.element import Element
@@ -43,6 +43,42 @@ class RaidCog(commands.Cog):
             "h": "hard",
             "i": "impossible",
         }
+
+    @tasks.loop(minutes=1)
+    async def raid_manager(self):
+        await self.bot.wait_until_ready()
+        timestamp = Timestamp(
+            int(datetime.datetime.now(tz=pytz.timezone("US/Eastern")).timestamp())
+            - 14400,
+            1,
+        )
+        self.raiddb.delete_many({"active": False, "summoned": {"$lt": timestamp}})
+
+        rdactive_timestamp = Timestamp(
+            int(datetime.datetime.now(tz=pytz.timezone("US/Eastern")).timestamp())
+            - 43200,
+            1,
+        )
+        query = self.raiddb.find(
+            {"active": True, "summoned": {"$lt": rdactive_timestamp}}
+        )
+        for raid in query:
+            squad = raid["squad"]
+            boss = raid["boss"]
+            level = raid["level"]
+            for player in squad:
+                member = await self.bot.fetch_user(player)
+                await member.send(
+                    f"You were defeated by **Level __{level}__ {boss}** better luck raiding next time"
+                )
+                self.playerdb.update_one({"uid": player}, {"$set": {"raid": 0}})
+        self.raiddb.delete_many(
+            {"active": True, "summoned": {"$lt": rdactive_timestamp}}
+        )
+
+    @commands.Cog.listener()
+    async def on_ready(self):
+        self.raid_manager.start()
 
     @commands.hybrid_group(
         name="raid",
@@ -680,7 +716,7 @@ class RaidCog(commands.Cog):
                                     + ((cquery["hp"]) * 0.1 * 150 * (evo - 1))
                                     + hp_bonus
                                 )
-                                * 4
+                                * 10
                             )
                             atk += int(
                                 (
