@@ -89,7 +89,7 @@ class DomainCog(commands.Cog):
     async def on_ready(self):
         self.domain_manager.start()
 
-    @commands.hybrid_command(name="domain", with_app_command=True, aliases=["dm"])
+    @commands.hybrid_group(name="domain", with_app_command=True, aliases=["dm"])
     async def domain(self, ctx):
         user = ctx.author.id
         query = self.playerdb.find_one({"uid": user})
@@ -180,7 +180,7 @@ class DomainCog(commands.Cog):
             if team == ["Empty", "Empty", "Empty", "Empty"]:
                 await ctx.send("Please set up your team to raid")
             else:
-                bossquery = dbossdb.find_one({"boss": boss["boss"]})
+                bossquery = self.dbossdb.find_one({"boss": boss["boss"]})
                 elements = []
                 cons = []
                 abilities = []
@@ -343,8 +343,8 @@ class DomainCog(commands.Cog):
                     p1_evo = evos
                     p1_abilities = abilities
 
-                    p2 = boss
-                    p2_team = [boss]
+                    p2 = boss_name
+                    p2_team = [p2]
                     p2_oghp = boss["maxhp"]
                     p2_hp = boss["maxhp"]
                     p2_ogatk = int(
@@ -384,8 +384,8 @@ class DomainCog(commands.Cog):
                     p2_evo = evos
                     p2_abilities = abilities
 
-                    p1 = boss
-                    p1_team = [boss]
+                    p1 = boss_name
+                    p1_team = [p1]
                     p1_oghp = boss["maxhp"]
                     p1_hp = boss["maxhp"]
                     p1_ogatk = int(
@@ -654,7 +654,7 @@ class DomainCog(commands.Cog):
                     await message.edit(embed=embed)
                     await asyncio.sleep(2)
                     if round == 11:
-                        if p1 == boss:
+                        if p1 == boss["boss"]:
                             p2_hp = 0
                         else:
                             p1_hp = 0
@@ -924,15 +924,17 @@ class DomainCog(commands.Cog):
                         await asyncio.sleep(2)
 
                         if round == 11:
-                            if p1 == boss:
+                            if p1 == boss["boss"]:
                                 p2_hp = 0
                             else:
                                 p1_hp = 0
                     else:
                         query3 = self.domaindb.find_one({"uid": user})
-                        self.playerdb.update_one({"uid": user}, {"$set": {"in_wbbt": False}})
+                        self.playerdb.update_one(
+                            {"uid": user}, {"$set": {"in_wbbt": False}}
+                        )
                         if p1 == boss_name:
-                            dmg = int(boss_hp - p1_hp)
+                            dmg = int(boss["maxhp"] - p1_hp)
                             self.domaindb.update_one(
                                 {"role": "boss"}, {"$set": {"maxhp": int(p1_hp)}}
                             )
@@ -946,7 +948,7 @@ class DomainCog(commands.Cog):
                             await ctx.send(f"You dealed **{dmg} DMG**")
                             break
                         else:
-                            dmg = int(boss_hp - p2_hp)
+                            dmg = int(boss["maxhp"] - p2_hp)
                             self.domaindb.update_one(
                                 {"role": "boss"}, {"$set": {"maxhp": int(p2_hp)}}
                             )
@@ -961,9 +963,11 @@ class DomainCog(commands.Cog):
                             break
                 else:
                     query3 = self.domaindb.find_one({"uid": user})
-                    self.playerdb.update_one({"uid": user}, {"$set": {"in_wbbt": False}})
+                    self.playerdb.update_one(
+                        {"uid": user}, {"$set": {"in_wbbt": False}}
+                    )
                     if p1 == boss_name:
-                        dmg = int(boss_hp - p1_hp)
+                        dmg = int(boss["maxhp"] - p1_hp)
                         self.domaindb.update_one(
                             {"role": "boss"}, {"$set": {"maxhp": int(p1_hp)}}
                         )
@@ -976,7 +980,7 @@ class DomainCog(commands.Cog):
 
                         await ctx.send(f"You dealed **{dmg} DMG**")
                     else:
-                        dmg = int(boss_hp - p2_hp)
+                        dmg = int(boss["maxhp"] - p2_hp)
                         self.domaindb.update_one(
                             {"role": "boss"}, {"$set": {"maxhp": int(p2_hp)}}
                         )
@@ -991,7 +995,7 @@ class DomainCog(commands.Cog):
 
                 query4 = self.domaindb.find_one({"role": "boss"})
                 if query4["maxhp"] <= 0:
-                    for x in domaindb.find({"role": "player"}):
+                    for x in self.domaindb.find({"role": "player"}):
                         member = await self.bot.fetch_user(x["uid"])
                         await member.send(
                             "Boss has been defeated, rewards are still under development"

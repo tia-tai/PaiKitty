@@ -123,7 +123,7 @@ class PouchCog(commands.Cog):
                 embed = discord.Embed(
                     title="UPGRADE SUCCESSFUl",
                     color=self.elem.ele_color(element.lower()),
-                    description=f"**Material:**\n__{amount*6}__ Level 1 {element_full.title()} {self.elm.ele_crystal(element.lower())}\n\n**Upgraded Material:**\n__{amount}__ Level 2 {element_full.title()} {self.elem.ele_crystal(element.lower())}",
+                    description=f"**Material:**\n__{amount*6}__ Level 1 {element_full.title()} {self.elem.ele_crystal(element.lower())}\n\n**Upgraded Material:**\n__{amount}__ Level 2 {element_full.title()} {self.elem.ele_crystal(element.lower())}",
                 )
                 embed.set_thumbnail(url=image)
                 embed.set_author(
@@ -164,7 +164,7 @@ class PouchCog(commands.Cog):
                     material = [320, 420]
                     cost = [20000, 50000]
 
-                if query3[f"{element} spirit crystal"]["l1"] < material[evo - 1]:
+                if query3[f"{element} spirit crystal"][f"l{evo}"] < material[evo - 1]:
                     await ctx.send(
                         f"You don't have enough Level {evo} {element} spirit crystals. The promotion requires **__{material[evo-1]}__ Level {evo-1} {element} spirit crystals**"
                     )
