@@ -30,6 +30,7 @@ class RaidCog(commands.Cog):
         self.artifactdb = self.client.paikitty.artifact
         self.raiddb = self.client.paikitty.raid
         self.abildb = self.client.paikitty.ability
+        self.pouchdb = self.client.paikitty.pouch
         self.misc = Misc()
         self.element = Element()
         self.coma = Comma()
@@ -193,7 +194,7 @@ class RaidCog(commands.Cog):
             )
             embed.add_field(
                 name="Raid Loot",
-                value=f"Guarantee **__2__ {crystals} {self.element.ele_crystal(ele)}**\nUp to **__{amount}__ {crystals} {self.element.ele_crystal(ele)} BONUS** ({rate}% chance)",
+                value=f"Guarantee **__{2*(dif_rate**2)}__ {crystals} {self.element.ele_crystal(ele)}**\nUp to **__{amount}__ {crystals} {self.element.ele_crystal(ele)} BONUS** ({rate}% chance)",
                 inline=False,
             )
             embed.set_image(url=image)
@@ -312,7 +313,7 @@ class RaidCog(commands.Cog):
                 )
                 embed.add_field(
                     name="Raid Loot",
-                    value=f"Guarantee **__2__ {crystals} {self.element.ele_crystal(ele)}**\nUp to **__{amount}__ {crystals} {self.element.ele_crystal(ele)} BONUS** ({rate}% chance)",
+                    value=f"Guarantee **__{2*(dif_rate**2)}__ {crystals} {self.element.ele_crystal(ele)}**\nUp to **__{amount}__ {crystals} {self.element.ele_crystal(ele)} BONUS** ({rate}% chance)",
                     inline=False,
                 )
                 embed.set_image(url=image)
@@ -1579,7 +1580,7 @@ class RaidCog(commands.Cog):
                                 bonus = random.randint(amount[0], amount[1])
                             else:
                                 bonus = 0
-                            total = 2 + bonus
+                            total = (2*(query4["difficulty"]**2)) + bonus
 
                             self.pouchdb.update_one(
                                 {"uid": x},

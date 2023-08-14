@@ -4,7 +4,7 @@ class Misc:
 
         return promotion[rank]
 
-    def shark(self, *, shard: str):
+    def shark(self, shard: str):
         # Function used to convert string of shard to an image
         shards = {
             "Pyro Spirit Crystal": {
