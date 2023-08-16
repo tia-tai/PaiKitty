@@ -39,7 +39,7 @@ class Artgenerate:
             bonus = random.uniform(0.02, 0.2)
 
         artifact_insert = {
-            "uid": uid
+            "uid": uid,
             "artifact": artifact,
             "type": atype,
             "id": latest + 1,
@@ -51,7 +51,7 @@ class Artgenerate:
             "element": element,
             "bonus": bonus,
             "equip": None,
-            "level": 1
+            "level": 1,
         }
 
         return artifact_insert

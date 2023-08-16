@@ -1015,7 +1015,7 @@ class DomainCog(commands.Cog):
                         if x["dmg"] > 5000:
                             query6 = artifactdb.find({"uid": x["uid"]}, limit=1).sort("id", -1)
                             choice = random.choice(self.loot)
-                            prize = query6[choice)]["name"]
+                            prize = query6[choice]["name"]
                             stats = []
                             for x in range(3):
                                 stats.append(random.choice(self.stat))
