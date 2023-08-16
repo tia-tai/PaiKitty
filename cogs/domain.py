@@ -1008,22 +1008,28 @@ class DomainCog(commands.Cog):
 
                 query4 = self.domaindb.find_one({"role": "boss"})
                 query5 = self.dbossdb.find_one({"boss": query4["boss"]})
-                query6 = self.artdb.find_one({"set": query4["drop"]})
+                query6 = self.artdb.find_one({"set": query5["drop"]})
                 if query4["maxhp"] <= 0:
                     for x in self.domaindb.find({"role": "player"}):
                         reward = "No Drops"
+                        member = await self.bot.fetch_user(x["uid"])
                         if x["dmg"] > 5000:
-                            query6 = artifactdb.find({"uid": x["uid"]}, limit=1).sort("id", -1)
+                            query7 = self.artifactdb.find(
+                                {"uid": x["uid"]}, limit=1
+                            ).sort("id", -1)
                             choice = random.choice(self.loot)
                             prize = query6[choice]["name"]
                             stats = []
                             for x in range(3):
                                 stats.append(random.choice(self.stat))
-                            
-                            artifactdb.insert_one(self.art.generate(stats, prize, x["uid"], choice, query6["id"]))
+
+                            self.artifactdb.insert_one(
+                                self.art.generate(
+                                    stats, prize, member, choice, query7[0]["id"]
+                                )
+                            )
                             reward = f"{prize}"
 
-                        member = await self.bot.fetch_user(x["uid"])
                         await member.send(
                             f"Domain Boss was defeated. Loot: **{reward}**"
                         )

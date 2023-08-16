@@ -1,4 +1,5 @@
 import random
+import discord
 
 
 class Artgenerate:
@@ -15,7 +16,9 @@ class Artgenerate:
             "hydro",
         ]
 
-    def generate(self, stat: list, artifact: str, uid: int, atype: str, latest: int):
+    def generate(
+        self, stat: list, artifact: str, member: discord.Member, atype: str, latest: int
+    ):
         rate = 0
         dmg = 0
         atk = 0
@@ -39,7 +42,7 @@ class Artgenerate:
             bonus = random.uniform(0.02, 0.2)
 
         artifact_insert = {
-            "uid": uid,
+            "uid": member.id,
             "artifact": artifact,
             "type": atype,
             "id": latest + 1,
