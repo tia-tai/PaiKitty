@@ -648,6 +648,8 @@ class RaidCog(commands.Cog):
                     lvl = 0
                     evos = 0
                     div = 0
+                    rate = 0
+                    dmg = 1.0
                     image = Image.open(
                         requests.get(
                             self.element.ele_background(bossquery["element"]),
@@ -706,6 +708,8 @@ class RaidCog(commands.Cog):
                                     hp_bonus += query4["hp"]
                                     atk_percent += query4["atk"]
                                     def_bonus += query4["def"]
+                                    rate += query4["crit rate"]
+                                    dmg += query4["crit dmg"]
 
                                     if query4["element"] == cquery["element"]:
                                         ele_bonus += float(query3["bonus"] / 100)
@@ -798,13 +802,14 @@ class RaidCog(commands.Cog):
                         p1_def = int(defe / 4)
                         p1_element = elements
                         p1_evade = 0.05
-                        p1_crit = 0.05
+                        p1_crit = 0.05 + rate
                         p1_shield = 0
                         p1_turns = 0
                         p1_con = cons
                         p1_level = lvl
                         p1_evo = evos
                         p1_abilities = abilities
+                        p1_critdmg = dmg
 
                         p2 = boss
                         p2_team = [boss]
@@ -828,6 +833,7 @@ class RaidCog(commands.Cog):
                         p2_level = boss_level
                         p2_evo = 1
                         p2_abilities = [bossquery["ability"]]
+                        p2_critdmg = 1
                     else:
                         # You will be Player 2, Enemy will be player 1
                         p2 = team_name
@@ -840,13 +846,14 @@ class RaidCog(commands.Cog):
                         p2_def = int(defe / 4)
                         p2_element = elements
                         p2_evade = 0.05
-                        p2_crit = 0.05
+                        p2_crit = 0.05 + rate
                         p2_shield = 0
                         p2_turns = 0
                         p2_con = cons
                         p2_level = lvl
                         p2_evo = evos
                         p2_abilities = abilities
+                        p2_critdmg = dmg
 
                         p1 = boss
                         p1_team = [boss]
@@ -870,6 +877,7 @@ class RaidCog(commands.Cog):
                         p1_level = boss_level
                         p1_evo = 1
                         p1_abilities = [bossquery["ability"]]
+                        p1_critdmg = 1
 
                     embed = discord.Embed(
                         title="The battle has begun!", color=discord.Color.gold()
@@ -1040,10 +1048,10 @@ class RaidCog(commands.Cog):
                                 statement + f"\n**{p2}** evaded **{p1}'s** attack"
                             )
                         elif bool(crit):
-                            if p2_shield >= int(p1_atk * 1.25):
-                                p2_shield -= int(p1_atk * 1.25)
+                            if p2_shield >= int(p1_atk * 1.25 * p1_critdmg):
+                                p2_shield -= int(p1_atk * 1.25 * p1_critdmg)
                             else:
-                                p2_hp -= int(p1_atk * 1.25) - p2_shield
+                                p2_hp -= int(p1_atk * 1.25 * p1_critdmg) - p2_shield
                                 p2_shield = 0
 
                             for character in p1_team:
@@ -1064,7 +1072,7 @@ class RaidCog(commands.Cog):
 
                             statement = (
                                 statement
-                                + f"\n**{p1}** deals __{int(p1_atk*1.25)} DMG__ to **{p2}**. **CRITICAL HIT**"
+                                + f"\n**{p1}** deals __{int(p1_atk*1.25 * p1_critdmg)} DMG__ to **{p2}**. **CRITICAL HIT**"
                             )
                         else:
                             if p2_shield >= p1_atk:
@@ -1311,10 +1319,10 @@ class RaidCog(commands.Cog):
                                     statement + f"\n**{p1}** evaded **{p2}'s** attack"
                                 )
                             elif bool(crit):
-                                if p1_shield >= int(p2_atk * 1.25):
-                                    p1_shield -= int(p2_atk * 1.25)
+                                if p1_shield >= int(p2_atk * 1.25 * p2_critdmg):
+                                    p1_shield -= int(p2_atk * 1.25 * p2_critdmg)
                                 else:
-                                    p1_hp -= int(p2_atk * 1.25) - p1_shield
+                                    p1_hp -= int(p2_atk * 1.25 * p2_critdmg) - p1_shield
                                     p1_shield = 0
 
                                 for character in p2_team:
@@ -1335,7 +1343,7 @@ class RaidCog(commands.Cog):
 
                                 statement = (
                                     statement
-                                    + f"\n**{p2}** deals __{int(p2_atk*1.25)} DMG__ to **{p1}**. **CRITICAL HIT**"
+                                    + f"\n**{p2}** deals __{int(p2_atk*1.25 * p2_critdmg)} DMG__ to **{p1}**. **CRITICAL HIT**"
                                 )
                             else:
                                 if p1_shield >= p2_atk:
@@ -1580,7 +1588,7 @@ class RaidCog(commands.Cog):
                                 bonus = random.randint(amount[0], amount[1])
                             else:
                                 bonus = 0
-                            total = (2*(query4["difficulty"]**2)) + bonus
+                            total = (2 * (query4["difficulty"] ** 2)) + bonus
 
                             self.pouchdb.update_one(
                                 {"uid": x},

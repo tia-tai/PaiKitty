@@ -304,6 +304,8 @@ class RegionCog(commands.Cog):
                 atk_percent = 1.0
                 def_bonus = 0
                 ele_bonus = 1.0
+                rate = 0
+                dmg = 1
                 for artifact in query2["artifact"]:
                     if artifact == "Empty":
                         pass
@@ -319,6 +321,8 @@ class RegionCog(commands.Cog):
                         hp_bonus += query3["hp"]
                         atk_percent += query3["atk"]
                         def_bonus += query3["def"]
+                        rate += query3["crit rate"]
+                        dmg += query3["crit dmg"]
 
                         if query3["element"] == ele:
                             ele_bonus += float(query3["bonus"] / 100)
@@ -355,13 +359,14 @@ class RegionCog(commands.Cog):
                     )
                     p1_element = ele
                     p1_evade = 0.05
-                    p1_crit = 0.05
+                    p1_crit = 0.05 + rate
                     p1_shield = 0
                     p1_turns = 0
                     p1_cons = query2["cons"]
                     p1_ability = cquery["ability"]
                     p1_level = level
                     p1_evo = evo
+                    p1_critdmg = dmg
 
                     p2 = boss
                     p2_oghp = int((mob["hp"] + (mob["hp"] * 0.1 * boss_level)) * 10)
@@ -379,6 +384,7 @@ class RegionCog(commands.Cog):
                     p2_ability = mob["ability"]
                     p2_level = boss_level
                     p2_evo = 1
+                    p2_critdmg = 1
                 else:
                     # You will be Player 2, Enemy will be player 1
                     p2 = character
@@ -411,13 +417,14 @@ class RegionCog(commands.Cog):
                     )
                     p2_element = ele
                     p2_evade = 0.05
-                    p2_crit = 0.05
+                    p2_crit = 0.05 + rate
                     p2_shield = 0
                     p2_turns = 0
                     p2_cons = query2["cons"]
                     p2_ability = cquery["ability"]
                     p2_level = level
                     p2_evo = evo
+                    p2_critdmg = dmg
 
                     p1 = boss
                     p1_oghp = int((mob["hp"] + (mob["hp"] * 0.1 * boss_level)) * 10)
@@ -435,6 +442,7 @@ class RegionCog(commands.Cog):
                     p1_ability = mob["ability"]
                     p1_level = boss_level
                     p1_evo = 1
+                    p1_critdmg = 1
 
                 embed = discord.Embed(
                     title="The battle has begun!", color=discord.Color.gold()
@@ -587,10 +595,10 @@ class RegionCog(commands.Cog):
                     if bool(evade):
                         statement = statement + f"\n**{p2}** evaded **{p1}'s** attack"
                     elif bool(crit):
-                        if p2_shield >= int(p1_atk * 1.25):
-                            p2_shield -= int(p1_atk * 1.25)
+                        if p2_shield >= int(p1_atk * 1.25 * p1_critdmg):
+                            p2_shield -= int(p1_atk * 1.25 * p1_critdmg)
                         else:
-                            p2_hp -= int(p1_atk * 1.25) - p2_shield
+                            p2_hp -= int(p1_atk * 1.25 * p1_critdmg) - p2_shield
                             p2_shield = 0
 
                         if p1_ability == "Ocean\u2019s Pulse":
@@ -607,7 +615,7 @@ class RegionCog(commands.Cog):
 
                         statement = (
                             statement
-                            + f"\n**{p1}** deals __{int(p1_atk*1.25)} DMG__ to **{p2}**. **CRITICAL HIT**"
+                            + f"\n**{p1}** deals __{int(p1_atk*1.25 * p1_critdmg)} DMG__ to **{p2}**. **CRITICAL HIT**"
                         )
                     else:
                         if p2_shield >= p1_atk:
@@ -803,10 +811,10 @@ class RegionCog(commands.Cog):
                                 statement + f"\n**{p1}** evaded **{p2}'s** attack"
                             )
                         elif bool(crit) == True:
-                            if p1_shield >= int(p2_atk * 1.25):
-                                p1_shield -= int(p2_atk * 1.25)
+                            if p1_shield >= int(p2_atk * 1.25 * p2_critdmg):
+                                p1_shield -= int(p2_atk * 1.25 * p2_critdmg)
                             else:
-                                p1_hp -= int(p2_atk * 1.25) - p1_shield
+                                p1_hp -= int(p2_atk * 1.25 * p2_critdmg) - p1_shield
                                 p1_shield = 0
 
                             if p2_ability == "Ocean\u2019s Pulse":
@@ -823,7 +831,7 @@ class RegionCog(commands.Cog):
 
                             statement = (
                                 statement
-                                + f"\n**{p2}** deals __{int(p2_atk*1.25)} DMG__ to **{p1}**. **CRITICAL HIT**"
+                                + f"\n**{p2}** deals __{int(p2_atk*1.25 * p2_critdmg)} DMG__ to **{p1}**. **CRITICAL HIT**"
                             )
                         else:
                             if p1_shield >= p2_atk:
