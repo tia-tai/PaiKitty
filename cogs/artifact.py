@@ -133,7 +133,7 @@ class ArtifactCog(commands.Cog):
                         embed.add_field(name=x, value=stuff[x], inline=False)
                     embed.set_footer(text=f"Page {page} of {len(composite_embed)}")
                     embed.set_thumbnail(
-                        url="https://images-ext-1.discordapp.net/external/nUzg6CnEriXyHzF2ux1sgnOQFcDwxnetX4SUtQO0Rmw/%3Fsize%3D4096/https/cdn.discordapp.com/avatars/902284084741546014/9104d61c1b0933f0adc6a6a5485ec48d.png?width=624&height=624"
+                        url="https://media.discordapp.net/attachments/925081269178617856/1142129037439942865/0EfFz1O5XRziT9bjOtQ6--1--df34v.png"
                     )
                     pages.append(embed)
 
@@ -302,10 +302,19 @@ class ArtifactCog(commands.Cog):
                     )
                     character_name = query["characters"][character - 1]
                     artifact_name = query2["artifact"]
+                    query3 = self.artdb.find_one({f"{atype}.name": artifact_name})
+                    image = query3[atype]["image"]
 
-                    await ctx.send(
-                        f"**{character_name}** is now holding {artifact_name}"
+                    embed = discord.Embed(
+                        title="Success!",
+                        color=discord.Color.gold(),
+                        description=f"Your **{character_name}** has successfully equipped **{artifact_name}**",
                     )
+                    embed.set_author(
+                        name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                    )
+                    embed.set_thumbnail(url=image)
+                    await ctx.send(embed=embed)
 
     @artifact.command(name="unequip", with_app_command=True)
     async def unequip(self, ctx, character: int = 0, atype: str = None):
@@ -373,9 +382,15 @@ class ArtifactCog(commands.Cog):
                 )
                 character_name = query["characters"][character - 1]
 
-                await ctx.send(
-                    f"**{atype.title()}** artifact has been removed from **{character_name}**"
+                embed = discord.Embed(
+                    title="Success!",
+                    color=discord.Color.gold(),
+                    description=f"Your **{character_name}** has successfully unequipped **{atype.title()}** artifact",
                 )
+                embed.set_author(
+                    name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                )
+                await ctx.send(embed=embed)
 
     @artifact.command(name="upgrade", with_app_command=True, aliases=["up"])
     async def upgrade(self, ctx, artifact: int = 0, lvl: str = None):

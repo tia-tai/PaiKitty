@@ -106,7 +106,7 @@ class BagCog(commands.Cog):
                         embed.add_field(name=x, value=stuff[x], inline=False)
                     embed.set_footer(text=f"Page {page} of {len(composite_embed)}")
                     embed.set_thumbnail(
-                        url="https://images-ext-1.discordapp.net/external/nUzg6CnEriXyHzF2ux1sgnOQFcDwxnetX4SUtQO0Rmw/%3Fsize%3D4096/https/cdn.discordapp.com/avatars/902284084741546014/9104d61c1b0933f0adc6a6a5485ec48d.png?width=624&height=624"
+                        url="https://media.discordapp.net/attachments/925081269178617856/1142129611602407495/208hdmZkcxN1j6H5aKL6--1--nmn88.png"
                     )
                     pages.append(embed)
 

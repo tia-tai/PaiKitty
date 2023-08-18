@@ -106,7 +106,7 @@ class InvCog(commands.Cog):
                     embed.add_field(name=x, value=stuff[x], inline=False)
                 embed.set_footer(text=f"Page {page} of {len(composite_embed)}")
                 embed.set_thumbnail(
-                    url="https://images-ext-1.discordapp.net/external/nUzg6CnEriXyHzF2ux1sgnOQFcDwxnetX4SUtQO0Rmw/%3Fsize%3D4096/https/cdn.discordapp.com/avatars/902284084741546014/9104d61c1b0933f0adc6a6a5485ec48d.png?width=624&height=624"
+                    url="https://images-ext-1.discordapp.net/external/nUzg6CnEriXyHzF2ux1sgnOQFcDwxnetX4SUtQO0Rmw/%3Fsize%3D4096/https/cdn.discordapp.com/avatars/902284084741546014/9104d61c1b0933f0adc6a6a5485ec48d.png"
                 )
                 pages.append(embed)
 
@@ -214,7 +214,7 @@ class InvCog(commands.Cog):
                 if len(query["characters"]) < character or character < 0:
                     embed = discord.Embed(
                         title="⚠️Command Failed⚠️",
-                    color=discord.Color.red(),
+                        color=discord.Color.red(),
                         description="The character ID you entered does not exist in your inventory",
                     )
                     embed.set_author(
@@ -330,7 +330,7 @@ class InvCog(commands.Cog):
                     embed.set_image(url=image)
                     embed.set_footer(text=f"Character ID: {id}")
                     embed.set_thumbnail(
-                        url="https://images-ext-1.discordapp.net/external/nUzg6CnEriXyHzF2ux1sgnOQFcDwxnetX4SUtQO0Rmw/%3Fsize%3D4096/https/cdn.discordapp.com/avatars/902284084741546014/9104d61c1b0933f0adc6a6a5485ec48d.png?width=624&height=624"
+                        url="https://images-ext-1.discordapp.net/external/nUzg6CnEriXyHzF2ux1sgnOQFcDwxnetX4SUtQO0Rmw/%3Fsize%3D4096/https/cdn.discordapp.com/avatars/902284084741546014/9104d61c1b0933f0adc6a6a5485ec48d.png"
                     )
 
                     stuff = {}
