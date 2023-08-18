@@ -132,7 +132,15 @@ class StartCog(commands.Cog):
             await ctx.send(embed=embed)
         else:
             # If the player document is already in MongoDB
-            await ctx.send("Your adventure has already begun")
+            embed = discord.Embed(
+                title="⚠️Command Failed⚠️",
+                    color=discord.Color.red(),
+                description="You have already began your adventure in the PaiVerse",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
 
 
 async def setup(bot):

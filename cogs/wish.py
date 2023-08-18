@@ -33,9 +33,25 @@ class WishCog(commands.Cog):
             )
             await ctx.send(embed=embed)
         elif amount > 10 or amount < 1:
-            await ctx.send("Max wish limit of 10")
+            embed = discord.Embed(
+                title="⚠️Command Failed⚠️",
+                color=discord.Color.red(),
+                description="You are limited to 10 wishes max",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
         elif query["wish"] < amount:
-            await ctx.send("Insufficient amounts of wishes")
+            embed = discord.Embed(
+                title="⚠️Command Failed⚠️",
+                color=discord.Color.red(),
+                description="You do not have enough wishes",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
         else:
             self.playerdb.update_one(
                 {"uid": user}, {"$set": {"wish": query["wish"] - amount}}
@@ -176,7 +192,15 @@ class WishCog(commands.Cog):
             )
             await ctx.send(embed=embed)
         elif query["lucky"] == 0:
-            await ctx.send("Insufficient amounts of lucky wish")
+            embed = discord.Embed(
+                title="⚠️Command Failed⚠️",
+                color=discord.Color.red(),
+                description="You do not have enough lucky wishes",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
         else:
             self.playerdb.update_one(
                 {"uid": user}, {"$set": {"lucky": query["lucky"] - 1}}

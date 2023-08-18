@@ -212,9 +212,15 @@ class TeamCog(commands.Cog):
             )
             await ctx.send(embed=embed)
         elif name not in query["team"]:
-            await ctx.send(
-                "Team name is invalid, please try again. Team names are case sensitive"
+            embed = discord.Embed(
+                title="⚠️Command Failed⚠️",
+                    color=discord.Color.red(),
+                description="You do not have a team with that name. Make sure to type the exact team name as it's case sensitive",
             )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
         else:
             selected = list(query["team"].keys()).index(name) + 1
             self.playerdb.update_one({"uid": user}, {"$set": {"seteam": selected}})
@@ -247,9 +253,15 @@ class TeamCog(commands.Cog):
             )
             await ctx.send(embed=embed)
         elif name not in query["team"]:
-            await ctx.send(
-                "Team name is invalid, please try again. Team names are case sensitive"
+            embed = discord.Embed(
+                title="⚠️Command Failed⚠️",
+                    color=discord.Color.red(),
+                description="You do not have a team with that name. Make sure to type the exact team name as it's case sensitive",
             )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
         else:
             team = query["team"][name]
 
@@ -378,13 +390,35 @@ class TeamCog(commands.Cog):
             )
             await ctx.send(embed=embed)
         elif name not in query["team"]:
-            await ctx.send(
-                "Team name is invalid, please try again. Team names are case sensitive"
+            embed = discord.Embed(
+                title="⚠️Command Failed⚠️",
+                    color=discord.Color.red(),
+                description="You do not have a team with that name. Make sure to type the exact team name as it's case sensitive",
             )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
         elif not bool(new):
-            await ctx.send("New name is invalid, please try again.")
+            embed = discord.Embed(
+                title="⚠️Command Failed⚠️",
+                    color=discord.Color.red(),
+                description="The new name you entered is invalid",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
         elif new in query["team"]:
-            await ctx.send(f"Team name, **{new}**, is already in use.")
+            embed = discord.Embed(
+                title="⚠️Command Failed⚠️",
+                    color=discord.Color.red(),
+                description="The new name you entered is already in use",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
         else:
             for x in query["team"]:
                 if x == name:
@@ -429,20 +463,48 @@ class TeamCog(commands.Cog):
             )
             await ctx.send(embed=embed)
         elif name not in query["team"]:
-            await ctx.send(
-                "Team name is invalid, please try again. Team names are case sensitive"
+            embed = discord.Embed(
+                title="⚠️Command Failed⚠️",
+                    color=discord.Color.red(),
+                description="You do not have a team with that name. Make sure to type the exact team name as it's case sensitive",
             )
-        elif id == 0 or id < 0:
-            await ctx.send("Invalid ID, please try again")
-        elif id > len(query["characters"]):
-            await ctx.send("Invalid ID, please try again")
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
+        elif id <= 0 or id > len(query["characters"]):
+            embed = discord.Embed(
+                title="⚠️Command Failed⚠️",
+                    color=discord.Color.red(),
+                description="The character ID you entered does not exist in your inventory",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
         elif pos < 1 or pos > 4:
-            await ctx.send("Invalid position. Positions go from 1-4, please try again")
+            embed = discord.Embed(
+                title="⚠️Command Failed⚠️",
+                    color=discord.Color.red(),
+                description="The position you entered was invalid. Team positions go from 1-4",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
         else:
             character = query["characters"][id - 1]
             if character in query["team"][name]:
                 if query["team"][name].index(character) + 1 == pos:
-                    await ctx.send(f"**{character}** is already on the team")
+                    embed = discord.Embed(
+                        title="⚠️Command Failed⚠️",
+                    color=discord.Color.red(),
+                        description=f"**{character}** is already on the team",
+                    )
+                    embed.set_author(
+                        name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                    )
+                    await ctx.send(embed=embed)
                 else:
                     index = query["team"][name].index(character)
                     self.playerdb.update_one(
@@ -490,11 +552,25 @@ class TeamCog(commands.Cog):
             )
             await ctx.send(embed=embed)
         elif name not in query["team"]:
-            await ctx.send(
-                "Team name is invalid, please try again. Team names are case sensitive"
+            embed = discord.Embed(
+                title="⚠️Command Failed⚠️",
+                    color=discord.Color.red(),
+                description="You do not have a team with that name. Make sure to type the exact team name as it's case sensitive",
             )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
         elif pos < 1 or pos > 4:
-            await ctx.send("Invalid position. Positions go from 1-4, please try again")
+            embed = discord.Embed(
+                title="⚠️Command Failed⚠️",
+                    color=discord.Color.red(),
+                description="The position you entered was invalid. Team positions go from 1-4",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
         else:
             self.playerdb.update_one(
                 {"uid": user}, {"$set": {f"team.{name}.{pos-1}": "Empty"}}

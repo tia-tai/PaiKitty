@@ -113,8 +113,8 @@ class DomainCog(commands.Cog):
             bossquery = self.domaindb.find_one({"role": "boss"})
             if not bool(bossquery):
                 embed = discord.Embed(
-                    title="Command Failed",
-                    color=discord.Color.gold(),
+                    title="⚠️Command Failed⚠️",
+                    color=discord.Color.red(),
                     description="There is no avaliable domain currently, please wait for one to spawn",
                 )
                 embed.set_author(
@@ -186,8 +186,8 @@ class DomainCog(commands.Cog):
             await ctx.send(embed=embed)
         elif not bool(boss):
             embed = discord.Embed(
-                title="Command Failed",
-                color=discord.Color.gold(),
+                title="⚠️Command Failed⚠️",
+                color=discord.Color.red(),
                 description="There is no avaliable domain currently, please wait for one to spawn",
             )
             embed.set_author(
@@ -196,8 +196,8 @@ class DomainCog(commands.Cog):
             await ctx.send(embed=embed)
         elif bool(query["in_wbbt"]):
             embed = discord.Embed(
-                title="Command Failed",
-                color=discord.Color.gold(),
+                title="⚠️Command Failed⚠️",
+                color=discord.Color.red(),
                 description="Only **__1__** domain battle allowed at one instance",
             )
             embed.set_author(
@@ -222,8 +222,8 @@ class DomainCog(commands.Cog):
             team = query["team"][team_name]
             if team == ["Empty", "Empty", "Empty", "Empty"]:
                 embed = discord.Embed(
-                    title="Command Failed",
-                    color=discord.Color.gold(),
+                    title="⚠️Command Failed⚠️",
+                    color=discord.Color.red(),
                     description="Empty teams aren't usable in domain battles. Please set up your team.",
                 )
                 embed.set_author(

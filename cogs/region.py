@@ -62,10 +62,26 @@ class RegionCog(commands.Cog):
         else:
             query2 = self.regdb.find_one({"region": region})
             if not bool(query2):
-                await ctx.send("Region unavailable")
+                embed = discord.Embed(
+                    title="⚠️Command Failed⚠️",
+                    color=discord.Color.red(),
+                    description="The region you entered does not seem to exist",
+                )
+                embed.set_author(
+                    name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                )
+                await ctx.send(embed=embed)
             else:
                 if query["max_location"] < float(region):
-                    await ctx.send("You haven't unlocked that region yet")
+                    embed = discord.Embed(
+                        title="⚠️Command Failed⚠️",
+                        color=discord.Color.red(),
+                        description="The region you entered is locked",
+                    )
+                    embed.set_author(
+                        name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                    )
+                    await ctx.send(embed=embed)
                 else:
                     area = float(f"{region}.01")
                     self.playerdb.update_one(
@@ -153,9 +169,25 @@ class RegionCog(commands.Cog):
             max_loc = query["max_location"]
 
             if floor not in query2["floor"]:
-                await ctx.send("Invalid area")
+                embed = discord.Embed(
+                    title="⚠️Command Failed⚠️",
+                    color=discord.Color.red(),
+                    description="The area you entered does not seem to exist",
+                )
+                embed.set_author(
+                    name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                )
+                await ctx.send(embed=embed)
             elif float(floor) > max_loc:
-                await ctx.send("You haven't unlocked this area yet")
+                embed = discord.Embed(
+                    title="⚠️Command Failed⚠️",
+                    color=discord.Color.red(),
+                    description="The area you entered is locked",
+                )
+                embed.set_author(
+                    name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                )
+                await ctx.send(embed=embed)
             else:
                 self.playerdb.update_one(
                     {"uid": user}, {"$set": {"location": float(floor)}}
@@ -207,9 +239,15 @@ class RegionCog(commands.Cog):
             )
             await ctx.send(embed=embed)
         elif bool(query["in_bt"]):
-            await ctx.send(
-                "You are already in a battle. Only **__1__** battle allowed at any instant"
+            embed = discord.Embed(
+                title="⚠️Command Failed⚠️",
+                color=discord.Color.red(),
+                description="Only **__1__** battle allowed at one instance",
             )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
         else:
             query2 = self.characterdb.find_one(
                 {"uid": user, "character": query["selected"]}
@@ -232,7 +270,15 @@ class RegionCog(commands.Cog):
             elif amount > 1:
                 if query["location"] == query["max_location"]:
                     loc = query["location"]
-                    await ctx.send(f"You haven't unlocked Area **{loc}**")
+                    embed = discord.Embed(
+                        title="⚠️Command Failed⚠️",
+                        color=discord.Color.red(),
+                        description=f"You have not unlocked Area **{loc}**",
+                    )
+                    embed.set_author(
+                        name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                    )
+                    await ctx.send(embed=embed)
                 else:
                     if cquery["ability"] == "Morax\u2019s Blessing":
                         total = int((10 * boss_level * amount) * 1.25)

@@ -128,7 +128,15 @@ class RaidCog(commands.Cog):
             )
             await ctx.send(embed=embed)
         elif difficulty not in self.dif.values() and difficulty not in self.dif.keys():
-            await ctx.send("Use command like `7raid spawn {easy, hard, impossible}`")
+            embed = discord.Embed(
+                title="Usage Example",
+                color=discord.Color.gold(),
+                description="**Example:** `/raid spawn {easy, hard, impossible}`",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
         else:
             if difficulty == "easy" or difficulty == "e":
                 dif_rate = 1
@@ -248,11 +256,35 @@ class RaidCog(commands.Cog):
         else:
             query2 = self.raiddb.find_one({"id": id})
             if not bool(query2):
-                await ctx.send("Invalid ID, please try again")
+                embed = discord.Embed(
+                    title="⚠️Command Failed⚠️",
+                    color=discord.Color.red(),
+                    description="The raid ID you entered does not seem to exist",
+                )
+                embed.set_author(
+                    name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                )
+                await ctx.send(embed=embed)
             elif len(query2["squad"]) == 4:
-                await ctx.send("The raid lobby is full")
+                embed = discord.Embed(
+                    title="⚠️Command Failed⚠️",
+                    color=discord.Color.red(),
+                    description="The raid party is full",
+                )
+                embed.set_author(
+                    name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                )
+                await ctx.send(embed=embed)
             elif query["raid"] != 0:
-                await ctx.send("You are currently in another raid")
+                embed = discord.Embed(
+                    title="⚠️Command Failed⚠️",
+                    color=discord.Color.red(),
+                    description="You can't join this raid party because you are currently in another raid party",
+                )
+                embed.set_author(
+                    name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                )
+                await ctx.send(embed=embed)
             else:
                 if not query2["active"]:
                     self.raiddb.update_one({"id": id}, {"$set": {"active": True}})
@@ -284,7 +316,15 @@ class RaidCog(commands.Cog):
             )
             await ctx.send(embed=embed)
         elif not bool(query["raid"]):
-            await ctx.send("You are not currently in a raid")
+            embed = discord.Embed(
+                title="⚠️Command Failed⚠️",
+                color=discord.Color.red(),
+                description="You are not currently in a raid",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
         else:
             query2 = self.raiddb.find_one({"id": query["raid"]})
             if not bool(len(query2["squad"]) - 1):
@@ -329,11 +369,20 @@ class RaidCog(commands.Cog):
                 id = query["raid"]
             query2 = self.raiddb.find_one({"id": id})
             if not bool(query2):
-                await ctx.send("Invalid ID, please try again")
+                embed = discord.Embed(
+                    title="⚠️Command Failed⚠️",
+                    color=discord.Color.red(),
+                    description="The raid ID you entered does not seem to exist",
+                )
+                embed.set_author(
+                    name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                )
+                await ctx.send(embed=embed)
             else:
                 boss = query2["boss"]
                 level = query2["level"]
-                difi = self.dif[query2["difficulty"]]
+                dif_rate = query2["difficulty"]
+                difi = self.dif[dif_rate]
                 if difi == "easy":
                     amount = 6
                 elif difi == "hard":
@@ -395,7 +444,15 @@ class RaidCog(commands.Cog):
             )
             await ctx.send(embed=embed)
         elif not bool(query["raid"]):
-            await ctx.send("You are not currently in a raid")
+            embed = discord.Embed(
+                title="⚠️Command Failed⚠️",
+                color=discord.Color.red(),
+                description="You are not in a raid party",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
         else:
             query2 = self.raiddb.find_one({"id": query["raid"]})
             index = query2["squad"].index(user)
@@ -405,7 +462,15 @@ class RaidCog(commands.Cog):
                 )
                 await ctx.send("The raid is now **Public**")
             else:
-                await ctx.send("Only the raid leader can make the raid public")
+                embed = discord.Embed(
+                    title="⚠️Command Failed⚠️",
+                    color=discord.Color.red(),
+                    description="This command is restricted. Only the raid leader can public the raid",
+                )
+                embed.set_author(
+                    name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                )
+                await ctx.send(embed=embed)
 
     @raid.command(name="private", with_app_command=True, aliases=["priv"])
     async def priv(self, ctx):
@@ -423,7 +488,15 @@ class RaidCog(commands.Cog):
             )
             await ctx.send(embed=embed)
         elif not bool(query["raid"]):
-            await ctx.send("You are not currently in a raid")
+            embed = discord.Embed(
+                title="⚠️Command Failed⚠️",
+                color=discord.Color.red(),
+                description="You are not in a raid party",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
         else:
             query2 = self.raiddb.find_one({"id": query["raid"]})
             index = query2["squad"].index(user)
@@ -433,7 +506,15 @@ class RaidCog(commands.Cog):
                 )
                 await ctx.send("The raid is now **Private**")
             else:
-                await ctx.send("Only the raid leader can make the raid private")
+                embed = discord.Embed(
+                    title="⚠️Command Failed⚠️",
+                    color=discord.Color.red(),
+                    description="This command is restricted. Only the raid leader can private the raid",
+                )
+                embed.set_author(
+                    name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                )
+                await ctx.send(embed=embed)
 
     @raid.command(name="parties", with_app_command=True)
     async def parties(self, ctx, *, filter: str = "None"):
@@ -461,7 +542,15 @@ class RaidCog(commands.Cog):
             query2 = self.raiddb.count_documents({"public": True, "started": False})
 
             if query2 == 0:
-                await ctx.send("There are no raids currently public")
+                embed = discord.Embed(
+                    title="⚠️Command Failed⚠️",
+                    color=discord.Color.red(),
+                    description="There are no raid parties public currently",
+                )
+                embed.set_author(
+                    name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                )
+                await ctx.send(embed=embed)
             else:
                 query3 = self.raiddb.find({"public": True, "started": False})
                 raids = []
@@ -536,7 +625,15 @@ class RaidCog(commands.Cog):
             )
             await ctx.send(embed=embed)
         elif not bool(query["raid"]):
-            await ctx.send("You are not in a raid currently")
+            embed = discord.Embed(
+                title="⚠️Command Failed⚠️",
+                color=discord.Color.red(),
+                description="You are not in a raid party",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
         else:
             query2 = self.raiddb.find_one({"id": query["raid"]})
             boss = query2["boss"]
@@ -684,11 +781,27 @@ class RaidCog(commands.Cog):
             )
             await ctx.send(embed=embed)
         elif not bool(query["raid"]):
-            await ctx.send("You are not in a raid currently")
+            embed = discord.Embed(
+                title="⚠️Command Failed⚠️",
+                color=discord.Color.red(),
+                description="You are not in a raid party",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
         else:
             query2 = self.raiddb.find_one({"id": query["raid"]})
             if bool(query2["started"]):
-                await ctx.send("Your raid has already begun")
+                embed = discord.Embed(
+                    title="⚠️Command Failed⚠️",
+                    color=discord.Color.red(),
+                    description="The raid has already started",
+                )
+                embed.set_author(
+                    name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                )
+                await ctx.send(embed=embed)
             else:
                 team = query2["squad"]
                 if not bool(team.index(ctx.author.id)):
@@ -702,9 +815,15 @@ class RaidCog(commands.Cog):
                             "Your raid has been started. Use `7raid battle` to fight the boss."
                         )
                 else:
-                    await ctx.send(
-                        "You are not the raid leader, you can't start the raid."
+                    embed = discord.Embed(
+                        title="⚠️Command Failed⚠️",
+                        color=discord.Color.red(),
+                        description="This command is restricted. Only the raid leader can start the raid",
                     )
+                    embed.set_author(
+                        name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                    )
+                    await ctx.send(embed=embed)
 
     @raid.command(name="battle", with_app_command=True, aliases=["bt"])
     async def battle(self, ctx):
@@ -721,16 +840,40 @@ class RaidCog(commands.Cog):
                 name=ctx.author.display_name, icon_url=ctx.author.display_avatar
             )
             await ctx.send(embed=embed)
+
         elif not bool(query["raid"]):
-            await ctx.send("You aren't in a raid")
-        elif bool(query["in_rdbt"]):
-            await ctx.send(
-                "You are already in a raid battle, only **__1__** raid battle is allowed at any instant"
+            embed = discord.Embed(
+                title="⚠️Command Failed⚠️",
+                color=discord.Color.red(),
+                description="You are not in a raid party",
             )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
+
+        elif bool(query["in_rdbt"]):
+            embed = discord.Embed(
+                title="⚠️Command Failed⚠️",
+                color=discord.Color.red(),
+                description="Only **__1__** raid battle allowed at one instance",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
         else:
             query2 = self.raiddb.find_one({"id": query["raid"]})
             if not bool(query2["started"]):
-                await ctx.send("The raid has not been started yet.")
+                embed = discord.Embed(
+                    title="⚠️Command Failed⚠️",
+                    color=discord.Color.red(),
+                    description="The raid has not started",
+                )
+                embed.set_author(
+                    name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                )
+                await ctx.send(embed=embed)
             else:
                 self.playerdb.update_one({"uid": user}, {"$set": {"in_rdbt": True}})
                 round = 0
@@ -739,7 +882,15 @@ class RaidCog(commands.Cog):
                 team_name = list(query["team"].keys())[selected - 1]
                 team = query["team"][team_name]
                 if team == ["Empty", "Empty", "Empty", "Empty"]:
-                    await ctx.send("Please set up your team to raid")
+                    embed = discord.Embed(
+                        title="⚠️Command Failed⚠️",
+                        color=discord.Color.red(),
+                        description="Empty teams aren't usable in raid battles. Please set up your team.",
+                    )
+                    embed.set_author(
+                        name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                    )
+                    await ctx.send(embed=embed)
                 else:
                     bossquery = self.chardb.find_one({"character": query2["boss"]})
                     elements = []

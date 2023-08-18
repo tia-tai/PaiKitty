@@ -101,15 +101,41 @@ class SimpleEconCog(commands.Cog):
                 )
                 await ctx.send(embed=embed)
             elif amount <= 0:
-                await ctx.send("Amount must be positive and non-zero")
+                embed = discord.Embed(
+                    title="⚠️Command Failed⚠️",
+                    color=discord.Color.red(),
+                    description="The amount of Painom must be greater than zero",
+                )
+                embed.set_author(
+                    name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                )
+                await ctx.send(embed=embed)
             else:
                 userid = user.id
                 query2 = self.playerdb.find_one({"uid": userid})
 
                 if not bool(query2):
-                    await ctx.send(f"User **{user.display_name}** is not registered")
+                    embed = discord.Embed(
+                        title="⚠️Command Failed⚠️",
+                    color=discord.Color.red(),
+                        description=f"**{user.display_name}** doesn't appear to have started their adventure yet in the PaiVerse.",
+                    )
+                    embed.set_author(
+                        name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                    )
+                    await ctx.send(embed=embed)
                 else:
                     if query["painom"] < amount:
+                        embed = discord.Embed(
+                            title="⚠️Command Failed⚠️",
+                    color=discord.Color.red(),
+                            description="The amount of Painom is greater than your balance",
+                        )
+                        embed.set_author(
+                            name=ctx.author.display_name,
+                            icon_url=ctx.author.display_avatar,
+                        )
+                        await ctx.send(embed=embed)
                         await ctx.send("Amount is greater than balance")
                     else:
                         # Take Paimon from your balance and give it to the other user
@@ -185,7 +211,15 @@ class SimpleEconCog(commands.Cog):
                         f"**Transaction Successful** You bought **{amount} wish** for **{amount*160}** painoms"
                     )
                 else:
-                    await ctx.send("The price is greater than your balance")
+                    embed = discord.Embed(
+                        title="⚠️Command Failed⚠️",
+                    color=discord.Color.red(),
+                        description="The price of the items are greater than your balance",
+                    )
+                    embed.set_author(
+                        name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                    )
+                    await ctx.send(embed=embed)
             elif id == 2:
                 if query["painom"] >= 16000 * amount:
                     self.playerdb.update_one(
@@ -201,9 +235,25 @@ class SimpleEconCog(commands.Cog):
                         f"**Transaction Successful** You bought **{amount} lucky wish** for **{amount*16000}** painoms"
                     )
                 else:
-                    await ctx.send("The price is greater than your balance")
+                    embed = discord.Embed(
+                        title="⚠️Command Failed⚠️",
+                    color=discord.Color.red(),
+                        description="The price of the items are greater than your balance",
+                    )
+                    embed.set_author(
+                        name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                    )
+                    await ctx.send(embed=embed)
             else:
-                await ctx.send("Use command like `7buy {id} {amount(Optional)}`")
+                embed = discord.Embed(
+                    title="Usage Example",
+                    color=discord.Color.gold(),
+                    description="**Example:** `/buy {id from shop} {amount}`",
+                )
+                embed.set_author(
+                    name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                )
+                await ctx.send(embed=embed)
 
 
 async def setup(bot):

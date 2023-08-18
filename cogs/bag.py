@@ -40,8 +40,8 @@ class BagCog(commands.Cog):
         else:
             if not bool(query["bag"]):
                 embed = discord.Embed(
-                    title="Command Failed",
-                    color=discord.Color.gold(),
+                    title="⚠️Command Failed⚠️",
+                    color=discord.Color.red(),
                     description="Your bag is currently empty. Try you luck with `/wish` and `/lucky` to get some weapons",
                 )
                 embed.set_author(

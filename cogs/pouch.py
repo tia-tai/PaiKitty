@@ -117,8 +117,8 @@ class PouchCog(commands.Cog):
             await ctx.send(embed=embed)
         elif amount < 0:
             embed = discord.Embed(
-                title="Command Failed",
-                color=discord.Color.gold(),
+                title="⚠️Command Failed⚠️",
+                color=discord.Color.red(),
                 description="The amount of spirit crystals you want to level up to level 2 must be a positive and non-zero amount",
             )
             embed.set_author(
@@ -133,8 +133,8 @@ class PouchCog(commands.Cog):
             count = query2[element_full]["l1"]
             if amount * 6 > count:
                 embed = discord.Embed(
-                    title="Command Failed",
-                    color=discord.Color.gold(),
+                    title="⚠️Command Failed⚠️",
+                    color=discord.Color.red(),
                     description=f"You only have enough for **__{int(count/6)}__ Level 2 {element_full.title()} {self.elem.ele_crystal(element.lower())}**",
                 )
                 embed.set_author(
@@ -192,8 +192,8 @@ class PouchCog(commands.Cog):
             await ctx.send(embed=embed)
         elif id < 0 or id > len(query["characters"]):
             embed = discord.Embed(
-                title="Command Failed",
-                color=discord.Color.gold(),
+                title="⚠️Command Failed⚠️",
+                color=discord.Color.red(),
                 description="The character ID you entered does not exist in your inventory",
             )
             embed.set_author(
@@ -206,8 +206,8 @@ class PouchCog(commands.Cog):
             cquery = self.chardb.find_one({"character": card})
             if query2["evo"] == 3:
                 embed = discord.Embed(
-                    title="Command Failed",
-                    color=discord.Color.gold(),
+                    title="⚠️Command Failed⚠️",
+                    color=discord.Color.red(),
                     description=f"Your **__Terminus__ {card}** is already at max promotion",
                 )
                 embed.set_author(
@@ -217,8 +217,8 @@ class PouchCog(commands.Cog):
                 await ctx.send(embed=embed)
             elif query2["level"] < 100:
                 embed = discord.Embed(
-                    title="Command Failed",
-                    color=discord.Color.gold(),
+                    title="⚠️Command Failed⚠️",
+                    color=discord.Color.red(),
                     description=f"**{card}** must be level 100 to promote",
                 )
                 embed.set_author(
@@ -240,8 +240,8 @@ class PouchCog(commands.Cog):
 
                 if query3[f"{element} spirit crystal"][f"l{evo}"] < material[evo - 1]:
                     embed = discord.Embed(
-                        title="Command Failed",
-                        color=discord.Color.gold(),
+                        title="⚠️Command Failed⚠️",
+                    color=discord.Color.red(),
                         description=f"You don't have enough Level {evo} {element} spirit crystals. The promotion requires **__{material[evo-1]}__ Level {evo-1} {element} spirit crystals**",
                     )
                     embed.set_author(
@@ -250,8 +250,8 @@ class PouchCog(commands.Cog):
                     await ctx.send(embed=embed)
                 elif query["painom"] < cost[evo - 1]:
                     embed = discord.Embed(
-                        title="Command Failed",
-                        color=discord.Color.gold(),
+                        title="⚠️Command Failed⚠️",
+                    color=discord.Color.red(),
                         description=f"You don't have enough painom. The promotion costs **{cost[0]} Painoms**",
                     )
                     embed.set_author(

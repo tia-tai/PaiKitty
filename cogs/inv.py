@@ -175,8 +175,8 @@ class InvCog(commands.Cog):
                 await ctx.send("Your inventory is now sorted by **Tier Ranking**")
             else:
                 embed = discord.Embed(
-                    title="Command Failed",
-                    color=discord.Color.gold(),
+                    title="⚠️Command Failed⚠️",
+                    color=discord.Color.red(),
                     description="We could not sort your inventory by the category you choose. The current categories are sort by are level, promotion, or tier",
                 )
                 embed.set_author(
@@ -213,8 +213,8 @@ class InvCog(commands.Cog):
             else:
                 if len(query["characters"]) < character or character < 0:
                     embed = discord.Embed(
-                        title="Command Failed",
-                        color=discord.Color.gold(),
+                        title="⚠️Command Failed⚠️",
+                    color=discord.Color.red(),
                         description="The character ID you entered does not exist in your inventory",
                     )
                     embed.set_author(

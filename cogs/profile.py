@@ -36,7 +36,15 @@ class ProfileCog(commands.Cog):
             member = await self.bot.fetch_user(user)
 
             if not bool(query2):
-                await ctx.send(f"User **{member.display_name}** is not registered")
+                embed = discord.Embed(
+                    title="⚠️Command Failed⚠️",
+                    color=discord.Color.red(),
+                    description=f"**{member.display_name}** doesn't appear to have started their adventure yet in the PaiVerse.",
+                )
+                embed.set_author(
+                    name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                )
+                await ctx.send(embed=embed)
             else:
                 coma = Comma()
 

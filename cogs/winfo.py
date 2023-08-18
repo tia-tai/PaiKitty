@@ -110,9 +110,15 @@ class WinfoCog(commands.Cog):
                 dex_buttons.author = ctx.author
                 await dex_buttons.send(ctx)
             else:
-                await ctx.send(
-                    "Invalid weapon, please try again with the full name of the weapon"
+                embed = discord.Embed(
+                    title="⚠️Command Failed⚠️",
+                    color=discord.Color.red(),
+                    description="The weapon you entered does not seem to exist. Try again with the full name of the weapon",
                 )
+                embed.set_author(
+                    name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                )
+                await ctx.send(embed=embed)
 
 
 async def setup(bot):

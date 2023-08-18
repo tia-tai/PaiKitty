@@ -42,8 +42,8 @@ class EquipCog(commands.Cog):
             else:
                 if len(query["characters"]) < id or id < 0:
                     embed = discord.Embed(
-                        title="Command Failed",
-                        color=discord.Color.gold(),
+                        title="⚠️Command Failed⚠️",
+                        color=discord.Color.red(),
                         description="The character ID you entered does not exist in your inventory",
                     )
                     embed.set_author(
@@ -88,8 +88,8 @@ class EquipCog(commands.Cog):
         else:
             if len(query["characters"]) < character or len(query["bag"]) < weapon:
                 embed = discord.Embed(
-                    title="Command Failed",
-                    color=discord.Color.gold(),
+                    title="⚠️Command Failed⚠️",
+                    color=discord.Color.red(),
                     description="The character ID or weapon ID you entered does not exist in your inventory",
                 )
                 embed.set_author(
@@ -104,8 +104,8 @@ class EquipCog(commands.Cog):
 
                 if query2["in-use"] == query2["amount"]:
                     embed = discord.Embed(
-                        title="Command Failed",
-                        color=discord.Color.gold(),
+                        title="⚠️Command Failed⚠️",
+                        color=discord.Color.red(),
                         description=f"All of your **{weapon_name}** are in use",
                     )
                     embed.set_author(
@@ -116,8 +116,8 @@ class EquipCog(commands.Cog):
                     wtype = cquery["type"]
                     if wtype != query2["type"]:
                         embed = discord.Embed(
-                            title="Command Failed",
-                            color=discord.Color.gold(),
+                            title="⚠️Command Failed⚠️",
+                            color=discord.Color.red(),
                             description=f"**{character_name}** can only be equip with **{wtype}** weapons",
                         )
                         embed.set_author(
@@ -178,8 +178,8 @@ class EquipCog(commands.Cog):
         else:
             if len(query["characters"]) < character:
                 embed = discord.Embed(
-                    title="Command Failed",
-                    color=discord.Color.gold(),
+                    title="⚠️Command Failed⚠️",
+                    color=discord.Color.red(),
                     description="The character ID you entered does not exist in your inventory",
                 )
                 embed.set_author(
@@ -195,8 +195,8 @@ class EquipCog(commands.Cog):
 
                 if weapon_name == "No Weapon":
                     embed = discord.Embed(
-                        title="Command Failed",
-                        color=discord.Color.gold(),
+                        title="⚠️Command Failed⚠️",
+                        color=discord.Color.red(),
                         description=f"**{character_name}** is not equipt with a weapon",
                     )
                     embed.set_author(

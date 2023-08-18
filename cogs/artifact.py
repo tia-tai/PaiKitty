@@ -66,8 +66,8 @@ class ArtifactCog(commands.Cog):
 
             if not bool(artifacts):
                 embed = discord.Embed(
-                    title="Command Failed",
-                    color=discord.Color.gold(),
+                    title="⚠️Command Failed⚠️",
+                    color=discord.Color.red(),
                     description="You currently own no artifact",
                 )
                 embed.set_author(
@@ -171,8 +171,8 @@ class ArtifactCog(commands.Cog):
             query2 = self.artifactdb.find_one({"uid": user, "id": id})
             if not bool(query2):
                 embed = discord.Embed(
-                    title="Command Failed",
-                    color=discord.Color.gold(),
+                    title="⚠️Command Failed⚠️",
+                    color=discord.Color.red(),
                     description="The artifact ID you entered does not exist",
                 )
                 embed.set_author(
@@ -246,8 +246,8 @@ class ArtifactCog(commands.Cog):
         else:
             if len(query["characters"]) < character - 1 or character < 0:
                 embed = discord.Embed(
-                    title="Command Failed",
-                    color=discord.Color.gold(),
+                    title="⚠️Command Failed⚠️",
+                    color=discord.Color.red(),
                     description="The character ID you entered does not exist in your inventory",
                 )
                 embed.set_author(
@@ -258,8 +258,8 @@ class ArtifactCog(commands.Cog):
                 query2 = self.artifactdb.find_one({"uid": user, "id": id})
                 if not bool(query2):
                     embed = discord.Embed(
-                        title="Command Failed",
-                        color=discord.Color.gold(),
+                        title="⚠️Command Failed⚠️",
+                        color=discord.Color.red(),
                         description="The artifact ID you entered does not exist",
                     )
                     embed.set_author(
@@ -270,8 +270,8 @@ class ArtifactCog(commands.Cog):
                 elif bool(query2["equip"]):
                     equip = query2["equip"]
                     embed = discord.Embed(
-                        title="Command Failed",
-                        color=discord.Color.gold(),
+                        title="⚠️Command Failed⚠️",
+                        color=discord.Color.red(),
                         description=f"The artifact is held by **{equip}**. Use `/artifact unequip` first to take the artifact from **{equip}**",
                     )
                     embed.set_author(
@@ -336,8 +336,8 @@ class ArtifactCog(commands.Cog):
             atype = atype.lower()
             if len(query["characters"]) < character - 1 or character < 0:
                 embed = discord.Embed(
-                    title="Command Failed",
-                    color=discord.Color.gold(),
+                    title="⚠️Command Failed⚠️",
+                    color=discord.Color.red(),
                     description="The character ID you entered does not exist in your inventory",
                 )
                 embed.set_author(
@@ -406,8 +406,8 @@ class ArtifactCog(commands.Cog):
             query2 = self.artifactdb.find_one({"uid": user, "id": artifact})
             if not bool(query2):
                 embed = discord.Embed(
-                    title="Command Failed",
-                    color=discord.Color.gold(),
+                    title="⚠️Command Failed⚠️",
+                    color=discord.Color.red(),
                     description="The artifact ID you entered does not exist",
                 )
                 embed.set_author(
@@ -427,8 +427,8 @@ class ArtifactCog(commands.Cog):
                 pass
             elif query2["level"] >= lvl or lvl > 20:
                 embed = discord.Embed(
-                    title="Command Failed",
-                    color=discord.Color.gold(),
+                    title="⚠️Command Failed⚠️",
+                    color=discord.Color.red(),
                     description="The level must be greater than the current level and no greater than level 20",
                 )
                 embed.set_author(
@@ -451,8 +451,8 @@ class ArtifactCog(commands.Cog):
 
                 if materials < materialcost:
                     embed = discord.Embed(
-                        title="Command Failed",
-                        color=discord.Color.gold(),
+                        title="⚠️Command Failed⚠️",
+                        color=discord.Color.red(),
                         description=f"You don't have enough artifacts to upgrade **{name}** up to level __{lvl}__",
                     )
                     embed.set_author(

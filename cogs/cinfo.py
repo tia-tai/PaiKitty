@@ -133,8 +133,8 @@ class CinfoCog(commands.Cog):
                 await dex_buttons.send(ctx)
             else:
                 embed = discord.Embed(
-                    title="Command Failed",
-                    color=discord.Color.gold(),
+                    title="⚠️Command Failed⚠️",
+                    color=discord.Color.red(),
                     description="The character name you entered doesn't exist",
                 )
                 embed.set_author(
