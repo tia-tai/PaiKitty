@@ -251,3 +251,19 @@ class Promote_Button(discord.ui.View):
     ):
         await interaction.response.defer()
         await self.message.delete()
+
+
+class Delete_Buttons(discord.ui.View):
+    # Used to delete embeds
+
+    async def send(self, ctx):
+        self.message = await ctx.send(embed=self.data, view=self)
+
+    async def interaction_check(self, interaction: discord.Interaction):
+        return interaction.user.id == self.author.id
+
+    @discord.ui.button(style=discord.ButtonStyle.danger, emoji="🗑️")
+    async def trash_button(
+        self, interaction: discord.Interaction, button: discord.ui.Button
+    ):
+        await self.message.delete()

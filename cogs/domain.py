@@ -100,11 +100,27 @@ class DomainCog(commands.Cog):
         query = self.playerdb.find_one({"uid": user})
 
         if not bool(query):
-            await ctx.send("Use `7start` to began your adventure")
+            embed = discord.Embed(
+                title="Greetings Traveler!",
+                color=discord.Color.gold(),
+                description="It seems that you are new to the PaiVerse. Use `/start` to begin your adventure",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
         else:
             bossquery = self.domaindb.find_one({"role": "boss"})
             if not bool(bossquery):
-                await ctx.send("A world boss hasn't spawned yet")
+                embed = discord.Embed(
+                    title="Command Failed",
+                    color=discord.Color.gold(),
+                    description="There is no avaliable domain currently, please wait for one to spawn",
+                )
+                embed.set_author(
+                    name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                )
+                await ctx.send(embed=embed)
             else:
                 boss = bossquery["boss"]
                 cquery = self.dbossdb.find_one({"boss": boss})
@@ -159,13 +175,35 @@ class DomainCog(commands.Cog):
         boss = self.domaindb.find_one({"role": "boss"})
 
         if not bool(query):
-            await ctx.send("Use `7start` to began your adventure")
-        elif not bool(boss):
-            await ctx.send("The world boss has not been summoned yet")
-        elif bool(query["in_wbbt"]):
-            await ctx.send(
-                "You are already in a world boss battle, only **__1__** world boss battle is allowed at any instant"
+            embed = discord.Embed(
+                title="Greetings Traveler!",
+                color=discord.Color.gold(),
+                description="It seems that you are new to the PaiVerse. Use `/start` to begin your adventure",
             )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
+        elif not bool(boss):
+            embed = discord.Embed(
+                title="Command Failed",
+                color=discord.Color.gold(),
+                description="There is no avaliable domain currently, please wait for one to spawn",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
+        elif bool(query["in_wbbt"]):
+            embed = discord.Embed(
+                title="Command Failed",
+                color=discord.Color.gold(),
+                description="Only **__1__** domain battle allowed at one instance",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
         else:
             self.playerdb.update_one({"uid": user}, {"$set": {"in_wbbt": True}})
             query3 = self.domaindb.find_one({"uid": user})
@@ -183,7 +221,15 @@ class DomainCog(commands.Cog):
             team_name = list(query["team"].keys())[selected - 1]
             team = query["team"][team_name]
             if team == ["Empty", "Empty", "Empty", "Empty"]:
-                await ctx.send("Please set up your team to raid")
+                embed = discord.Embed(
+                    title="Command Failed",
+                    color=discord.Color.gold(),
+                    description="Empty teams aren't usable in domain battles. Please set up your team.",
+                )
+                embed.set_author(
+                    name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                )
+                await ctx.send(embed=embed)
             else:
                 bossquery = self.dbossdb.find_one({"boss": boss["boss"]})
                 elements = []

@@ -7,6 +7,8 @@ from easy.filter import Filter
 from easy.misc import Misc
 from easy.element import Element
 from easy.sort import Sort
+from easy.interaction import TwoPage_Buttons
+from easy.artgenerate import Artgenerate
 
 
 class InvCog(commands.Cog):
@@ -22,6 +24,7 @@ class InvCog(commands.Cog):
         self.misc = Misc()
         self.element = Element()
         self.mess = Sort()
+        self.artgen = Artgenerate()
 
     @commands.hybrid_group(
         name="inventory",
@@ -35,7 +38,15 @@ class InvCog(commands.Cog):
         query = self.playerdb.find_one({"uid": user})
 
         if not bool(query):
-            await ctx.send("Use `7start` to began your adventure")
+            embed = discord.Embed(
+                title="Greetings Traveler!",
+                color=discord.Color.gold(),
+                description="It seems that you are new to the PaiVerse. Use `/start` to begin your adventure",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
         else:
             fil_ele, fil_ability, fil_wtype = Filter().cfilter(filter)
 
@@ -110,9 +121,25 @@ class InvCog(commands.Cog):
         query = self.playerdb.find_one({"uid": user})
 
         if not bool(query):
-            await ctx.send("Use `7start` to began your adventure")
+            embed = discord.Embed(
+                title="Greetings Traveler!",
+                color=discord.Color.gold(),
+                description="It seems that you are new to the PaiVerse. Use `/start` to begin your adventure",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
         elif not bool(category):
-            await ctx.send("Use command like `7inventory sort {Level/Promotion/Tier}`")
+            embed = discord.Embed(
+                title="Usage Example",
+                color=discord.Color.gold(),
+                description="**Example:** `/inventory sort {Level/Promotion/Tier}`",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
         else:
             group = category.lower()
             characters = query["characters"]
@@ -147,9 +174,15 @@ class InvCog(commands.Cog):
                 self.playerdb.update_one({"uid": user}, {"$set": {"characters": new}})
                 await ctx.send("Your inventory is now sorted by **Tier Ranking**")
             else:
-                await ctx.send(
-                    "The categories that inventory are sort by are level, promotion, or tier"
+                embed = discord.Embed(
+                    title="Command Failed",
+                    color=discord.Color.gold(),
+                    description="We could not sort your inventory by the category you choose. The current categories are sort by are level, promotion, or tier",
                 )
+                embed.set_author(
+                    name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                )
+                await ctx.send(embed=embed)
 
     @commands.hybrid_command(name="info", with_app_command=True)
     async def info(self, ctx, character: int = 0):
@@ -157,13 +190,37 @@ class InvCog(commands.Cog):
         query = self.playerdb.find_one({"uid": user})
 
         if not bool(query):
-            await ctx.send("Use `7start` to began your adventure")
+            embed = discord.Embed(
+                title="Greetings Traveler!",
+                color=discord.Color.gold(),
+                description="It seems that you are new to the PaiVerse. Use `/start` to begin your adventure",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
         else:
             if not bool(character):
-                await ctx.send("Use command like `7info {character ID}`")
+                embed = discord.Embed(
+                    title="Usage Example",
+                    color=discord.Color.gold(),
+                    description="**Example:** `/info {character ID}`",
+                )
+                embed.set_author(
+                    name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                )
+                await ctx.send(embed=embed)
             else:
                 if len(query["characters"]) < character or character < 0:
-                    await ctx.send("Invalid ID")
+                    embed = discord.Embed(
+                        title="Command Failed",
+                        color=discord.Color.gold(),
+                        description="The character ID you entered does not exist in your inventory",
+                    )
+                    embed.set_author(
+                        name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                    )
+                    await ctx.send(embed=embed)
                 else:
                     character_name = query["characters"][character - 1]
                     id = character
@@ -275,7 +332,42 @@ class InvCog(commands.Cog):
                     embed.set_thumbnail(
                         url="https://images-ext-1.discordapp.net/external/nUzg6CnEriXyHzF2ux1sgnOQFcDwxnetX4SUtQO0Rmw/%3Fsize%3D4096/https/cdn.discordapp.com/avatars/902284084741546014/9104d61c1b0933f0adc6a6a5485ec48d.png?width=624&height=624"
                     )
-                    await ctx.send(embed=embed)
+
+                    stuff = {}
+                    index = -1
+                    for x in range(5):
+                        index += 1
+                        artifact = query2["artifact"][index]
+                        if artifact != "Empty":
+                            ainfo = self.artgen.lister(artifact, user, character_name)
+
+                            title = f"{artifact} {ainfo[0]}"
+                            des = f"**ID:** {ainfo[1]}\n**Crit Rate:** {ainfo[2]}%\n**Crit DMG:** {ainfo[3]}%\n**ATK%:** {ainfo[4]}%\n**DEF:** {ainfo[5]}\n**HP:** {ainfo[6]}\n**Element:** {ainfo[7]}\n**Ele Bonus:** {ainfo[8]}%"
+
+                            stuff.update({title: des})
+
+                    embed2 = discord.Embed(
+                        title=f"__{self.misc.promo_rank(evo)}__ {character_name} | Level {level}",
+                        color=self.element.ele_color(ele),
+                    )
+                    embed2.set_author(
+                        name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                    )
+
+                    stuffs = list(stuff.keys())
+                    for x in range(len(stuffs)):
+                        embed2.add_field(
+                            name=stuffs[x],
+                            value=stuff[stuffs[x]],
+                        )
+                    embed2.set_footer(text=f"Character ID: {id}")
+                    embed2.set_thumbnail(url=image)
+                    pages = [embed, embed2]
+
+                    dex_buttons = TwoPage_Buttons()
+                    dex_buttons.data = pages
+                    dex_buttons.author = ctx.author
+                    await dex_buttons.send(ctx)
 
 
 async def setup(bot):

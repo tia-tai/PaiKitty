@@ -28,10 +28,26 @@ class BagCog(commands.Cog):
         query = self.playerdb.find_one({"uid": user})
 
         if not bool(query):
-            await ctx.send("Use `7start` to began your adventure")
+            embed = discord.Embed(
+                title="Greetings Traveler!",
+                color=discord.Color.gold(),
+                description="It seems that you are new to the PaiVerse. Use `/start` to begin your adventure",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
         else:
             if not bool(query["bag"]):
-                await ctx.send("Your bag is empty")
+                embed = discord.Embed(
+                    title="Command Failed",
+                    color=discord.Color.gold(),
+                    description="Your bag is currently empty. Try you luck with `/wish` and `/lucky` to get some weapons",
+                )
+                embed.set_author(
+                    name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                )
+                await ctx.send(embed=embed)
             else:
                 filter = filter.lower()
                 if filter not in self.weapon_types:
@@ -105,7 +121,15 @@ class BagCog(commands.Cog):
         query = self.playerdb.find_one({"uid": user})
 
         if not bool(query):
-            await ctx.send("Use `7start` to began your adventure")
+            embed = discord.Embed(
+                title="Greetings Traveler!",
+                color=discord.Color.gold(),
+                description="It seems that you are new to the PaiVerse. Use `/start` to begin your adventure",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
         else:
             weapons = query["bag"]
             new = []

@@ -3,6 +3,7 @@ from discord.ext import commands
 from pymongo import MongoClient
 from easy.interaction import Dex_Buttons
 from easy.autofill import AutoFill
+from easy.interaction import Delete_Buttons
 
 
 class WinfoCog(commands.Cog):
@@ -69,7 +70,15 @@ class WinfoCog(commands.Cog):
     @commands.hybrid_command(name="winfo", with_app_command=True)
     async def winfo(self, ctx, *, weapon: str = None):
         if not bool(weapon):
-            await ctx.send("Use command like `7winfo {full weapon name}`")
+            embed = discord.Embed(
+                title="Usage Example",
+                color=discord.Color.gold(),
+                description="**Example:** `/winfo {full weapon name}`",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
         else:
             weapon = weapon.title().replace("'", "\u2019").replace("\u2019S", "\u2019s")
 
@@ -96,7 +105,10 @@ class WinfoCog(commands.Cog):
                     name=ctx.author.display_name, icon_url=ctx.author.display_avatar
                 )
                 embed.set_thumbnail(url=img)
-                await ctx.send(embed=embed)
+                dex_buttons = Delete_Buttons()
+                dex_buttons.data = embed
+                dex_buttons.author = ctx.author
+                await dex_buttons.send(ctx)
             else:
                 await ctx.send(
                     "Invalid weapon, please try again with the full name of the weapon"

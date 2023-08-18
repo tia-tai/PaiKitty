@@ -38,7 +38,15 @@ class PouchCog(commands.Cog):
         query = self.playerdb.find_one({"uid": user})
 
         if not bool(query):
-            await ctx.send("Use `7start` to began your adventure")
+            embed = discord.Embed(
+                title="Greetings Traveler!",
+                color=discord.Color.gold(),
+                description="It seems that you are new to the PaiVerse. Use `/start` to begin your adventure",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
         else:
             pages = []
             level = 0
@@ -88,15 +96,35 @@ class PouchCog(commands.Cog):
         query = self.playerdb.find_one({"uid": user})
 
         if not bool(query):
-            await ctx.send("Use `7start` to began your adventure")
+            embed = discord.Embed(
+                title="Greetings Traveler!",
+                color=discord.Color.gold(),
+                description="It seems that you are new to the PaiVerse. Use `/start` to begin your adventure",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
         elif not bool(amount) and not bool(element):
-            await ctx.send(
-                "Use command like `7upgrade {element of spirit crystal} {amount}`"
+            embed = discord.Embed(
+                title="Usage Example",
+                color=discord.Color.gold(),
+                description="**Example:** `/upgrade {element of spirit crystal} {amount of level 1 crystals}`",
             )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
         elif amount < 0:
-            await ctx.send(
-                "The amount of spirit crystals you want to level up to level 2 must be a positive and non-zero amount"
+            embed = discord.Embed(
+                title="Command Failed",
+                color=discord.Color.gold(),
+                description="The amount of spirit crystals you want to level up to level 2 must be a positive and non-zero amount",
             )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
         elif element.lower() not in self.elements:
             await ctx.send("Invalid element, please try again")
         else:
@@ -104,9 +132,15 @@ class PouchCog(commands.Cog):
             element_full = element.lower() + " spirit crystal"
             count = query2[element_full]["l1"]
             if amount * 6 > count:
-                await ctx.send(
-                    f"You only have enough for **__{int(count/6)}__ Level 2 {element_full.title()} {self.elem.ele_crystal(element.lower())}**"
+                embed = discord.Embed(
+                    title="Command Failed",
+                    color=discord.Color.gold(),
+                    description=f"You only have enough for **__{int(count/6)}__ Level 2 {element_full.title()} {self.elem.ele_crystal(element.lower())}**",
                 )
+                embed.set_author(
+                    name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                )
+                await ctx.send(embed=embed)
             else:
                 total = count - amount * 6
                 increase = query2[element_full]["l2"] + amount
@@ -137,23 +171,63 @@ class PouchCog(commands.Cog):
         query = self.playerdb.find_one({"uid": user})
 
         if not bool(query):
-            await ctx.send("Use `7start` to began your adventure")
-        elif id == 0:
-            await ctx.send("Use command like `7promote {character ID}`")
+            embed = discord.Embed(
+                title="Greetings Traveler!",
+                color=discord.Color.gold(),
+                description="It seems that you are new to the PaiVerse. Use `/start` to begin your adventure",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
+        elif not bool(id):
+            embed = discord.Embed(
+                title="Usage Example",
+                color=discord.Color.gold(),
+                description="**Example:** `/promote {character ID}`",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
         elif id < 0 or id > len(query["characters"]):
-            await ctx.send("Invalid ID, please try again")
+            embed = discord.Embed(
+                title="Command Failed",
+                color=discord.Color.gold(),
+                description="The character ID you entered does not exist in your inventory",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
         else:
             card = query["characters"][id - 1]
             query2 = self.characterdb.find_one({"uid": user, "character": card})
+            cquery = self.chardb.find_one({"character": card})
             if query2["evo"] == 3:
-                await ctx.send(
-                    f"Your **__Terminus__ {card}** is already at max promotion"
+                embed = discord.Embed(
+                    title="Command Failed",
+                    color=discord.Color.gold(),
+                    description=f"Your **__Terminus__ {card}** is already at max promotion",
                 )
+                embed.set_author(
+                    name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                )
+                embed.set_thumbnail(url=cquery["image"])
+                await ctx.send(embed=embed)
             elif query2["level"] < 100:
-                await ctx.send(f"**{card}** must be level 100 to promote")
+                embed = discord.Embed(
+                    title="Command Failed",
+                    color=discord.Color.gold(),
+                    description=f"**{card}** must be level 100 to promote",
+                )
+                embed.set_author(
+                    name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                )
+                embed.set_thumbnail(url=cquery["image"])
+                await ctx.send(embed=embed)
             else:
                 query3 = self.pouchdb.find_one({"uid": user})
-                cquery = self.chardb.find_one({"character": card})
                 element = cquery["element"]
                 evo = query2["evo"]
 
@@ -165,13 +239,25 @@ class PouchCog(commands.Cog):
                     cost = [20000, 50000]
 
                 if query3[f"{element} spirit crystal"][f"l{evo}"] < material[evo - 1]:
-                    await ctx.send(
-                        f"You don't have enough Level {evo} {element} spirit crystals. The promotion requires **__{material[evo-1]}__ Level {evo-1} {element} spirit crystals**"
+                    embed = discord.Embed(
+                        title="Command Failed",
+                        color=discord.Color.gold(),
+                        description=f"You don't have enough Level {evo} {element} spirit crystals. The promotion requires **__{material[evo-1]}__ Level {evo-1} {element} spirit crystals**",
                     )
+                    embed.set_author(
+                        name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                    )
+                    await ctx.send(embed=embed)
                 elif query["painom"] < cost[evo - 1]:
-                    await ctx.send(
-                        f"You don't have enough painom. The promotion costs **{cost[0]} Painoms**"
+                    embed = discord.Embed(
+                        title="Command Failed",
+                        color=discord.Color.gold(),
+                        description=f"You don't have enough painom. The promotion costs **{cost[0]} Painoms**",
                     )
+                    embed.set_author(
+                        name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                    )
+                    await ctx.send(embed=embed)
                 else:
                     promote_buttons = Promote_Button()
                     promote_buttons.card = card

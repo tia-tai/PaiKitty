@@ -19,7 +19,15 @@ class ProfileCog(commands.Cog):
         query = self.playerdb.find_one({"uid": user})
 
         if not bool(query):
-            await ctx.send("Use `7start` to began your adventure")
+            embed = discord.Embed(
+                title="Greetings Traveler!",
+                color=discord.Color.gold(),
+                description="It seems that you are new to the PaiVerse. Use `/start` to begin your adventure",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
         else:
             # Checks if the user included a Member in their command
             if bool(member):

@@ -2,6 +2,7 @@ import discord
 from discord.ext import commands
 from pymongo import MongoClient
 from easy.interaction import TwoPage_Buttons
+from easy.interaction import Delete_Buttons
 
 
 class InfoCog(commands.Cog):
@@ -43,7 +44,10 @@ class InfoCog(commands.Cog):
         embed.set_thumbnail(
             url="https://images-ext-1.discordapp.net/external/nUzg6CnEriXyHzF2ux1sgnOQFcDwxnetX4SUtQO0Rmw/%3Fsize%3D4096/https/cdn.discordapp.com/avatars/902284084741546014/9104d61c1b0933f0adc6a6a5485ec48d.png?width=624&height=624"
         )
-        await ctx.send(embed=embed)
+        dex_buttons = Delete_Buttons()
+        dex_buttons.data = embed
+        dex_buttons.author = ctx.author
+        await dex_buttons.send(ctx)
 
     @commands.hybrid_command(name="ability", with_app_command=True, aliases=["adex"])
     async def ability(self, ctx):

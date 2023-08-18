@@ -5,6 +5,7 @@ from easy.element import Element
 from easy.filter import Filter
 from easy.interaction import Dex_Buttons
 from easy.autofill import AutoFill
+from easy.interaction import Delete_Buttons
 
 
 class CinfoCog(commands.Cog):
@@ -78,7 +79,15 @@ class CinfoCog(commands.Cog):
     @commands.hybrid_command(name="minfo", with_app_command=True)
     async def minfo(self, ctx, *, character: str = None):
         if not bool(character):
-            await ctx.send("Use command like `7minfo {character name}`")
+            embed = discord.Embed(
+                title="Usage Example",
+                color=discord.Color.gold(),
+                description="**Example:** `/minfo {character name}`",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
         else:
             # Makes sure that if the character has 2 word names, just the first of second word will be enough to find the character
             character = character.title()
@@ -117,9 +126,21 @@ class CinfoCog(commands.Cog):
                 embed.set_thumbnail(
                     url="https://images-ext-1.discordapp.net/external/nUzg6CnEriXyHzF2ux1sgnOQFcDwxnetX4SUtQO0Rmw/%3Fsize%3D4096/https/cdn.discordapp.com/avatars/902284084741546014/9104d61c1b0933f0adc6a6a5485ec48d.png?width=624&height=624"
                 )
-                await ctx.send(embed=embed)
+
+                dex_buttons = Delete_Buttons()
+                dex_buttons.data = embed
+                dex_buttons.author = ctx.author
+                await dex_buttons.send(ctx)
             else:
-                await ctx.send("Invalid character, please try again")
+                embed = discord.Embed(
+                    title="Command Failed",
+                    color=discord.Color.gold(),
+                    description="The character name you entered doesn't exist",
+                )
+                embed.set_author(
+                    name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                )
+                await ctx.send(embed=embed)
 
 
 async def setup(bot):

@@ -19,7 +19,15 @@ class SimpleEconCog(commands.Cog):
         query = self.playerdb.find_one({"uid": user})
 
         if not bool(query):
-            await ctx.send("Use `7start` to began your adventure")
+            embed = discord.Embed(
+                title="Greetings Traveler!",
+                color=discord.Color.gold(),
+                description="It seems that you are new to the PaiVerse. Use `/start` to begin your adventure",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
         else:
             # Loads all of the player's assets
             painom = query["painom"]
@@ -46,9 +54,17 @@ class SimpleEconCog(commands.Cog):
         query = self.playerdb.find_one({"uid": user})
 
         if not bool(query):
-            await ctx.send("Use `7start` to began your adventure")
+            embed = discord.Embed(
+                title="Greetings Traveler!",
+                color=discord.Color.gold(),
+                description="It seems that you are new to the PaiVerse. Use `/start` to begin your adventure",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
         else:
-            amount = random.randint(0, 200)
+            amount = random.randint(0, 2000)
             # Loading painom into the player's balance
             self.playerdb.update_one(
                 {"uid": user}, {"$set": {"painom": query["painom"] + amount}}
@@ -64,10 +80,26 @@ class SimpleEconCog(commands.Cog):
         query = self.playerdb.find_one({"uid": author})
 
         if not bool(query):
-            await ctx.send("Use `7start` to began your adventure")
+            embed = discord.Embed(
+                title="Greetings Traveler!",
+                color=discord.Color.gold(),
+                description="It seems that you are new to the PaiVerse. Use `/start` to begin your adventure",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
         else:
             if not bool(user):
-                await ctx.send("Use command like `7give {@user} {amount}`")
+                embed = discord.Embed(
+                    title="Usage Example",
+                    color=discord.Color.gold(),
+                    description="**Example:** `/give {@user} {amount}`",
+                )
+                embed.set_author(
+                    name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                )
+                await ctx.send(embed=embed)
             elif amount <= 0:
                 await ctx.send("Amount must be positive and non-zero")
             else:
@@ -108,7 +140,7 @@ class SimpleEconCog(commands.Cog):
             url="https://cdn.discordapp.com/attachments/1128005707971711066/1132110226552782938/mJGAGONcia2hXGu2iuvX--1--ndrjd.png"
         )
         embed.set_footer(
-            text="Format [id# | item: price] Use command [7buy {id} {amount}] (Shop is limited to wishes ATM)"
+            text="Format [id# | item: price] Use command [/buy {id} {amount}] (Shop is limited to wishes ATM)"
         )
         await ctx.send(embed=embed)
 
@@ -118,10 +150,26 @@ class SimpleEconCog(commands.Cog):
         query = self.playerdb.find_one({"uid": user})
 
         if not bool(query):
-            await ctx.send("Use `7start` to began your adventure")
+            embed = discord.Embed(
+                title="Greetings Traveler!",
+                color=discord.Color.gold(),
+                description="It seems that you are new to the PaiVerse. Use `/start` to begin your adventure",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
         else:
             if amount <= 0:
-                await ctx.send("Amount must be positive and non-zero")
+                embed = discord.Embed(
+                    title="Usage Example",
+                    color=discord.Color.gold(),
+                    description="**Example:** `/buy {id from shop} {amount}`",
+                )
+                embed.set_author(
+                    name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                )
+                await ctx.send(embed=embed)
             elif id == 1:
                 if query["painom"] >= 160 * amount:
                     self.playerdb.update_one(

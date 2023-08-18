@@ -4,6 +4,9 @@ from pymongo import MongoClient
 from easy.interaction import Dex_Buttons
 from easy.element import Element
 from easy.misc import Misc
+import random
+from math import sqrt
+from easy.interaction import Delete_Buttons
 
 
 class ArtifactCog(commands.Cog):
@@ -38,85 +41,106 @@ class ArtifactCog(commands.Cog):
             "hydro",
         ]
 
+        self.stat = ["crit rate", "crit dmg", "atk", "def", "hp" "element"]
+
     @commands.hybrid_group(name="artifact", with_app_command=True, aliases=["art"])
     async def artifact(self, ctx):
         user = ctx.author.id
         query = self.playerdb.find_one({"uid": user})
 
         if not bool(query):
-            await ctx.send("Use `7start` to began your adventure")
+            embed = discord.Embed(
+                title="Greetings Traveler!",
+                color=discord.Color.gold(),
+                description="It seems that you are new to the PaiVerse. Use `/start` to begin your adventure",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
         else:
             query2 = self.artifactdb.find({"uid": user}).sort("id", 1)
             artifacts = []
             for x in query2:
                 artifacts.append(x["id"])
 
-            composite_characters = [
-                artifacts[x : x + 10] for x in range(0, len(artifacts), 10)
-            ]
-            pages = []
-            page = 0
-            stuff = {}
-
-            for elements in composite_characters:
-                for element in elements:
-                    query3 = self.artifactdb.find_one({"uid": user, "id": element})
-                    name = query3["artifact"]
-                    atype = query3["type"]
-                    level = query3["level"]
-                    equip = query3["equip"]
-                    stats = 0
-                    favorite = ":unlock:"
-                    if bool(query3["crit rate"]):
-                        stats += 1
-                    if bool(query3["crit dmg"]):
-                        stats += 1
-                    if bool(query3["atk"]):
-                        stats += 1
-                    if bool(query3["def"]):
-                        stats += 1
-                    if bool(query3["hp"]):
-                        stats += 1
-                    if bool(query3["element"]):
-                        stats += 1
-                    if bool(query3["favorite"]):
-                        favorite = ":lock:"
-
-                    query4 = self.artdb.find_one({f"{atype}.name": name})
-                    emoji = query4[atype]["emoji"]
-
-                    title = (
-                        f"{favorite} ID: {element} | {name} {emoji} [{atype.title()}]"
-                    )
-                    des = f"{equip} | {stats} stats | Level {level}"
-
-                    stuff.update({title: des})
-
-            stuffs = list(stuff.keys())
-            composite_embed = [stuffs[x : x + 10] for x in range(0, len(stuffs), 10)]
-
-            for items in composite_embed:
-                page += 1
+            if not bool(artifacts):
                 embed = discord.Embed(
-                    title=f"{ctx.author.display_name}'s Artifacts",
-                    colour=discord.Colour.gold(),
-                    description="Your artifacts are shown below:",
+                    title="Command Failed",
+                    color=discord.Color.gold(),
+                    description="You currently own no artifact",
                 )
                 embed.set_author(
                     name=ctx.author.display_name, icon_url=ctx.author.display_avatar
                 )
-                for x in items:
-                    embed.add_field(name=x, value=stuff[x], inline=False)
-                embed.set_footer(text=f"Page {page} of {len(composite_embed)}")
-                embed.set_thumbnail(
-                    url="https://images-ext-1.discordapp.net/external/nUzg6CnEriXyHzF2ux1sgnOQFcDwxnetX4SUtQO0Rmw/%3Fsize%3D4096/https/cdn.discordapp.com/avatars/902284084741546014/9104d61c1b0933f0adc6a6a5485ec48d.png?width=624&height=624"
-                )
-                pages.append(embed)
+                await ctx.send(embed=embed)
+            else:
+                composite_characters = [
+                    artifacts[x : x + 10] for x in range(0, len(artifacts), 10)
+                ]
+                pages = []
+                page = 0
+                stuff = {}
 
-            dex_buttons = Dex_Buttons()
-            dex_buttons.data = pages
-            dex_buttons.author = ctx.author
-            await dex_buttons.send(ctx)
+                for elements in composite_characters:
+                    for element in elements:
+                        query3 = self.artifactdb.find_one({"uid": user, "id": element})
+                        name = query3["artifact"]
+                        atype = query3["type"]
+                        level = query3["level"]
+                        equip = query3["equip"]
+                        stats = 0
+                        favorite = ":unlock:"
+                        if bool(query3["crit rate"]):
+                            stats += 1
+                        if bool(query3["crit dmg"]):
+                            stats += 1
+                        if bool(query3["atk"]):
+                            stats += 1
+                        if bool(query3["def"]):
+                            stats += 1
+                        if bool(query3["hp"]):
+                            stats += 1
+                        if bool(query3["element"]):
+                            stats += 1
+                        if bool(query3["favorite"]):
+                            favorite = ":lock:"
+
+                        query4 = self.artdb.find_one({f"{atype}.name": name})
+                        emoji = query4[atype]["emoji"]
+
+                        title = f"{favorite} ID: {element} | {name} {emoji} [{atype.title()}]"
+                        des = f"{equip} | {stats} stats | Level {level}"
+
+                        stuff.update({title: des})
+
+                stuffs = list(stuff.keys())
+                composite_embed = [
+                    stuffs[x : x + 10] for x in range(0, len(stuffs), 10)
+                ]
+
+                for items in composite_embed:
+                    page += 1
+                    embed = discord.Embed(
+                        title=f"{ctx.author.display_name}'s Artifacts",
+                        colour=discord.Colour.gold(),
+                        description="Your artifacts are shown below:",
+                    )
+                    embed.set_author(
+                        name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                    )
+                    for x in items:
+                        embed.add_field(name=x, value=stuff[x], inline=False)
+                    embed.set_footer(text=f"Page {page} of {len(composite_embed)}")
+                    embed.set_thumbnail(
+                        url="https://images-ext-1.discordapp.net/external/nUzg6CnEriXyHzF2ux1sgnOQFcDwxnetX4SUtQO0Rmw/%3Fsize%3D4096/https/cdn.discordapp.com/avatars/902284084741546014/9104d61c1b0933f0adc6a6a5485ec48d.png?width=624&height=624"
+                    )
+                    pages.append(embed)
+
+                dex_buttons = Dex_Buttons()
+                dex_buttons.data = pages
+                dex_buttons.author = ctx.author
+                await dex_buttons.send(ctx)
 
     @commands.hybrid_command(name="ainfo", with_app_command=True)
     async def ainfo(self, ctx, id: int = None):
@@ -124,13 +148,37 @@ class ArtifactCog(commands.Cog):
         query = self.playerdb.find_one({"uid": user})
 
         if not bool(query):
-            await ctx.send("Use `7start` to began your adventure")
+            embed = discord.Embed(
+                title="Greetings Traveler!",
+                color=discord.Color.gold(),
+                description="It seems that you are new to the PaiVerse. Use `/start` to begin your adventure",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
         elif not bool(id):
-            await ctx.send("Use command like `7ainfo {artifact id}`")
+            embed = discord.Embed(
+                title="Usage Example",
+                color=discord.Color.gold(),
+                description="**Example:** `/ainfo {artifact id}`",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
         else:
             query2 = self.artifactdb.find_one({"uid": user, "id": id})
             if not bool(query2):
-                await ctx.send("Invalid ID")
+                embed = discord.Embed(
+                    title="Command Failed",
+                    color=discord.Color.gold(),
+                    description="The artifact ID you entered does not exist",
+                )
+                embed.set_author(
+                    name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                )
+                await ctx.send(embed=embed)
             else:
                 name = query2["artifact"]
                 atype = query2["type"]
@@ -164,7 +212,11 @@ class ArtifactCog(commands.Cog):
                 embed.set_author(
                     name=ctx.author.display_name, icon_url=ctx.author.display_avatar
                 )
-                await ctx.send(embed=embed)
+
+                dex_buttons = Delete_Buttons()
+                dex_buttons.data = embed
+                dex_buttons.author = ctx.author
+                await dex_buttons.send(ctx)
 
     @artifact.command(name="equip", with_app_command=True)
     async def equip(self, ctx, character: int = 0, id: int = 0):
@@ -172,21 +224,60 @@ class ArtifactCog(commands.Cog):
         query = self.playerdb.find_one({"uid": user})
 
         if not bool(query):
-            await ctx.send("Use `7start` to began your adventure")
-        elif not bool(character) or not bool(id):
-            await ctx.send(
-                "Use command like `7artifact equip {character id} {artifact id}`"
+            embed = discord.Embed(
+                title="Greetings Traveler!",
+                color=discord.Color.gold(),
+                description="It seems that you are new to the PaiVerse. Use `/start` to begin your adventure",
             )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
+        elif not bool(character) or not bool(id):
+            embed = discord.Embed(
+                title="Usage Example",
+                color=discord.Color.gold(),
+                description="**Example:** `/artifact equip {character id} {artifact id}`",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
         else:
             if len(query["characters"]) < character - 1 or character < 0:
-                await ctx.send("Invalid character ID")
+                embed = discord.Embed(
+                    title="Command Failed",
+                    color=discord.Color.gold(),
+                    description="The character ID you entered does not exist in your inventory",
+                )
+                embed.set_author(
+                    name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                )
+                await ctx.send(embed=embed)
             else:
                 query2 = self.artifactdb.find_one({"uid": user, "id": id})
                 if not bool(query2):
-                    await ctx.send("Invalid artifact ID")
+                    embed = discord.Embed(
+                        title="Command Failed",
+                        color=discord.Color.gold(),
+                        description="The artifact ID you entered does not exist",
+                    )
+                    embed.set_author(
+                        name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                    )
+                    await ctx.send(embed=embed)
+
                 elif bool(query2["equip"]):
                     equip = query2["equip"]
-                    await ctx.send(f"This artifact is already equipt to **{equip}**")
+                    embed = discord.Embed(
+                        title="Command Failed",
+                        color=discord.Color.gold(),
+                        description=f"The artifact is held by **{equip}**. Use `/artifact unequip` first to take the artifact from **{equip}**",
+                    )
+                    embed.set_author(
+                        name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                    )
+                    await ctx.send(embed=embed)
                 else:
                     query3 = self.characterdb.find_one(
                         {"uid": user, "character": query["characters"][character - 1]}
@@ -222,19 +313,47 @@ class ArtifactCog(commands.Cog):
         query = self.playerdb.find_one({"uid": user})
 
         if not bool(query):
-            await ctx.send("Use `7start` to began your adventure")
-        elif not bool(character) or not bool(atype):
-            await ctx.send(
-                "Use command like `7artifact unequip {character id} {flower/feather/hourglass/goblet/circlet}`"
+            embed = discord.Embed(
+                title="Greetings Traveler!",
+                color=discord.Color.gold(),
+                description="It seems that you are new to the PaiVerse. Use `/start` to begin your adventure",
             )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
+        elif not bool(character) or not bool(atype):
+            embed = discord.Embed(
+                title="Usage Example",
+                color=discord.Color.gold(),
+                description="**Example:** `/artifact unequip {character id} {flower/feather/hourglass/goblet/circlet}`",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
         else:
             atype = atype.lower()
             if len(query["characters"]) < character - 1 or character < 0:
-                await ctx.send("Invalid character ID")
-            elif atype not in self.converto.keys():
-                await ctx.send(
-                    "Use command like `7artifact unequip {character id} {flower/feather/hourglass/goblet/circlet}`"
+                embed = discord.Embed(
+                    title="Command Failed",
+                    color=discord.Color.gold(),
+                    description="The character ID you entered does not exist in your inventory",
                 )
+                embed.set_author(
+                    name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                )
+                await ctx.send(embed=embed)
+            elif atype not in self.converto.keys():
+                embed = discord.Embed(
+                    title="Usage Example",
+                    color=discord.Color.gold(),
+                    description="**Example:** `/artifact unequip {character id} {flower/feather/hourglass/goblet/circlet}`",
+                )
+                embed.set_author(
+                    name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                )
+                await ctx.send(embed=embed)
             else:
                 query2 = self.characterdb.find_one(
                     {"uid": user, "character": query["characters"][character - 1]}
@@ -257,6 +376,218 @@ class ArtifactCog(commands.Cog):
                 await ctx.send(
                     f"**{atype.title()}** artifact has been removed from **{character_name}**"
                 )
+
+    @artifact.command(name="upgrade", with_app_command=True, aliases=["up"])
+    async def upgrade(self, ctx, artifact: int = 0, lvl: str = None):
+        user = ctx.author.id
+        query = self.playerdb.find_one({"uid": user})
+
+        if not bool(query):
+            embed = discord.Embed(
+                title="Greetings Traveler!",
+                color=discord.Color.gold(),
+                description="It seems that you are new to the PaiVerse. Use `/start` to begin your adventure",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
+        elif not bool(artifact) or not bool(lvl):
+            embed = discord.Embed(
+                title="Usage Example",
+                color=discord.Color.gold(),
+                description="**Example:** `/artifact upgrade {artifact id} {Level/Max}`",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
+        else:
+            query2 = self.artifactdb.find_one({"uid": user, "id": artifact})
+            if not bool(query2):
+                embed = discord.Embed(
+                    title="Command Failed",
+                    color=discord.Color.gold(),
+                    description="The artifact ID you entered does not exist",
+                )
+                embed.set_author(
+                    name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                )
+                await ctx.send(embed=embed)
+            elif lvl.lower() == "max":
+                materials = self.artifactdb.count_documents(
+                    {"favorite": False, "equip": None, "uid": user}
+                )
+                currentexp = query2["exp"]
+                lvl = int(sqrt(((materials * 2500) + currentexp) / 200))
+            else:
+                lvl = int(lvl)
+
+            if not bool(query2):
+                pass
+            elif query2["level"] >= lvl or lvl > 20:
+                embed = discord.Embed(
+                    title="Command Failed",
+                    color=discord.Color.gold(),
+                    description="The level must be greater than the current level and no greater than level 20",
+                )
+                embed.set_author(
+                    name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                )
+                await ctx.send(embed=embed)
+            else:
+                name = query2["artifact"]
+                currentexp = query2["exp"]
+                expneeded = (200 * (lvl**2)) - currentexp
+                materialcost = (int(expneeded / 2500)) + 1
+                wastedexp = (materialcost * 2500) - expneeded
+                totalexp = (materialcost * 2500) + currentexp - wastedexp
+                currentlvl = query2["level"]
+                statupgrade = int(lvl / 5) - int(currentlvl / 5)
+
+                materials = self.artifactdb.count_documents(
+                    {"favorite": False, "equip": None, "uid": user}
+                )
+
+                if materials < materialcost:
+                    embed = discord.Embed(
+                        title="Command Failed",
+                        color=discord.Color.gold(),
+                        description=f"You don't have enough artifacts to upgrade **{name}** up to level __{lvl}__",
+                    )
+                    embed.set_author(
+                        name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                    )
+                    await ctx.send(embed=embed)
+                else:
+                    query3 = (
+                        self.artifactdb.find(
+                            {"favorite": False, "equip": None, "uid": user}
+                        )
+                        .sort("id", -1)
+                        .limit(materialcost)
+                    )
+
+                    for x in query3:
+                        self.artifactdb.delete_one(
+                            {
+                                "favorite": False,
+                                "equip": None,
+                                "uid": user,
+                                "id": x["id"],
+                            }
+                        )
+
+                    rate = query2["crit rate"]
+                    dmg = query2["crit dmg"]
+                    atk = query2["atk"]
+                    defi = query2["def"]
+                    hp = query2["hp"]
+                    ele = query2["element"]
+                    bonus = query2["bonus"]
+                    for x in range(statupgrade):
+                        stats = random.choice(self.stat)
+
+                        if "crit rate" == stats:
+                            rate += random.uniform(0.02, 0.1)
+                        if "crit dmg" == stats:
+                            dmg += random.uniform(0.02, 0.17)
+                        if "atk" == stats:
+                            atk += random.uniform(0.02, 0.17)
+                        if "def" == stats:
+                            defi += random.randint(40, 90)
+                        if " hp" == stats:
+                            hp += random.randint(150, 300)
+                        if "element" == stats:
+                            if not bool(ele):
+                                ele = random.choice(self.elements)
+                            bonus += random.uniform(0.02, 0.15)
+                    self.artifactdb.update_one(
+                        {"uid": user, "id": artifact},
+                        {
+                            "$set": {
+                                "level": lvl,
+                                "exp": totalexp,
+                                "crit rate": rate,
+                                "crit dmg": dmg,
+                                "atk": atk,
+                                "def": defi,
+                                "hp": hp,
+                                "element": ele,
+                                "bonus": bonus,
+                            }
+                        },
+                    )
+
+                    await ctx.send(
+                        f"**{name}** has been upgraded to level __{lvl}__. **{materialcost}** artifacts were consumed and **{wastedexp}** EXP was wasted in the process."
+                    )
+
+    @artifact.command(name="lock", with_app_command=True)
+    async def lock(self, ctx, artifact: int = 0):
+        user = ctx.author.id
+        query = self.playerdb.find_one({"uid": user})
+        query2 = self.artifactdb.find_one({"uid": user, "id": artifact})
+
+        if not bool(query):
+            embed = discord.Embed(
+                title="Greetings Traveler!",
+                color=discord.Color.gold(),
+                description="It seems that you are new to the PaiVerse. Use `/start` to begin your adventure",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
+        elif not bool(query2):
+            embed = discord.Embed(
+                title="Usage Example",
+                color=discord.Color.gold(),
+                description="**Example:** `/artifact lock {artifact id}`",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
+        else:
+            self.artifactdb.update_one(
+                {"uid": user, "id": artifact}, {"$set": {"favorite": True}}
+            )
+            name = query2["artifact"]
+            await ctx.send(f"**{name}** has been locked")
+
+    @artifact.command(name="unlock", with_app_command=True)
+    async def unlock(self, ctx, artifact: int = 0):
+        user = ctx.author.id
+        query = self.playerdb.find_one({"uid": user})
+        query2 = self.artifactdb.find_one({"uid": user, "id": artifact})
+
+        if not bool(query):
+            embed = discord.Embed(
+                title="Greetings Traveler!",
+                color=discord.Color.gold(),
+                description="It seems that you are new to the PaiVerse. Use `/start` to begin your adventure",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
+        elif not bool(query2):
+            embed = discord.Embed(
+                title="Usage Example",
+                color=discord.Color.gold(),
+                description="**Example:** `/artifact unlock {artifact id}`",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
+        else:
+            self.artifactdb.update_one(
+                {"uid": user, "id": artifact}, {"$set": {"favorite": False}}
+            )
+            name = query2["artifact"]
+            await ctx.send(f"**{name}** has been unlocked")
 
 
 async def setup(bot):
