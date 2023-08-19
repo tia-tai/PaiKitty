@@ -42,7 +42,9 @@ class Battle:
     ):
         if round == 1:
             ogatk += int(ogatk * (0.1 + (cons * 0.05)))
-            atk = int(ogatk * multiplier * (200 / (115 + p2_def)))
+            atk = int(ogatk * multiplier) - p2_def
+            if atk < ogatk * 0.2:
+                atk = int(ogatk * multiplier * 0.2)
         elif round % 3 == 0:
             statement += (
                 f"\n**{player}** activates **Fervor**, healing __{int(oghp*0.05)} HP__"
@@ -77,7 +79,9 @@ class Battle:
         if round % 3 == 0:
             statement += f"\n**{player}** activates **Weapon Mastery**, gaining __{int(ogatk*(1+(cons*0.05)))} ATK__"
             ogatk += int(ogatk * (1 + (cons * 0.05)))
-            atk = int(ogatk * multiplier * (200 / (115 + p2_def)))
+            atk = int(ogatk * multiplier) - p2_def
+            if atk < ogatk * 0.2:
+                atk = int(ogatk * multiplier * 0.2)
 
         return atk, ogatk, statement
 
@@ -196,7 +200,9 @@ class Battle:
         if round == 1:
             statement += f"\n**{player}** activates **Yaksha\u2019s Madness**, gaining __{int(ogatk*(1+(cons*0.15)))} ATK__"
             ogatk = ogatk + int(ogatk * (1 + (cons * 0.15)))
-            atk = int(ogatk * multiplier * (200 / (115 + p2_def)))
+            atk = int(ogatk * multiplier) - p2_def
+            if atk < ogatk * 0.2:
+                atk = int(ogatk * multiplier * 0.2)
         else:
             ogatk = ogatk - int(ogatk * 0.05)
 
@@ -220,7 +226,9 @@ class Battle:
             element = p2_element
             multiplier = 1
             p2_multiplier = 1
-            atk = int(ogatk * multiplier * (200 / (115 + p2_def)))
+            atk = int(ogatk * multiplier) - p2_def
+            if atk < ogatk * 0.2:
+                atk = int(ogatk * multiplier * 0.2)
 
         return element, p2_element, multiplier, p2_multiplier, atk, statement
 
@@ -264,7 +272,9 @@ class Battle:
                     else:
                         p1_multiplier += 0
                         p2_multiplier += 0
-            atk = int(ogatk * multiplier * (200 / (115 + p2_def)))
+            atk = int(ogatk * multiplier) - p2_def
+            if atk < ogatk * 0.2:
+                atk = int(ogatk * multiplier * 0.2)
 
         return element, p2_element, multiplier, p2_multiplier, atk, statement
 

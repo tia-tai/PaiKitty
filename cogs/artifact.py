@@ -474,6 +474,17 @@ class ArtifactCog(commands.Cog):
                         name=ctx.author.display_name, icon_url=ctx.author.display_avatar
                     )
                     await ctx.send(embed=embed)
+                elif expneeded > query["painom"]:
+                    amountneeded = expneeded - query["painom"]
+                    embed = discord.Embed(
+                        title="⚠️Command Failed⚠️",
+                        color=discord.Color.red(),
+                        description=f"You don't have enough Painoms for the upgrade. __{amountneeded}__ more Painoms required",
+                    )
+                    embed.set_author(
+                        name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                    )
+                    await ctx.send(embed=embed)
                 else:
                     query3 = (
                         self.artifactdb.find(
@@ -492,6 +503,10 @@ class ArtifactCog(commands.Cog):
                                 "id": x["id"],
                             }
                         )
+
+                    self.playerdb.update_one(
+                        {"uid": user}, {"$set": {"painom": query["painom"] - expneeded}}
+                    )
 
                     rate = query2["crit rate"]
                     dmg = query2["crit dmg"]
@@ -534,9 +549,21 @@ class ArtifactCog(commands.Cog):
                         },
                     )
 
-                    await ctx.send(
-                        f"**{name}** has been upgraded to level __{lvl}__. **{materialcost}** artifacts were consumed and **{wastedexp}** EXP was wasted in the process."
+                    atype = query2["type"]
+                    query4 = self.artdb.find_one({f"{atype}.name": name})
+                    image = query4[atype]["image"]
+
+                    embed = discord.Embed(
+                        title="Upgrade Success!",
+                        color=discord.Color.gold(),
+                        description=f"**{name}** has been upgraded to level __{lvl}__.\n**Cost:**\n**x{materialcost}** Artifacts\n**{expneeded}** Painoms",
                     )
+                    embed.set_footer(text=f"{wastedexp} EXP was wasted in the process")
+                    embed.set_author(
+                        name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                    )
+                    embed.set_thumbnail(url=image)
+                    await ctx.send(embed=embed)
 
     @artifact.command(name="lock", with_app_command=True)
     async def lock(self, ctx, artifact: int = 0):
@@ -569,7 +596,15 @@ class ArtifactCog(commands.Cog):
                 {"uid": user, "id": artifact}, {"$set": {"favorite": True}}
             )
             name = query2["artifact"]
-            await ctx.send(f"**{name}** has been locked")
+            embed = discord.Embed(
+                title="Locked Successfully!",
+                color=discord.Color.gold(),
+                description=f"**{name}** is locked",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
 
     @artifact.command(name="unlock", with_app_command=True)
     async def unlock(self, ctx, artifact: int = 0):
@@ -602,7 +637,16 @@ class ArtifactCog(commands.Cog):
                 {"uid": user, "id": artifact}, {"$set": {"favorite": False}}
             )
             name = query2["artifact"]
-            await ctx.send(f"**{name}** has been unlocked")
+
+            embed = discord.Embed(
+                title="Unlocked Successfully!",
+                color=discord.Color.gold(),
+                description=f"**{name}** is unlocked",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
 
 
 async def setup(bot):

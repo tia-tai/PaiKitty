@@ -67,11 +67,16 @@ class RaidCog(commands.Cog):
             squad = raid["squad"]
             boss = raid["boss"]
             level = raid["level"]
+            image = self.chardb.find_one({"character": boss})["image"]
+            embed = discord.Embed(
+                title="Raid Expired",
+                color=discord.Color.red(),
+                description=f"You were defeated by **Level __{level}__ {boss}** better luck raiding next time",
+            )
+            embed.set_thumbnail(url=image)
             for player in squad:
                 member = await self.bot.fetch_user(player)
-                await member.send(
-                    f"You were defeated by **Level __{level}__ {boss}** better luck raiding next time"
-                )
+                await member.send(embed=embed)
                 self.playerdb.update_one({"uid": player}, {"$set": {"raid": 0}})
         self.raiddb.delete_many(
             {"active": True, "summoned": {"$lt": rdactive_timestamp}}
@@ -108,6 +113,9 @@ class RaidCog(commands.Cog):
                 title=f"Raid Log",
                 color=discord.Color.gold(),
                 description=f"**Raids Completed:** {raids} Raids",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
             )
             await ctx.send(embed=embed)
 
@@ -295,10 +303,19 @@ class RaidCog(commands.Cog):
                 self.playerdb.update_one({"uid": user}, {"$set": {"raid": id}})
                 character = query2["boss"]
                 level = query2["level"]
+                cquery = self.chardb.find_one({"character": character})
+                image = cquery["image"]
 
-                await ctx.send(
-                    f"You have successfully joined the **__Level {level} {character}__** raid"
+                embed = discord.Embed(
+                    title="Raid Joined!",
+                    color=discord.Color.gold(),
+                    description=f"You have successfully joined the **__Level {level} {character}__** raid",
                 )
+                embed.set_author(
+                    name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                )
+                embed.set_thumbnail(url=image)
+                await ctx.send(embed=embed)
 
     @raid.command(name="leave", with_app_command=True)
     async def leave(self, ctx):
@@ -337,7 +354,7 @@ class RaidCog(commands.Cog):
             )
             self.playerdb.update_one({"uid": user}, {"$set": {"raid": 0}})
 
-            await ctx.send(f"You have successfully left the raid")
+            await ctx.send("You have successfully left the raid")
 
     @raid.command(name="view", with_app_command=True)
     async def view(self, ctx, id: int = None):
@@ -460,7 +477,15 @@ class RaidCog(commands.Cog):
                 self.raiddb.update_one(
                     {"id": query["raid"]}, {"$set": {"public": True}}
                 )
-                await ctx.send("The raid is now **Public**")
+                embed = discord.Embed(
+                    title="Success!",
+                    color=discord.Color.gold(),
+                    description=f"Your raid party is now **Public**. It will be on display in `/rd parties` for other Travelers to join",
+                )
+                embed.set_author(
+                    name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                )
+                await ctx.send(embed=embed)
             else:
                 embed = discord.Embed(
                     title="⚠️Command Failed⚠️",
@@ -504,7 +529,15 @@ class RaidCog(commands.Cog):
                 self.raiddb.update_one(
                     {"id": query["raid"]}, {"$set": {"public": False}}
                 )
-                await ctx.send("The raid is now **Private**")
+                embed = discord.Embed(
+                    title="Success!",
+                    color=discord.Color.gold(),
+                    description=f"Your raid party is now **Private**",
+                )
+                embed.set_author(
+                    name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                )
+                await ctx.send(embed=embed)
             else:
                 embed = discord.Embed(
                     title="⚠️Command Failed⚠️",
@@ -812,7 +845,7 @@ class RaidCog(commands.Cog):
                     for x in team:
                         person = await self.bot.fetch_user(x)
                         await person.send(
-                            "Your raid has been started. Use `7raid battle` to fight the boss."
+                            "Your raid has been started. Use `/raid battle` to fight the boss."
                         )
                 else:
                     embed = discord.Embed(
@@ -875,7 +908,6 @@ class RaidCog(commands.Cog):
                 )
                 await ctx.send(embed=embed)
             else:
-                self.playerdb.update_one({"uid": user}, {"$set": {"in_rdbt": True}})
                 round = 0
 
                 selected = query["seteam"]
@@ -892,6 +924,7 @@ class RaidCog(commands.Cog):
                     )
                     await ctx.send(embed=embed)
                 else:
+                    self.playerdb.update_one({"uid": user}, {"$set": {"in_rdbt": True}})
                     bossquery = self.chardb.find_one({"character": query2["boss"]})
                     elements = []
                     cons = []
@@ -1147,7 +1180,9 @@ class RaidCog(commands.Cog):
                         round += 1
                         statement = ""
 
-                        p1_atk = int(p1_ogatk * p1_multiplier * (200 / (115 + p2_def)))
+                        p1_atk = int(p1_ogatk * p1_multiplier) - p2_def
+                        if p1_atk < p1_ogatk * 0.2:
+                            p1_atk = int(p1_ogatk * p1_multiplier * 0.2)
                         if random.random() < p1_crit:
                             crit = 1
                         else:
@@ -1393,9 +1428,9 @@ class RaidCog(commands.Cog):
                         if p2_hp > 0:
                             statement = ""
 
-                            p2_atk = int(
-                                p2_ogatk * p2_multiplier * (200 / (115 + p1_def))
-                            )
+                            p2_atk = int(p2_ogatk * p2_multiplier) - p1_def
+                            if p2_atk < p2_ogatk*0.2:
+                                p2_atk = int(p2_ogatk * p2_multiplier * 0.2)
                             if random.random() < p2_crit:
                                 crit = 1
                             else:
@@ -1662,11 +1697,16 @@ class RaidCog(commands.Cog):
                                 else:
                                     p1_hp = 0
                         else:
+                            dmg = 0
+                            hp = 0
                             self.playerdb.update_one(
                                 {"uid": user}, {"$set": {"in_rdbt": False}}
                             )
                             query3 = self.raiddb.find_one({"id": query["raid"]})
+                            cquery = self.chardb.find_one({"character": query3["boss"]})
+                            max_hp = int(cquery["hp"] + (cquery["hp"] * 0.1 * boss_level) * 50)
                             if p1 == boss:
+                                hp = p1_hp
                                 dmg = int(boss_hp - p1_hp)
                                 self.raiddb.update_one(
                                     {"id": query["raid"]},
@@ -1694,10 +1734,8 @@ class RaidCog(commands.Cog):
                                             {"id": query["raid"]},
                                             {"$set": {f"dmg.{x}": dmgs[x]}},
                                         )
-
-                                await ctx.send(f"You dealed **{dmg} DMG**")
-                                break
                             else:
+                                hp = p2_hp
                                 dmg = int(boss_hp - p2_hp)
                                 self.raiddb.update_one(
                                     {"id": query["raid"]},
@@ -1726,14 +1764,29 @@ class RaidCog(commands.Cog):
                                             {"$set": {f"dmg.{x}": dmgs[x]}},
                                         )
 
-                                await ctx.send(f"You dealed **{dmg} DMG**")
-                                break
+                            embed = discord.Embed(
+                                title="Battle Completed!",
+                                color=self.element.ele_color(boss_element),
+                                description=f"**Boss HP: {hp} / {max_hp} HP**\n\n**Damage Dealt:** {dmg}",
+                            )
+                            embed.set_thumbnail(url=cquery["image"])
+                            embed.set_author(
+                                name=ctx.author.display_name,
+                                icon_url=ctx.author.display_avatar,
+                            )
+                            await message.edit(embed=embed)
+                            break
                     else:
+                        dmg = 0
+                        hp = 0
                         self.playerdb.update_one(
                             {"uid": user}, {"$set": {"in_rdbt": False}}
                         )
                         query3 = self.raiddb.find_one({"id": query["raid"]})
+                        cquery = self.chardb.find_one({"character": query3["boss"]})
+                        max_hp = int(cquery["hp"] + (cquery["hp"] * 0.1 * boss_level) * 50)
                         if p1 == boss:
+                            hp = p1_hp
                             dmg = int(boss_hp - p1_hp)
                             self.raiddb.update_one(
                                 {"id": query["raid"]}, {"$set": {"health": int(p1_hp)}}
@@ -1760,9 +1813,8 @@ class RaidCog(commands.Cog):
                                         {"id": query["raid"]},
                                         {"$set": {f"dmg.{x}": dmgs[x]}},
                                     )
-
-                            await ctx.send(f"You dealed **{dmg} DMG**")
                         else:
+                            hp = p2_hp
                             dmg = int(boss_hp - p2_hp)
                             self.raiddb.update_one(
                                 {"id": query["raid"]}, {"$set": {"health": int(p2_hp)}}
@@ -1790,7 +1842,17 @@ class RaidCog(commands.Cog):
                                         {"$set": {f"dmg.{x}": dmgs[x]}},
                                     )
 
-                            await ctx.send(f"You dealed **{dmg} DMG**")
+                        embed = discord.Embed(
+                            title="Battle Completed!",
+                            color=self.element.ele_color(boss_element),
+                            description=f"**Boss HP: {hp} / {max_hp} HP**\n\n**Damage Dealt:** {dmg}",
+                        )
+                        embed.set_thumbnail(url=cquery["image"])
+                        embed.set_author(
+                            name=ctx.author.display_name,
+                            icon_url=ctx.author.display_avatar,
+                        )
+                        await message.edit(embed=embed)
 
                     query4 = self.raiddb.find_one({"id": query["raid"]})
                     if query4["health"] <= 0:
@@ -1825,9 +1887,6 @@ class RaidCog(commands.Cog):
                             amount = [4, 14]
                         elif difi == "impossible":
                             amount = [10, 36]
-                        await ctx.send(
-                            f"You have defeated a **Level {level} {boss}** raid."
-                        )
 
                         for x in query4["squad"]:
                             query5 = self.playerdb.find_one({"uid": x})

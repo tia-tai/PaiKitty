@@ -134,7 +134,7 @@ class InvCog(commands.Cog):
             embed = discord.Embed(
                 title="Usage Example",
                 color=discord.Color.gold(),
-                description="**Example:** `/inventory sort {Level/Promotion/Tier}`",
+                description="**Example:** `/inventory sort {Level/Promotion/Rarity}`",
             )
             embed.set_author(
                 name=ctx.author.display_name, icon_url=ctx.author.display_avatar
@@ -153,7 +153,18 @@ class InvCog(commands.Cog):
                     levels.append(level)
                 new = self.mess.sort(levels, new)
                 self.playerdb.update_one({"uid": user}, {"$set": {"characters": new}})
-                await ctx.send("Your inventory is now sorted by **Level**")
+
+                embed = discord.Embed(
+                    title="Inventory Sorted",
+                    color=discord.Color.gold(),
+                    description="Your inventory is now sorted by **Level**",
+                )
+                embed.set_author(
+                    name=ctx.author.display_name,
+                    icon_url=ctx.author.display_avatar,
+                )
+                await ctx.send(embed=embed)
+
             elif "promotion" == group:
                 promos = []
                 for x in characters:
@@ -163,8 +174,19 @@ class InvCog(commands.Cog):
                     promos.append(promo)
                 new = self.mess.sort(promos, new)
                 self.playerdb.update_one({"uid": user}, {"$set": {"characters": new}})
-                await ctx.send("Your inventory is now sorted by **Promotion Ranking**")
-            elif "tier" == group:
+
+                embed = discord.Embed(
+                    title="Inventory Sorted",
+                    color=discord.Color.gold(),
+                    description="Your inventory is now sorted by **Promotion Rank**",
+                )
+                embed.set_author(
+                    name=ctx.author.display_name,
+                    icon_url=ctx.author.display_avatar,
+                )
+                await ctx.send(embed=embed)
+
+            elif "rarity" == group:
                 tiers = []
                 for x in characters:
                     cquery = self.chardb.find_one({"character": x})
@@ -172,12 +194,23 @@ class InvCog(commands.Cog):
                     new.append(x)
                 new = self.mess.sort(tiers, new)
                 self.playerdb.update_one({"uid": user}, {"$set": {"characters": new}})
-                await ctx.send("Your inventory is now sorted by **Tier Ranking**")
+
+                embed = discord.Embed(
+                    title="Inventory Sorted",
+                    color=discord.Color.gold(),
+                    description="Your inventory is now sorted by **Rarity**",
+                )
+                embed.set_author(
+                    name=ctx.author.display_name,
+                    icon_url=ctx.author.display_avatar,
+                )
+                await ctx.send(embed=embed)
+
             else:
                 embed = discord.Embed(
                     title="⚠️Command Failed⚠️",
                     color=discord.Color.red(),
-                    description="We could not sort your inventory by the category you choose. The current categories are sort by are level, promotion, or tier",
+                    description="We could not sort your inventory by the category you choose. The current categories are sort by are level, promotion, or rarity",
                 )
                 embed.set_author(
                     name=ctx.author.display_name, icon_url=ctx.author.display_avatar

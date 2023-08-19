@@ -142,7 +142,16 @@ class BagCog(commands.Cog):
             new = self.mess.sort(tiers, new)
             self.playerdb.update_one({"uid": user}, {"$set": {"bag": new}})
 
-            await ctx.send("You bag is not sorted by **Rarity**")
+            embed = discord.Embed(
+                title="Bag Sorted",
+                color=discord.Color.gold(),
+                description="Your bag is now sorted by **Rarity**",
+            )
+            embed.set_author(
+                name=ctx.author.display_name,
+                icon_url=ctx.author.display_avatar,
+            )
+            await ctx.send(embed=embed)
 
 
 async def setup(bot):

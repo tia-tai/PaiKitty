@@ -56,9 +56,19 @@ class EquipCog(commands.Cog):
                         {"uid": user}, {"$set": {"selected": character_name}}
                     )
 
-                    await ctx.send(
-                        f"{ctx.author.display_name}, you have selected **{character_name}** to aid you in defeating foes."
+                    cquery = self.chardb.find_one({"character": character_name})
+                    image = cquery["image"]
+
+                    embed = discord.Embed(
+                        title="Character Successfully Selected",
+                        color=discord.Color.gold(),
+                        description=f"**{character_name}** has been selected to aid you in defeating foes.",
                     )
+                    embed.set_author(
+                        name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                    )
+                    embed.set_thumbnail(url=image)
+                    await ctx.send(embed=embed)
 
     @commands.hybrid_command(name="equip", with_app_command=True)
     async def equip(self, ctx, character: int = 0, weapon: int = 0):
@@ -146,9 +156,20 @@ class EquipCog(commands.Cog):
                             {"uid": user, "character": character_name},
                             {"$set": {"weapon": weapon_name}},
                         )
-                        await ctx.send(
-                            f"**{character_name}** is equip with **{weapon_name}**"
+
+                        image = cquery["image"]
+
+                        embed = discord.Embed(
+                            title="Success",
+                            color=discord.Color.gold(),
+                            description=f"**{character_name}** has been equipped with **{weapon_name}**",
                         )
+                        embed.set_author(
+                            name=ctx.author.display_name,
+                            icon_url=ctx.author.display_avatar,
+                        )
+                        embed.set_thumbnail(url=image)
+                        await ctx.send(embed=embed)
 
     @commands.hybrid_command(name="unequip", with_app_command=True)
     async def unequip(self, ctx, character: int = 0):
@@ -213,9 +234,21 @@ class EquipCog(commands.Cog):
                         {"uid": user, "character": character_name},
                         {"$set": {"weapon": "No Weapon"}},
                     )
-                    await ctx.send(
-                        f"**{weapon_name}** has been unequip from **{character_name}**"
+
+                    cquery = self.chardb.find_one({"character": character_name})
+                    image = cquery["image"]
+
+                    embed = discord.Embed(
+                        title="Success",
+                        color=discord.Color.gold(),
+                        description=f"**{weapon_name}** was unequipped from **{character_name}**",
                     )
+                    embed.set_author(
+                        name=ctx.author.display_name,
+                        icon_url=ctx.author.display_avatar,
+                    )
+                    embed.set_thumbnail(url=image)
+                    await ctx.send(embed=embed)
 
 
 async def setup(bot):

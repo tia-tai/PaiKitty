@@ -51,10 +51,20 @@ class DomainCog(commands.Cog):
         cboss = self.domaindb.find_one({"role": "boss"})
         if bool(cboss):
             if cboss["summoned"].time <= timestamp.time:
+                boss = cboss["boss"]
+                level = cboss["level"]
+                query = self.dbossdb.find_one({"boss": boss})
+                image = query["image"]
+                embed = discord.Embed(
+                    title="Domain Expired",
+                    color=discord.Color.red(),
+                    description=f"**Level __{level}__ {boss}** was not defeated in time and disappeared",
+                )
+                embed.set_thumbnail(url=image)
                 cmember = self.domaindb.find({"role": "player"})
                 for x in cmember:
                     user = await self.bot.fetch_user(x["uid"])
-                    await user.send("Domain was not defeated on time and disappeared")
+                    await user.send(embed=embed)
                 self.domaindb.delete_one({"role": "boss"})
                 self.domaindb.delete_many({"role": "player"})
 
@@ -66,7 +76,7 @@ class DomainCog(commands.Cog):
             cquery = self.dbossdb.find_one({"boss": random.choice(bosses)})
             boss = cquery["boss"]
             level = random.randint(2500, 4500)
-            maxhp = int((cquery["hp"] + (cquery["hp"] * 0.1 * level)) * 200)
+            maxhp = int((cquery["hp"] + (cquery["hp"] * 0.1 * level)) * 1000)
             img = cquery["image"]
             ele = cquery["ele"]
             current_Timestamp = Timestamp(
@@ -82,10 +92,28 @@ class DomainCog(commands.Cog):
             }
             self.domaindb.insert_one(insert_domain)
             channel = self.bot.get_channel(1134644520798146630)
+
+            ability = cquery["ability"]
+
+            query2 = self.abildb.find_one({"ability": ability})
+            ability_des = query2["description"]
+            hp = int(cquery["hp"] + (cquery["hp"] * 0.1 * level))
+            atk = int(cquery["atk"] + (cquery["atk"] * 0.1 * level))
+            defi = int(cquery["def"] + (cquery["def"] * 0.1 * level))
+            spe = int(cquery["spe"] + (cquery["spe"] * 0.1 * level))
+            drop = cquery["drop"]
+
+            query3 = self.artdb.find_one({"set": drop})
+            emoji = query3["flower"]["emoji"]
+
             embed = discord.Embed(
-                title="New domain Boss Spawned",
+                title="New Domain Boss Spawned",
                 color=self.element.ele_color(ele),
                 description=f"**__Boss:__ Level {level} {boss} {self.element.ele_emo(ele)}**\n**__HP:__ {maxhp} / {maxhp}**",
+            )
+            embed.add_field(
+                name="__Stats:__",
+                value=f"**Drop:** {drop} {emoji}\n**HP:** {hp}\n**ATK:** {atk}\n**DEF:** {defi}\n**SPEED:** {spe}\n**TOTAL:** {hp+atk+defi+spe}\n\n**__Ability:__**\n**{ability}:** {ability_des}",
             )
             embed.set_image(url=img)
             await channel.send(embed=embed)
@@ -144,7 +172,7 @@ class DomainCog(commands.Cog):
                 if time.strftime("%S", time.gmtime(leftover)) != "00":
                     timer += time.strftime("%Ss", time.gmtime(leftover))
                 level = bossquery["level"]
-                realmax = int((cquery["hp"] + (cquery["hp"] * 0.1 * level)) * 200)
+                realmax = int((cquery["hp"] + (cquery["hp"] * 0.1 * level)) * 1000)
                 hp = bossquery["maxhp"]
                 img = cquery["image"]
                 ele = cquery["ele"]
@@ -164,6 +192,9 @@ class DomainCog(commands.Cog):
                 embed.add_field(
                     name="Battle Data:",
                     value=f"**Battles Attempted:** {battles}\n**Damage Dealt:** {dmg}",
+                )
+                embed.set_author(
+                    name=ctx.author.display_name, icon_url=ctx.author.display_avatar
                 )
                 embed.set_image(url=img)
                 await ctx.send(embed=embed)
@@ -205,7 +236,6 @@ class DomainCog(commands.Cog):
             )
             await ctx.send(embed=embed)
         else:
-            self.playerdb.update_one({"uid": user}, {"$set": {"in_wbbt": True}})
             query3 = self.domaindb.find_one({"uid": user})
             if not bool(query3):
                 insert_player = {
@@ -231,6 +261,7 @@ class DomainCog(commands.Cog):
                 )
                 await ctx.send(embed=embed)
             else:
+                self.playerdb.update_one({"uid": user}, {"$set": {"in_wbbt": True}})
                 bossquery = self.dbossdb.find_one({"boss": boss["boss"]})
                 elements = []
                 cons = []
@@ -387,7 +418,7 @@ class DomainCog(commands.Cog):
                     p1_ogatk = atk
                     p1_multiplier = multiplier
                     p1_atk = int(p1_ogatk * multiplier)
-                    p1_def = int(defe / 4)
+                    p1_def = int(defe / 6)
                     p1_element = elements
                     p1_evade = 0.05
                     p1_crit = 0.05 + rate
@@ -409,12 +440,12 @@ class DomainCog(commands.Cog):
                     p2_multiplier = boss_multiplier
                     p2_atk = int(p2_ogatk * boss_multiplier)
                     p2_def = int(
-                        (bossquery["def"] + (bossquery["def"] * 0.1 * boss_level)) / 4
+                        (bossquery["def"] + (bossquery["def"] * 0.1 * boss_level)) / 2
                     )
                     p2_element = [boss_element]
                     p2_evade = 0.05
                     p2_crit = 0.05
-                    p2_shield = int(p2_oghp * 0.01)
+                    p2_shield = int(p2_oghp * 0.0005)
                     p2_turns = 0
                     p2_con = [0]
                     p2_level = boss_level
@@ -430,7 +461,7 @@ class DomainCog(commands.Cog):
                     p2_ogatk = atk
                     p2_multiplier = multiplier
                     p2_atk = int(p2_ogatk * multiplier)
-                    p2_def = int(defe / 4)
+                    p2_def = int(defe / 6)
                     p2_element = elements
                     p2_evade = 0.05
                     p2_crit = 0.05 + rate
@@ -452,18 +483,18 @@ class DomainCog(commands.Cog):
                     p1_multiplier = boss_multiplier
                     p1_atk = int(p1_ogatk * boss_multiplier)
                     p1_def = int(
-                        (bossquery["def"] + (bossquery["def"] * 0.1 * boss_level)) / 4
+                        (bossquery["def"] + (bossquery["def"] * 0.1 * boss_level)) / 2
                     )
                     p1_element = [boss_element]
                     p1_evade = 0.05
-                    p1_crit = 0.05
-                    p1_shield = int(p1_oghp * 0.01)
+                    p1_crit = 0.1
+                    p1_shield = int(p1_oghp * 0.0005)
                     p1_turns = 0
                     p1_con = [0]
                     p1_level = boss_level
                     p1_evo = 1
                     p1_abilities = [bossquery["ability"]]
-                    p1_critdmg = 1
+                    p1_critdmg = 2
 
                 embed = discord.Embed(
                     title="The battle has begun!", color=discord.Color.gold()
@@ -478,7 +509,9 @@ class DomainCog(commands.Cog):
                     round += 1
                     statement = ""
 
-                    p1_atk = int(p1_ogatk * p1_multiplier * (200 / (115 + p2_def)))
+                    p1_atk = int(p1_ogatk * p1_multiplier) - p2_def
+                    if p1_atk < p1_ogatk * 0.2:
+                        p1_atk = int(p1_ogatk * p1_multiplier * 0.2)
                     if random.random() < p1_crit:
                         crit = 1
                     else:
@@ -721,7 +754,9 @@ class DomainCog(commands.Cog):
                     if p2_hp > 0:
                         statement = ""
 
-                        p2_atk = int(p2_ogatk * p2_multiplier * (200 / (115 + p1_def)))
+                        p2_atk = int(p2_ogatk * p2_multiplier) - p1_def
+                        if p2_atk < p2_ogatk * 0.2:
+                            p2_atk = int(p2_ogatk * p2_multiplier * 0.2)
                         if random.random() < p2_crit:
                             crit = 1
                         else:
@@ -988,11 +1023,18 @@ class DomainCog(commands.Cog):
                             else:
                                 p1_hp = 0
                     else:
+                        dmg = 0
+                        hp = 0
                         query3 = self.domaindb.find_one({"uid": user})
+                        cquery = self.dbossdb.find_one({"boss": boss_name})
+                        max_hp = int(
+                            cquery["hp"] + (cquery["hp"] * 0.1 * boss_level) * 1000
+                        )
                         self.playerdb.update_one(
                             {"uid": user}, {"$set": {"in_wbbt": False}}
                         )
                         if p1 == boss_name:
+                            hp = p1_hp
                             dmg = int(boss["maxhp"] - p1_hp)
                             self.domaindb.update_one(
                                 {"role": "boss"}, {"$set": {"maxhp": int(p1_hp)}}
@@ -1003,10 +1045,8 @@ class DomainCog(commands.Cog):
                                 {"uid": user},
                                 {"$set": {"battles": battles + 1, "dmg": dmgs + dmg}},
                             )
-
-                            await ctx.send(f"You dealed **{dmg} DMG**")
-                            break
                         else:
+                            hp = p2_hp
                             dmg = int(boss["maxhp"] - p2_hp)
                             self.domaindb.update_one(
                                 {"role": "boss"}, {"$set": {"maxhp": int(p2_hp)}}
@@ -1018,14 +1058,29 @@ class DomainCog(commands.Cog):
                                 {"$set": {"battles": battles + 1, "dmg": dmgs + dmg}},
                             )
 
-                            await ctx.send(f"You dealed **{dmg} DMG**")
-                            break
+                        embed = discord.Embed(
+                            title="Battle Completed!",
+                            color=self.element.ele_color(boss_element),
+                            description=f"**Boss HP: {hp} / {max_hp} HP**\n\n**Damage Dealt:** {dmg}",
+                        )
+                        embed.set_thumbnail(url=cquery["image"])
+                        embed.set_author(
+                            name=ctx.author.display_name,
+                            icon_url=ctx.author.display_avatar,
+                        )
+                        await message.edit(embed=embed)
+                        break
                 else:
+                    dmg = 0
+                    hp = 0
                     query3 = self.domaindb.find_one({"uid": user})
+                    cquery = self.dbossdb.find_one({"boss": boss_name})
+                    max_hp = int(cquery["hp"] + (cquery["hp"] * 0.1 * boss_level) * 1000)
                     self.playerdb.update_one(
                         {"uid": user}, {"$set": {"in_wbbt": False}}
                     )
                     if p1 == boss_name:
+                        hp = p1_hp
                         dmg = int(boss["maxhp"] - p1_hp)
                         self.domaindb.update_one(
                             {"role": "boss"}, {"$set": {"maxhp": int(p1_hp)}}
@@ -1036,9 +1091,8 @@ class DomainCog(commands.Cog):
                             {"uid": user},
                             {"$set": {"battles": battles + 1, "dmg": dmgs + dmg}},
                         )
-
-                        await ctx.send(f"You dealed **{dmg} DMG**")
                     else:
+                        hp = p2_hp
                         dmg = int(boss["maxhp"] - p2_hp)
                         self.domaindb.update_one(
                             {"role": "boss"}, {"$set": {"maxhp": int(p2_hp)}}
@@ -1050,18 +1104,49 @@ class DomainCog(commands.Cog):
                             {"$set": {"battles": battles + 1, "dmg": dmgs + dmg}},
                         )
 
-                        await ctx.send(f"You dealed **{dmg} DMG**")
+                    embed = discord.Embed(
+                        title="Battle Completed!",
+                        color=self.element.ele_color(boss_element),
+                        description=f"**Boss HP: {hp} / {max_hp} HP**\n\n**Damage Dealt:** {dmg}",
+                    )
+                    embed.set_thumbnail(url=cquery["image"])
+                    embed.set_author(
+                        name=ctx.author.display_name,
+                        icon_url=ctx.author.display_avatar,
+                    )
+                    await message.edit(embed=embed)
 
                 query4 = self.domaindb.find_one({"role": "boss"})
                 query5 = self.dbossdb.find_one({"boss": query4["boss"]})
                 query6 = self.artdb.find_one({"set": query5["drop"]})
                 if query4["maxhp"] <= 0:
+                    reward = ""
+                    boss = query4["boss"]
+                    level = query4["level"]
+                    img = query5["image"]
                     for x in self.domaindb.find({"role": "player"}):
-                        reward = "No Drops"
                         member = await self.bot.fetch_user(x["uid"])
-                        if x["dmg"] > 5000:
+                        
+                        if x["dmg"] > 1000000:
+                            for x in range(4):
+                                query7 = self.artifactdb.find(
+                                    {"uid": member.id}, limit=1
+                                ).sort("id", -1)
+                                choice = random.choice(self.loot)
+                                prize = query6[choice]["name"]
+                                stats = []
+                                for x in range(3):
+                                    stats.append(random.choice(self.stat))
+
+                                self.artifactdb.insert_one(
+                                    self.art.generate(
+                                        stats, prize, member, choice, query7[0]["id"]
+                                    )
+                                )
+                                reward += f"\n{prize}"
+                        elif x["dmg"] > 5000:
                             query7 = self.artifactdb.find(
-                                {"uid": x["uid"]}, limit=1
+                                {"uid": member.id}, limit=1
                             ).sort("id", -1)
                             choice = random.choice(self.loot)
                             prize = query6[choice]["name"]
@@ -1075,10 +1160,20 @@ class DomainCog(commands.Cog):
                                 )
                             )
                             reward = f"{prize}"
+                        else:
+                            reward = "No Drops"
 
-                        await member.send(
-                            f"Domain Boss was defeated. Loot: **{reward}**"
+                        embed = discord.Embed(
+                            title="Domain Boss Defeated!",
+                            color=discord.Color.gold(),
+                            description=f"Congratulation Traveler, with your contribution, the **Level __{level}__ {boss}** was destroyed!\n\n**Loot:** \n{reward}",
                         )
+                        embed.set_thumbnail(url=img)
+                        embed.set_author(
+                            name=ctx.author.display_name,
+                            icon_url=ctx.author.display_avatar,
+                        )
+                        await member.send(embed=embed)
 
                     self.domaindb.delete_many({"role": "player"})
                     self.domaindb.delete_one({"role": "boss"})

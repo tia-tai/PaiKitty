@@ -422,10 +422,13 @@ class RegionCog(commands.Cog):
                     p1_multiplier = multiplier
                     p1_atk = int(p1_ogatk * multiplier)
                     p1_def = int(
-                        cquery["def"]
-                        + (cquery["def"] * 0.1 * level)
-                        + ((cquery["def"]) * 0.1 * 150 * (evo - 1))
-                        + def_bonus
+                        (
+                            cquery["def"]
+                            + (cquery["def"] * 0.1 * level)
+                            + ((cquery["def"]) * 0.1 * 150 * (evo - 1))
+                            + def_bonus
+                        )
+                        / 4
                     )
                     p1_element = ele
                     p1_evade = 0.05
@@ -444,7 +447,7 @@ class RegionCog(commands.Cog):
                     p2_ogatk = int(mob["atk"] + (mob["atk"] * 0.1 * boss_level))
                     p2_multiplier = boss_multiplier
                     p2_atk = int(p2_ogatk * boss_multiplier)
-                    p2_def = int(mob["def"] + (mob["def"] * 0.1 * boss_level))
+                    p2_def = int((mob["def"] + (mob["def"] * 0.1 * boss_level)) / 4)
                     p2_element = boss_element
                     p2_evade = 0.05
                     p2_crit = 0.05
@@ -480,10 +483,13 @@ class RegionCog(commands.Cog):
                     p2_multiplier = multiplier
                     p2_atk = int(p2_ogatk * multiplier)
                     p2_def = int(
-                        cquery["def"]
-                        + (cquery["def"] * 0.1 * level)
-                        + ((cquery["def"]) * 0.1 * 150 * (evo - 1))
-                        + def_bonus
+                        (
+                            cquery["def"]
+                            + (cquery["def"] * 0.1 * level)
+                            + ((cquery["def"]) * 0.1 * 150 * (evo - 1))
+                            + def_bonus
+                        )
+                        / 4
                     )
                     p2_element = ele
                     p2_evade = 0.05
@@ -502,7 +508,7 @@ class RegionCog(commands.Cog):
                     p1_ogatk = int(mob["atk"] + (mob["atk"] * 0.1 * boss_level))
                     p1_multiplier = boss_multiplier
                     p1_atk = int(p1_ogatk * boss_multiplier)
-                    p1_def = int(mob["def"] + (mob["def"] * 0.1 * boss_level))
+                    p1_def = int((mob["def"] + (mob["def"] * 0.1 * boss_level)) / 4)
                     p1_element = boss_element
                     p1_evade = 0.05
                     p1_crit = 0.05
@@ -527,7 +533,9 @@ class RegionCog(commands.Cog):
                     round += 1
                     statement = ""
 
-                    p1_atk = int(p1_ogatk * p1_multiplier * (200 / (115 + p2_def)))
+                    p1_atk = int(p1_ogatk * p1_multiplier) - p2_def
+                    if p1_atk < p1_ogatk*0.2:
+                        p1_atk = int(p1_ogatk * p1_multiplier * 0.2)
                     if random.random() < p1_crit:
                         crit = 1
                     else:
@@ -734,7 +742,9 @@ class RegionCog(commands.Cog):
                     if p2_hp > 0:
                         statement = ""
 
-                        p2_atk = int(p2_ogatk * p2_multiplier * (200 / (115 + p1_def)))
+                        p2_atk = int(p2_ogatk * p2_multiplier) - p1_def
+                        if p2_atk < p2_ogatk*0.2:
+                            p2_atk = int(p2_ogatk * p2_multiplier * 0.2)
                         if random.random() < p2_crit:
                             crit = 1
                         else:
