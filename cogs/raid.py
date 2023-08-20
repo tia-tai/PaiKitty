@@ -31,6 +31,7 @@ class RaidCog(commands.Cog):
         self.raiddb = self.client.paikitty.raid
         self.abildb = self.client.paikitty.ability
         self.pouchdb = self.client.paikitty.pouch
+        self.timg = self.client.paikitty.teamimg
         self.misc = Misc()
         self.element = Element()
         self.coma = Comma()
@@ -938,28 +939,11 @@ class RaidCog(commands.Cog):
                     div = 0
                     rate = 0
                     dmg = 1.0
-                    image = Image.open(
-                        requests.get(
-                            self.element.ele_background(bossquery["element"]),
-                            stream=True,
-                        ).raw
-                    )
-                    image = image.resize((1000, 700), Image.LANCZOS)
-                    width = 0
-                    height = 0
-                    teampos = 0
                     real_team = []
 
                     for y in team:
-                        teampos += 1
                         cquery = self.chardb.find_one({"character": y})
-                        if y == "Empty":
-                            width += 250
-                            if teampos == 4:
-                                width = 375
-                                height = 350
-                                teampos += 1
-                        elif bool(cquery):
+                        if bool(cquery):
                             query3 = self.characterdb.find_one(
                                 {"uid": user, "character": y}
                             )
@@ -1039,29 +1023,63 @@ class RaidCog(commands.Cog):
                             div += 1
                             real_team.append(y)
                             evos += evo
-                            img = Image.open(
-                                requests.get(cquery["image"], stream=True).raw
-                            )
-                            img = img.resize((250, 350), Image.LANCZOS)
-                            image.paste(img, (width, height))
-                            width += 250
+
+                    iquery = self.timg.find_one(
+                        {"top": team, "bottom": [query2["boss"]]}
+                    )
+                    if bool(iquery):
+                        url = iquery["image"]
+                    else:
+                        image = Image.open(
+                            requests.get(
+                                self.element.ele_background(bossquery["element"]),
+                                stream=True,
+                            ).raw
+                        )
+                        image = image.resize((1000, 700), Image.LANCZOS)
+                        width = 0
+                        height = 0
+                        teampos = 0
+                        for y in team:
+                            teampos += 1
+                            if y == "Empty":
+                                width += 250
+                            else:
+                                cquery = self.chardb.find_one({"character": y})
+                                img = Image.open(
+                                    requests.get(cquery["image"], stream=True).raw
+                                )
+                                img = img.resize((250, 350), Image.LANCZOS)
+                                image.paste(img, (width, height))
+                                width += 250
+
                             if teampos == 4:
                                 width = 375
                                 height = 350
                                 teampos += 1
-                    if teampos == 5:
-                        img = Image.open(
-                            requests.get(bossquery["image"], stream=True).raw
-                        )
-                        img = img.resize((250, 350), Image.LANCZOS)
-                        image.paste(img, (width, height))
 
-                    image.save(f"./raidmg/{user}.jpg")
-                    file = discord.File(fp=f"raidmg/{user}.jpg", filename="image.jpg")
-                    channel = self.bot.get_channel(1130292278745890818)
-                    theOne = await channel.send(file=file)
-                    url = theOne.attachments[0].url
-                    os.remove(f"raidmg/{user}.jpg")
+                        if teampos == 5:
+                            img = Image.open(
+                                requests.get(bossquery["image"], stream=True).raw
+                            )
+                            img = img.resize((250, 350), Image.LANCZOS)
+                            image.paste(img, (width, height))
+
+                        image.save(f"./raidmg/{user}.jpg")
+                        file = discord.File(
+                            fp=f"raidmg/{user}.jpg", filename="image.jpg"
+                        )
+                        channel = self.bot.get_channel(1130292278745890818)
+                        theOne = await channel.send(file=file)
+                        url = theOne.attachments[0].url
+                        os.remove(f"raidmg/{user}.jpg")
+
+                        insert_team = {
+                            "top": team,
+                            "bottom": [query2["boss"]],
+                            "image": url,
+                        }
+                        self.timg.insert_one(insert_team)
 
                     lvl = int(lvl / div)
                     evos = int(evos / div)
@@ -1429,7 +1447,7 @@ class RaidCog(commands.Cog):
                             statement = ""
 
                             p2_atk = int(p2_ogatk * p2_multiplier) - p1_def
-                            if p2_atk < p2_ogatk*0.2:
+                            if p2_atk < p2_ogatk * 0.2:
                                 p2_atk = int(p2_ogatk * p2_multiplier * 0.2)
                             if random.random() < p2_crit:
                                 crit = 1
@@ -1704,7 +1722,9 @@ class RaidCog(commands.Cog):
                             )
                             query3 = self.raiddb.find_one({"id": query["raid"]})
                             cquery = self.chardb.find_one({"character": query3["boss"]})
-                            max_hp = int(cquery["hp"] + (cquery["hp"] * 0.1 * boss_level) * 50)
+                            max_hp = int(
+                                cquery["hp"] + (cquery["hp"] * 0.1 * boss_level) * 50
+                            )
                             if p1 == boss:
                                 hp = p1_hp
                                 dmg = int(boss_hp - p1_hp)
@@ -1784,7 +1804,9 @@ class RaidCog(commands.Cog):
                         )
                         query3 = self.raiddb.find_one({"id": query["raid"]})
                         cquery = self.chardb.find_one({"character": query3["boss"]})
-                        max_hp = int(cquery["hp"] + (cquery["hp"] * 0.1 * boss_level) * 50)
+                        max_hp = int(
+                            cquery["hp"] + (cquery["hp"] * 0.1 * boss_level) * 50
+                        )
                         if p1 == boss:
                             hp = p1_hp
                             dmg = int(boss_hp - p1_hp)

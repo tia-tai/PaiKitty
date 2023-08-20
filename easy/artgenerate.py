@@ -34,16 +34,16 @@ class Artgenerate:
         if "crit rate" in stat:
             rate = random.uniform(0.02, 0.15)
         if "crit dmg" in stat:
-            dmg = random.uniform(0.02, 0.2)
+            dmg = random.uniform(0.02, 0.1)
         if "atk" in stat:
-            atk = random.uniform(0.02, 0.2)
+            atk = random.uniform(0.02, 0.1)
         if "def" in stat:
             defi = random.randint(40, 90)
         if " hp" in stat:
             hp = random.randint(150, 240)
         if "element" in stat:
             element = random.choice(self.elements)
-            bonus = random.uniform(0.02, 0.2)
+            bonus = random.uniform(0.02, 0.1)
 
         artifact_insert = {
             "uid": member.id,

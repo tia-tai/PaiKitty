@@ -32,6 +32,7 @@ class DomainCog(commands.Cog):
         self.domaindb = self.client.paikitty.domain
         self.dbossdb = self.client.paikitty.domboss
         self.artdb = self.client.paikitty.artifacts
+        self.timg = self.client.paikitty.teamimg
         self.loot = ["flower", "feather", "hourglass", "goblet", "circlet"]
         self.stat = ["crit rate", "crit dmg", "atk", "def", "hp" "element"]
         self.misc = Misc()
@@ -275,28 +276,11 @@ class DomainCog(commands.Cog):
                 lvl = 0
                 evos = 0
                 div = 0
-                image = Image.open(
-                    requests.get(
-                        self.element.ele_background(bossquery["ele"]),
-                        stream=True,
-                    ).raw
-                )
-                image = image.resize((1000, 700), Image.LANCZOS)
-                width = 0
-                height = 0
-                teampos = 0
                 real_team = []
 
                 for y in team:
-                    teampos += 1
                     cquery = self.chardb.find_one({"character": y})
-                    if y == "Empty":
-                        width += 250
-                        if teampos == 4:
-                            width = 375
-                            height = 350
-                            teampos += 1
-                    elif bool(cquery):
+                    if bool(cquery):
                         query3 = self.characterdb.find_one(
                             {"uid": user, "character": y}
                         )
@@ -376,25 +360,55 @@ class DomainCog(commands.Cog):
                         div += 1
                         real_team.append(y)
                         evos += evo
-                        img = Image.open(requests.get(cquery["image"], stream=True).raw)
-                        img = img.resize((250, 350), Image.LANCZOS)
-                        image.paste(img, (width, height))
-                        width += 250
+
+                iquery = self.timg.find_one({"top": team, "bottom": [boss["boss"]]})
+                if bool(iquery):
+                    url = iquery["image"]
+                else:
+                    image = Image.open(
+                        requests.get(
+                            self.element.ele_background(bossquery["ele"]),
+                            stream=True,
+                        ).raw
+                    )
+                    image = image.resize((1000, 700), Image.LANCZOS)
+                    width = 0
+                    height = 0
+                    teampos = 0
+                    for y in team:
+                        teampos += 1
+                        if y == "Empty":
+                            width += 250
+                        else:
+                            cquery = self.chardb.find_one({"character": y})
+                            img = Image.open(
+                                requests.get(cquery["image"], stream=True).raw
+                            )
+                            img = img.resize((250, 350), Image.LANCZOS)
+                            image.paste(img, (width, height))
+                            width += 250
+
                         if teampos == 4:
                             width = 375
                             height = 350
                             teampos += 1
-                if teampos == 5:
-                    img = Image.open(requests.get(bossquery["image"], stream=True).raw)
-                    img = img.resize((250, 350), Image.LANCZOS)
-                    image.paste(img, (width, height))
 
-                image.save(f"./raidmg/{user}.jpg")
-                file = discord.File(fp=f"raidmg/{user}.jpg", filename="image.jpg")
-                channel = self.bot.get_channel(1130292278745890818)
-                theOne = await channel.send(file=file)
-                url = theOne.attachments[0].url
-                os.remove(f"raidmg/{user}.jpg")
+                    if teampos == 5:
+                        img = Image.open(
+                            requests.get(bossquery["image"], stream=True).raw
+                        )
+                        img = img.resize((250, 350), Image.LANCZOS)
+                        image.paste(img, (width, height))
+
+                    image.save(f"./raidmg/{user}.jpg")
+                    file = discord.File(fp=f"raidmg/{user}.jpg", filename="image.jpg")
+                    channel = self.bot.get_channel(1130292278745890818)
+                    theOne = await channel.send(file=file)
+                    url = theOne.attachments[0].url
+                    os.remove(f"raidmg/{user}.jpg")
+
+                    insert_team = {"top": team, "bottom": [boss["boss"]], "image": url}
+                    self.timg.insert_one(insert_team)
 
                 lvl = int(lvl / div)
                 evos = int(evos / div)
@@ -1075,7 +1089,9 @@ class DomainCog(commands.Cog):
                     hp = 0
                     query3 = self.domaindb.find_one({"uid": user})
                     cquery = self.dbossdb.find_one({"boss": boss_name})
-                    max_hp = int(cquery["hp"] + (cquery["hp"] * 0.1 * boss_level) * 1000)
+                    max_hp = int(
+                        cquery["hp"] + (cquery["hp"] * 0.1 * boss_level) * 1000
+                    )
                     self.playerdb.update_one(
                         {"uid": user}, {"$set": {"in_wbbt": False}}
                     )
@@ -1126,7 +1142,7 @@ class DomainCog(commands.Cog):
                     img = query5["image"]
                     for x in self.domaindb.find({"role": "player"}):
                         member = await self.bot.fetch_user(x["uid"])
-                        
+
                         if x["dmg"] > 1000000:
                             for x in range(4):
                                 query7 = self.artifactdb.find(

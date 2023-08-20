@@ -521,9 +521,9 @@ class ArtifactCog(commands.Cog):
                         if "crit rate" == stats:
                             rate += random.uniform(0.02, 0.1)
                         if "crit dmg" == stats:
-                            dmg += random.uniform(0.02, 0.17)
+                            dmg += random.uniform(0.02, 0.1)
                         if "atk" == stats:
-                            atk += random.uniform(0.02, 0.17)
+                            atk += random.uniform(0.02, 0.1)
                         if "def" == stats:
                             defi += random.randint(40, 90)
                         if " hp" == stats:
@@ -531,7 +531,7 @@ class ArtifactCog(commands.Cog):
                         if "element" == stats:
                             if not bool(ele):
                                 ele = random.choice(self.elements)
-                            bonus += random.uniform(0.02, 0.15)
+                            bonus += random.uniform(0.02, 0.1)
                     self.artifactdb.update_one(
                         {"uid": user, "id": artifact},
                         {

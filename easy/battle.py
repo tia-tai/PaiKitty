@@ -270,7 +270,7 @@ class Battle:
                             multiplier += 0.125
                             p2_multiplier += 0.125
                     else:
-                        p1_multiplier += 0
+                        multiplier += 0
                         p2_multiplier += 0
             atk = int(ogatk * multiplier) - p2_def
             if atk < ogatk * 0.2:
