@@ -18,6 +18,7 @@ class CinfoCog(commands.Cog):
         self.convert = Element()
 
     @commands.hybrid_command(name="dex", with_app_command=True)
+    @commands.cooldown(1, 5, commands.BucketType.user)
     async def dex(self, ctx, *, filter: str = "none"):
         # Filter out the characters that will be shown in the dex
         fil_ele, fil_ability, fil_wtype = Filter().cfilter(filter)
@@ -77,6 +78,7 @@ class CinfoCog(commands.Cog):
         await dex_buttons.send(ctx)
 
     @commands.hybrid_command(name="minfo", with_app_command=True)
+    @commands.cooldown(1, 2, commands.BucketType.user)
     async def minfo(self, ctx, *, character: str = None):
         if not bool(character):
             embed = discord.Embed(

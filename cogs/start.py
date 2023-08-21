@@ -18,6 +18,7 @@ class StartCog(commands.Cog):
         self.pouchdb = self.client.paikitty.pouch
 
     @commands.hybrid_command(name="start", with_app_command=True)
+    @commands.cooldown(1, 2, commands.BucketType.user)
     async def start(self, ctx):
         user = ctx.author.id
         query = self.playerdb.find_one({"uid": user})
@@ -134,7 +135,7 @@ class StartCog(commands.Cog):
             # If the player document is already in MongoDB
             embed = discord.Embed(
                 title="⚠️Command Failed⚠️",
-                    color=discord.Color.red(),
+                color=discord.Color.red(),
                 description="You have already began your adventure in the PaiVerse",
             )
             embed.set_author(

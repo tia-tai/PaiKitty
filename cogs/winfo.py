@@ -15,6 +15,7 @@ class WinfoCog(commands.Cog):
         self.weapon_types = ["sword", "claymore", "catalyst", "polearm", "bow"]
 
     @commands.hybrid_command(name="weapon", with_app_command=True, aliases=["wdex"])
+    @commands.cooldown(1, 5, commands.BucketType.user)
     async def weapon(self, ctx, filter: str = "None"):
         filter = filter.lower()
         if filter not in self.weapon_types:
@@ -68,6 +69,7 @@ class WinfoCog(commands.Cog):
         await dex_buttons.send(ctx)
 
     @commands.hybrid_command(name="winfo", with_app_command=True)
+    @commands.cooldown(1, 2, commands.BucketType.user)
     async def winfo(self, ctx, *, weapon: str = None):
         if not bool(weapon):
             embed = discord.Embed(

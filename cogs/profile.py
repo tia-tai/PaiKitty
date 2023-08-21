@@ -14,6 +14,7 @@ class ProfileCog(commands.Cog):
         self.regdb = self.client.paikitty.region
 
     @commands.hybrid_command(name="profile", with_app_command=True, aliases=["p"])
+    @commands.cooldown(1, 2, commands.BucketType.user)
     async def profile(self, ctx, member: discord.Member = None):
         user = ctx.author.id
         query = self.playerdb.find_one({"uid": user})

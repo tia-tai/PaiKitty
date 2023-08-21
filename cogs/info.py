@@ -13,6 +13,7 @@ class InfoCog(commands.Cog):
         self.abildb = self.client.paikitty.ability
 
     @commands.hybrid_command(name="element", with_app_command=True, aliases=["ele"])
+    @commands.cooldown(1, 2, commands.BucketType.user)
     async def ele(self, ctx):
         pyro = "🍂 Dendro, 🧊 Cryo"
         dendro = "⛰️ Geo, 💦 Hydro"
@@ -50,6 +51,7 @@ class InfoCog(commands.Cog):
         await dex_buttons.send(ctx)
 
     @commands.hybrid_command(name="ability", with_app_command=True, aliases=["adex"])
+    @commands.cooldown(1, 2, commands.BucketType.user)
     async def ability(self, ctx):
         abilities = self.abildb.find()
         ability = []

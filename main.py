@@ -1,10 +1,17 @@
 import os
+from typing import Optional
 import discord
 from discord import app_commands
+from discord.activity import BaseActivity
+from discord.enums import Status
 from discord.ext import commands
+from discord.ext.commands import errors
+from discord.ext.commands.context import Context
+from discord.message import Message
 from dotenv import load_dotenv
 from colorama import Fore
 from colorama import init
+import time
 
 # Automatically reset text color back to normal
 init(autoreset=True)
@@ -35,6 +42,38 @@ class PaiKitty(commands.Bot):
         await self.tree.sync()
         print("Command SYNC Status:" + Fore.BLUE + " COMPLETED")
         print(f"{self.user} Status:" + Fore.BLUE + " ONLINE")
+
+    async def on_command_error(self, ctx: commands.Context, error):
+        # Ignore command not found errors and command cooldown
+        if isinstance(error, commands.CommandNotFound):
+            return
+        elif isinstance(error, commands.CommandOnCooldown):
+            timer = ""
+            if time.strftime("%H", time.gmtime(error.retry_after)) != "00":
+                timer += time.strftime("%Hh ", time.gmtime(error.retry_after))
+            if time.strftime("%M", time.gmtime(error.retry_after)) != "00":
+                timer += time.strftime("%Mm ", time.gmtime(error.retry_after))
+            if time.strftime("%S", time.gmtime(error.retry_after)) != "00":
+                timer += time.strftime("%Ss", time.gmtime(error.retry_after))
+
+            embed = discord.Embed(
+                title="⚠️Command Failed⚠️",
+                color=discord.Color.red(),
+                description=f"This command is on cooldown. Try again in **{timer}**",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
+        else:
+            return error
+
+    async def on_message(self, message: Message):
+        # Checks if the sender is a bot
+        if message.author.bot:
+            pass
+        else:
+            await bot.process_commands(message)
 
 
 # BBC for you BBY

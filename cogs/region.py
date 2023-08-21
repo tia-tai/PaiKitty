@@ -28,6 +28,7 @@ class RegionCog(commands.Cog):
         self.bat = Battle()
 
     @commands.hybrid_command(name="region", with_app_command=True, aliases=["rg"])
+    @commands.cooldown(1, 2, commands.BucketType.user)
     async def region(self, ctx, region: int = 0):
         user = ctx.author.id
         query = self.playerdb.find_one({"uid": user})
@@ -102,6 +103,7 @@ class RegionCog(commands.Cog):
                     await ctx.send(embed=embed)
 
     @commands.hybrid_command(name="area", with_app_command=True, aliases=["ar"])
+    @commands.cooldown(1, 2, commands.BucketType.user)
     async def area(self, ctx, floor: str = None):
         user = ctx.author.id
         query = self.playerdb.find_one({"uid": user})
@@ -224,6 +226,7 @@ class RegionCog(commands.Cog):
                 await ctx.send(embed=embed)
 
     @commands.hybrid_command(name="battle", with_app_command=True, aliases=["bt"])
+    @commands.cooldown(1, 5, commands.BucketType.user)
     async def battle(self, ctx, amount: int = 1):
         user = ctx.author.id
         query = self.playerdb.find_one({"uid": user})

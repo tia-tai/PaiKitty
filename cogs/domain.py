@@ -124,6 +124,7 @@ class DomainCog(commands.Cog):
         self.domain_manager.start()
 
     @commands.hybrid_group(name="domain", with_app_command=True, aliases=["dm"])
+    @commands.cooldown(1, 2, commands.BucketType.user)
     async def domain(self, ctx):
         user = ctx.author.id
         query = self.playerdb.find_one({"uid": user})
@@ -201,6 +202,7 @@ class DomainCog(commands.Cog):
                 await ctx.send(embed=embed)
 
     @domain.command(name="battle", with_app_command=True, aliases=["bt"])
+    @commands.cooldown(1, 5, commands.BucketType.user)
     async def battle(self, ctx):
         user = ctx.author.id
         query = self.playerdb.find_one({"uid": user})

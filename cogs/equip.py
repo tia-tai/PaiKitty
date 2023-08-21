@@ -14,6 +14,7 @@ class EquipCog(commands.Cog):
         self.bagdb = self.client.paikitty.bag
 
     @commands.hybrid_command(name="select", with_app_command=True)
+    @commands.cooldown(1, 2, commands.BucketType.user)
     async def select(self, ctx, id: int = 0):
         user = ctx.author.id
         query = self.playerdb.find_one({"uid": user})
@@ -71,6 +72,7 @@ class EquipCog(commands.Cog):
                     await ctx.send(embed=embed)
 
     @commands.hybrid_command(name="equip", with_app_command=True)
+    @commands.cooldown(1, 2, commands.BucketType.user)
     async def equip(self, ctx, character: int = 0, weapon: int = 0):
         user = ctx.author.id
         query = self.playerdb.find_one({"uid": user})
@@ -172,6 +174,7 @@ class EquipCog(commands.Cog):
                         await ctx.send(embed=embed)
 
     @commands.hybrid_command(name="unequip", with_app_command=True)
+    @commands.cooldown(1, 2, commands.BucketType.user)
     async def unequip(self, ctx, character: int = 0):
         user = ctx.author.id
         query = self.playerdb.find_one({"uid": user})

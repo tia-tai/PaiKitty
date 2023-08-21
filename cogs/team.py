@@ -21,6 +21,7 @@ class TeamCog(commands.Cog):
         self.coma = Comma()
 
     @commands.hybrid_command(name="teams", with_app_command=True)
+    @commands.cooldown(1, 2, commands.BucketType.user)
     async def teams(self, ctx):
         user = ctx.author.id
         query = self.playerdb.find_one({"uid": user})
@@ -69,6 +70,7 @@ class TeamCog(commands.Cog):
         pass_context=True,
         invoke_without_command=True,
     )
+    @commands.cooldown(1, 2, commands.BucketType.user)
     async def team(self, ctx):
         user = ctx.author.id
         query = self.playerdb.find_one({"uid": user})
@@ -187,6 +189,7 @@ class TeamCog(commands.Cog):
             await ctx.send(embed=embed)
 
     @team.command(name="select", with_app_command=True)
+    @commands.cooldown(1, 2, commands.BucketType.user)
     async def select(self, ctx, name: str = None):
         user = ctx.author.id
         query = self.playerdb.find_one({"uid": user})
@@ -214,7 +217,7 @@ class TeamCog(commands.Cog):
         elif name not in query["team"]:
             embed = discord.Embed(
                 title="⚠️Command Failed⚠️",
-                    color=discord.Color.red(),
+                color=discord.Color.red(),
                 description="You do not have a team with that name. Make sure to type the exact team name as it's case sensitive",
             )
             embed.set_author(
@@ -228,6 +231,7 @@ class TeamCog(commands.Cog):
             await ctx.send(f"You've successfully deployed **Team {name}**")
 
     @team.command(name="view", with_app_command=True)
+    @commands.cooldown(1, 2, commands.BucketType.user)
     async def view(self, ctx, name: str = None):
         user = ctx.author.id
         query = self.playerdb.find_one({"uid": user})
@@ -255,7 +259,7 @@ class TeamCog(commands.Cog):
         elif name not in query["team"]:
             embed = discord.Embed(
                 title="⚠️Command Failed⚠️",
-                    color=discord.Color.red(),
+                color=discord.Color.red(),
                 description="You do not have a team with that name. Make sure to type the exact team name as it's case sensitive",
             )
             embed.set_author(
@@ -365,6 +369,7 @@ class TeamCog(commands.Cog):
             await ctx.send(embed=embed)
 
     @team.command(name="rename", with_app_command=True)
+    @commands.cooldown(1, 2, commands.BucketType.user)
     async def rename(self, ctx, name: str = None, new: str = None):
         user = ctx.author.id
         query = self.playerdb.find_one({"uid": user})
@@ -392,7 +397,7 @@ class TeamCog(commands.Cog):
         elif name not in query["team"]:
             embed = discord.Embed(
                 title="⚠️Command Failed⚠️",
-                    color=discord.Color.red(),
+                color=discord.Color.red(),
                 description="You do not have a team with that name. Make sure to type the exact team name as it's case sensitive",
             )
             embed.set_author(
@@ -402,7 +407,7 @@ class TeamCog(commands.Cog):
         elif not bool(new):
             embed = discord.Embed(
                 title="⚠️Command Failed⚠️",
-                    color=discord.Color.red(),
+                color=discord.Color.red(),
                 description="The new name you entered is invalid",
             )
             embed.set_author(
@@ -412,7 +417,7 @@ class TeamCog(commands.Cog):
         elif new in query["team"]:
             embed = discord.Embed(
                 title="⚠️Command Failed⚠️",
-                    color=discord.Color.red(),
+                color=discord.Color.red(),
                 description="The new name you entered is already in use",
             )
             embed.set_author(
@@ -438,6 +443,7 @@ class TeamCog(commands.Cog):
             )
 
     @team.command(name="add", with_app_command=True)
+    @commands.cooldown(1, 2, commands.BucketType.user)
     async def add(self, ctx, id: int = 0, name: str = None, pos: int = 0):
         user = ctx.author.id
         query = self.playerdb.find_one({"uid": user})
@@ -465,7 +471,7 @@ class TeamCog(commands.Cog):
         elif name not in query["team"]:
             embed = discord.Embed(
                 title="⚠️Command Failed⚠️",
-                    color=discord.Color.red(),
+                color=discord.Color.red(),
                 description="You do not have a team with that name. Make sure to type the exact team name as it's case sensitive",
             )
             embed.set_author(
@@ -475,7 +481,7 @@ class TeamCog(commands.Cog):
         elif id <= 0 or id > len(query["characters"]):
             embed = discord.Embed(
                 title="⚠️Command Failed⚠️",
-                    color=discord.Color.red(),
+                color=discord.Color.red(),
                 description="The character ID you entered does not exist in your inventory",
             )
             embed.set_author(
@@ -485,7 +491,7 @@ class TeamCog(commands.Cog):
         elif pos < 1 or pos > 4:
             embed = discord.Embed(
                 title="⚠️Command Failed⚠️",
-                    color=discord.Color.red(),
+                color=discord.Color.red(),
                 description="The position you entered was invalid. Team positions go from 1-4",
             )
             embed.set_author(
@@ -498,7 +504,7 @@ class TeamCog(commands.Cog):
                 if query["team"][name].index(character) + 1 == pos:
                     embed = discord.Embed(
                         title="⚠️Command Failed⚠️",
-                    color=discord.Color.red(),
+                        color=discord.Color.red(),
                         description=f"**{character}** is already on the team",
                     )
                     embed.set_author(
@@ -521,12 +527,22 @@ class TeamCog(commands.Cog):
                 self.playerdb.update_one(
                     {"uid": user}, {"$set": {f"team.{name}.{pos-1}": character}}
                 )
+                cquery = self.chardb.find_one({"character": character})
+                image = cquery["image"]
 
-                await ctx.send(
-                    f"**{character}** successfully added to **Team {name}** in **Position {pos}**"
+                embed = discord.Embed(
+                    title="Success",
+                    color=discord.Color.gold(),
+                    description=f"**{character}** has successfully been added to Team **__{name}__** in Position __{pos}__",
                 )
+                embed.set_author(
+                    name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                )
+                embed.set_thumbnail(url=image)
+                await ctx.send(embed=embed)
 
     @team.command(name="remove", with_app_command=True)
+    @commands.cooldown(1, 2, commands.BucketType.user)
     async def remove(self, ctx, name: str = None, pos: int = 0):
         user = ctx.author.id
         query = self.playerdb.find_one({"uid": user})
@@ -554,7 +570,7 @@ class TeamCog(commands.Cog):
         elif name not in query["team"]:
             embed = discord.Embed(
                 title="⚠️Command Failed⚠️",
-                    color=discord.Color.red(),
+                color=discord.Color.red(),
                 description="You do not have a team with that name. Make sure to type the exact team name as it's case sensitive",
             )
             embed.set_author(
@@ -564,7 +580,7 @@ class TeamCog(commands.Cog):
         elif pos < 1 or pos > 4:
             embed = discord.Embed(
                 title="⚠️Command Failed⚠️",
-                    color=discord.Color.red(),
+                color=discord.Color.red(),
                 description="The position you entered was invalid. Team positions go from 1-4",
             )
             embed.set_author(

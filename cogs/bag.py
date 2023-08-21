@@ -23,6 +23,7 @@ class BagCog(commands.Cog):
         pass_context=True,
         invoke_without_command=True,
     )
+    @commands.cooldown(1, 5, commands.BucketType.user)
     async def bag(self, ctx, filter: str = "None"):
         user = ctx.author.id
         query = self.playerdb.find_one({"uid": user})
@@ -116,6 +117,7 @@ class BagCog(commands.Cog):
                 await dex_buttons.send(ctx)
 
     @bag.command(name="sort", with_app_command=True)
+    @commands.cooldown(1, 5, commands.BucketType.user)
     async def sort(self, ctx):
         user = ctx.author.id
         query = self.playerdb.find_one({"uid": user})

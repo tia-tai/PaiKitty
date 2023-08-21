@@ -44,6 +44,7 @@ class ArtifactCog(commands.Cog):
         self.stat = ["crit rate", "crit dmg", "atk", "def", "hp" "element"]
 
     @commands.hybrid_group(name="artifact", with_app_command=True, aliases=["art"])
+    @commands.cooldown(1, 5, commands.BucketType.user)
     async def artifact(self, ctx):
         user = ctx.author.id
         query = self.playerdb.find_one({"uid": user})
@@ -143,6 +144,7 @@ class ArtifactCog(commands.Cog):
                 await dex_buttons.send(ctx)
 
     @commands.hybrid_command(name="ainfo", with_app_command=True)
+    @commands.cooldown(1, 2, commands.BucketType.user)
     async def ainfo(self, ctx, id: int = None):
         user = ctx.author.id
         query = self.playerdb.find_one({"uid": user})
@@ -219,6 +221,7 @@ class ArtifactCog(commands.Cog):
                 await dex_buttons.send(ctx)
 
     @artifact.command(name="equip", with_app_command=True)
+    @commands.cooldown(1, 2, commands.BucketType.user)
     async def equip(self, ctx, character: int = 0, id: int = 0):
         user = ctx.author.id
         query = self.playerdb.find_one({"uid": user})
@@ -317,6 +320,7 @@ class ArtifactCog(commands.Cog):
                     await ctx.send(embed=embed)
 
     @artifact.command(name="unequip", with_app_command=True)
+    @commands.cooldown(1, 2, commands.BucketType.user)
     async def unequip(self, ctx, character: int = 0, atype: str = None):
         user = ctx.author.id
         query = self.playerdb.find_one({"uid": user})
@@ -393,6 +397,7 @@ class ArtifactCog(commands.Cog):
                 await ctx.send(embed=embed)
 
     @artifact.command(name="upgrade", with_app_command=True, aliases=["up"])
+    @commands.cooldown(1, 2, commands.BucketType.user)
     async def upgrade(self, ctx, artifact: int = 0, lvl: str = None):
         user = ctx.author.id
         query = self.playerdb.find_one({"uid": user})
@@ -566,6 +571,7 @@ class ArtifactCog(commands.Cog):
                     await ctx.send(embed=embed)
 
     @artifact.command(name="lock", with_app_command=True)
+    @commands.cooldown(1, 2, commands.BucketType.user)
     async def lock(self, ctx, artifact: int = 0):
         user = ctx.author.id
         query = self.playerdb.find_one({"uid": user})
@@ -607,6 +613,7 @@ class ArtifactCog(commands.Cog):
             await ctx.send(embed=embed)
 
     @artifact.command(name="unlock", with_app_command=True)
+    @commands.cooldown(1, 2, commands.BucketType.user)
     async def unlock(self, ctx, artifact: int = 0):
         user = ctx.author.id
         query = self.playerdb.find_one({"uid": user})

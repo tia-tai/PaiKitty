@@ -14,6 +14,7 @@ class SimpleEconCog(commands.Cog):
         self.coma = Comma()
 
     @commands.hybrid_command(name="balance", with_app_command=True, aliases=["bal"])
+    @commands.cooldown(1, 2, commands.BucketType.user)
     async def balance(self, ctx):
         user = ctx.author.id
         query = self.playerdb.find_one({"uid": user})
@@ -49,6 +50,7 @@ class SimpleEconCog(commands.Cog):
             await ctx.send(embed=embed)
 
     @commands.hybrid_command(name="beg", with_app_command=True)
+    @commands.cooldown(1, 300, commands.BucketType.user)
     async def beg(self, ctx):
         user = ctx.author.id
         query = self.playerdb.find_one({"uid": user})
@@ -75,6 +77,7 @@ class SimpleEconCog(commands.Cog):
             )
 
     @commands.hybrid_command(name="give", with_app_command=True)
+    @commands.cooldown(1, 2, commands.BucketType.user)
     async def give(self, ctx, user: discord.Member = None, amount: int = 0):
         author = ctx.author.id
         query = self.playerdb.find_one({"uid": author})
@@ -117,7 +120,7 @@ class SimpleEconCog(commands.Cog):
                 if not bool(query2):
                     embed = discord.Embed(
                         title="⚠️Command Failed⚠️",
-                    color=discord.Color.red(),
+                        color=discord.Color.red(),
                         description=f"**{user.display_name}** doesn't appear to have started their adventure yet in the PaiVerse.",
                     )
                     embed.set_author(
@@ -128,7 +131,7 @@ class SimpleEconCog(commands.Cog):
                     if query["painom"] < amount:
                         embed = discord.Embed(
                             title="⚠️Command Failed⚠️",
-                    color=discord.Color.red(),
+                            color=discord.Color.red(),
                             description="The amount of Painom is greater than your balance",
                         )
                         embed.set_author(
@@ -156,6 +159,7 @@ class SimpleEconCog(commands.Cog):
                         )
 
     @commands.hybrid_command(name="shop", with_app_command=True)
+    @commands.cooldown(1, 2, commands.BucketType.user)
     async def shop(self, ctx):
         embed = discord.Embed(
             title="PaiKitty Shop",
@@ -171,6 +175,7 @@ class SimpleEconCog(commands.Cog):
         await ctx.send(embed=embed)
 
     @commands.hybrid_command(name="buy", with_app_command=True)
+    @commands.cooldown(1, 2, commands.BucketType.user)
     async def buy(self, ctx, id: int = 0, amount: int = 1):
         user = ctx.author.id
         query = self.playerdb.find_one({"uid": user})
@@ -213,7 +218,7 @@ class SimpleEconCog(commands.Cog):
                 else:
                     embed = discord.Embed(
                         title="⚠️Command Failed⚠️",
-                    color=discord.Color.red(),
+                        color=discord.Color.red(),
                         description="The price of the items are greater than your balance",
                     )
                     embed.set_author(
@@ -237,7 +242,7 @@ class SimpleEconCog(commands.Cog):
                 else:
                     embed = discord.Embed(
                         title="⚠️Command Failed⚠️",
-                    color=discord.Color.red(),
+                        color=discord.Color.red(),
                         description="The price of the items are greater than your balance",
                     )
                     embed.set_author(

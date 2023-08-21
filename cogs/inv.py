@@ -33,6 +33,7 @@ class InvCog(commands.Cog):
         pass_context=True,
         invoke_without_command=True,
     )
+    @commands.cooldown(1, 5, commands.BucketType.user)
     async def inventory(self, ctx, *, filter: str = "None"):
         user = ctx.author.id
         query = self.playerdb.find_one({"uid": user})
@@ -116,6 +117,7 @@ class InvCog(commands.Cog):
             await dex_buttons.send(ctx)
 
     @inventory.command(name="sort", with_app_command=True)
+    @commands.cooldown(1, 5, commands.BucketType.user)
     async def sort(self, ctx, category: str = None):
         user = ctx.author.id
         query = self.playerdb.find_one({"uid": user})
@@ -218,6 +220,7 @@ class InvCog(commands.Cog):
                 await ctx.send(embed=embed)
 
     @commands.hybrid_command(name="info", with_app_command=True)
+    @commands.cooldown(1, 2, commands.BucketType.user)
     async def info(self, ctx, character: int = 0):
         user = ctx.author.id
         query = self.playerdb.find_one({"uid": user})

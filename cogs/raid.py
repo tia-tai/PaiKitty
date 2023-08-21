@@ -94,6 +94,7 @@ class RaidCog(commands.Cog):
         invoke_without_command=True,
         aliases=["rd"],
     )
+    @commands.cooldown(1, 2, commands.BucketType.user)
     async def raid(self, ctx):
         user = ctx.author.id
         query = self.playerdb.find_one({"uid": user})
@@ -121,6 +122,7 @@ class RaidCog(commands.Cog):
             await ctx.send(embed=embed)
 
     @raid.command(name="spawn", with_app_command=True)
+    @commands.cooldown(1, 10800, commands.BucketType.user)
     async def spawn(self, ctx, difficulty: str = "easy"):
         user = ctx.author.id
         difficulty = difficulty.lower()
@@ -238,6 +240,7 @@ class RaidCog(commands.Cog):
             await ctx.author.send(embed=embed)
 
     @raid.command(name="join", with_app_command=True)
+    @commands.cooldown(1, 2, commands.BucketType.user)
     async def join(self, ctx, id: int = None):
         user = ctx.author.id
         query = self.playerdb.find_one({"uid": user})
@@ -319,6 +322,7 @@ class RaidCog(commands.Cog):
                 await ctx.send(embed=embed)
 
     @raid.command(name="leave", with_app_command=True)
+    @commands.cooldown(1, 2, commands.BucketType.user)
     async def leave(self, ctx):
         user = ctx.author.id
         query = self.playerdb.find_one({"uid": user})
@@ -358,6 +362,7 @@ class RaidCog(commands.Cog):
             await ctx.send("You have successfully left the raid")
 
     @raid.command(name="view", with_app_command=True)
+    @commands.cooldown(1, 2, commands.BucketType.user)
     async def view(self, ctx, id: int = None):
         user = ctx.author.id
         query = self.playerdb.find_one({"uid": user})
@@ -447,6 +452,7 @@ class RaidCog(commands.Cog):
                 await ctx.send(embed=embed)
 
     @raid.command(name="public", with_app_command=True, aliases=["pub"])
+    @commands.cooldown(1, 2, commands.BucketType.user)
     async def public(self, ctx):
         user = ctx.author.id
         query = self.playerdb.find_one({"uid": user})
@@ -499,6 +505,7 @@ class RaidCog(commands.Cog):
                 await ctx.send(embed=embed)
 
     @raid.command(name="private", with_app_command=True, aliases=["priv"])
+    @commands.cooldown(1, 2, commands.BucketType.user)
     async def priv(self, ctx):
         user = ctx.author.id
         query = self.playerdb.find_one({"uid": user})
@@ -551,6 +558,7 @@ class RaidCog(commands.Cog):
                 await ctx.send(embed=embed)
 
     @raid.command(name="parties", with_app_command=True)
+    @commands.cooldown(1, 5, commands.BucketType.user)
     async def parties(self, ctx, *, filter: str = "None"):
         user = ctx.author.id
         query = self.playerdb.find_one({"uid": user})
@@ -644,6 +652,7 @@ class RaidCog(commands.Cog):
                 await dex_buttons.send(ctx)
 
     @raid.command(name="party", with_app_command=True)
+    @commands.cooldown(1, 2, commands.BucketType.user)
     async def party(self, ctx):
         user = ctx.author.id
         query = self.playerdb.find_one({"uid": user})
@@ -800,6 +809,7 @@ class RaidCog(commands.Cog):
             await ctx.send(embed=embed)
 
     @raid.command(name="start", with_app_command=True)
+    @commands.cooldown(1, 2, commands.BucketType.user)
     async def start(self, ctx):
         user = ctx.author.id
         query = self.playerdb.find_one({"uid": user})
@@ -860,6 +870,7 @@ class RaidCog(commands.Cog):
                     await ctx.send(embed=embed)
 
     @raid.command(name="battle", with_app_command=True, aliases=["bt"])
+    @commands.cooldown(1, 5, commands.BucketType.user)
     async def battle(self, ctx):
         user = ctx.author.id
         query = self.playerdb.find_one({"uid": user})

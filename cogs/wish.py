@@ -18,6 +18,7 @@ class WishCog(commands.Cog):
         self.wishdb = self.client.paikitty.wish
 
     @commands.hybrid_command(name="wish", with_app_command=True)
+    @commands.cooldown(1, 2, commands.BucketType.user)
     async def wish(self, ctx, amount: int = 1):
         user = ctx.author.id
         query = self.playerdb.find_one({"uid": user})
@@ -177,6 +178,7 @@ class WishCog(commands.Cog):
                 await wish_buttons.send(ctx)
 
     @commands.hybrid_command(name="lucky", with_app_command=True)
+    @commands.cooldown(1, 2, commands.BucketType.user)
     async def lucky(self, ctx):
         user = ctx.author.id
         query = self.playerdb.find_one({"uid": user})

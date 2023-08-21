@@ -33,6 +33,7 @@ class PouchCog(commands.Cog):
         ]
 
     @commands.hybrid_command(name="pouch", with_app_command=True)
+    @commands.cooldown(1, 5, commands.BucketType.user)
     async def pouch(self, ctx):
         user = ctx.author.id
         query = self.playerdb.find_one({"uid": user})
@@ -91,6 +92,7 @@ class PouchCog(commands.Cog):
             await dex_buttons.send(ctx)
 
     @commands.hybrid_command(name="upgrade", with_app_command=True, aliases=["up"])
+    @commands.cooldown(1, 2, commands.BucketType.user)
     async def upgrade(self, ctx, element: str = None, amount: int = 0):
         user = ctx.author.id
         query = self.playerdb.find_one({"uid": user})
@@ -166,6 +168,7 @@ class PouchCog(commands.Cog):
                 await ctx.send(embed=embed)
 
     @commands.hybrid_command(name="promote", with_app_command=True)
+    @commands.cooldown(1, 2, commands.BucketType.user)
     async def promote(self, ctx, id: int = 0):
         user = ctx.author.id
         query = self.playerdb.find_one({"uid": user})
