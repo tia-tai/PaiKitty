@@ -267,3 +267,116 @@ class Delete_Buttons(discord.ui.View):
         self, interaction: discord.Interaction, button: discord.ui.Button
     ):
         await self.message.delete()
+
+
+class Create_Button(discord.ui.View):
+    # Used this to confirm the creation of a tribe
+
+    async def send(self, ctx):
+        self.client = MongoClient("mongodb://localhost:27017")
+
+        self.playerdb = self.client.paikitty.player
+        self.tribedb = self.client.paikitty.tribe
+
+        embed = discord.Embed(
+            title="Tribe Creation",
+            color=discord.Color.gold(),
+            description=f"Are you sure you want to create **{self.name}** Tribe for __100,000__ Painoms?",
+        )
+        embed.set_author(
+            name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+        )
+        self.message = await ctx.send(embed=embed, view=self)
+
+    async def interaction_check(self, interaction: discord.Interaction):
+        return interaction.user.id == self.ctx.author.id
+
+    @discord.ui.button(label="Create", style=discord.ButtonStyle.secondary)
+    async def create_button(
+        self, interaction: discord.Interaction, button: discord.ui.Button
+    ):
+        await interaction.response.defer()
+        self.playerdb.update_one(
+            {"uid": self.ctx.author.id},
+            {"$set": {"painom": self.bal - 100000, "tribe": self.name}},
+        )
+        tribe_insert = {
+            "tribe": self.name,
+            "image": "https://media.discordapp.net/attachments/1123068558457458781/1143324868071399446/xvdUEKSTaZqlMfhBfgOa--1--whced.png",
+            "description": "",
+            "chief": self.ctx.author.id,
+            "members": [self.ctx.author.id],
+            "bal": 0,
+            "level": 1,
+            "painom": 0,
+            "crystal": 0,
+            "hp": 0,
+            "atk": 0,
+            "def": 0,
+            "spe": 0,
+            "mana": 0,
+            "max mana": 10000,
+        }
+        self.tribedb.insert_one(tribe_insert)
+        await self.message.edit(
+            content=f"**{self.name}** Tribe has successfully been founded by **{self.ctx.author.display_name}**",
+            embed=None,
+            view=None,
+        )
+
+    @discord.ui.button(label="Cancel", style=discord.ButtonStyle.danger)
+    async def cancel_button(
+        self, interaction: discord.Interaction, button: discord.ui.Button
+    ):
+        await interaction.response.defer()
+        await self.message.delete()
+
+
+class Join_Button(discord.ui.View):
+    # Used this to confirm the invitation of a tribe
+
+    async def send(self, ctx):
+        self.client = MongoClient("mongodb://localhost:27017")
+
+        self.playerdb = self.client.paikitty.player
+        self.tribedb = self.client.paikitty.tribe
+
+        embed = discord.Embed(
+            title="Tribe Invitation",
+            color=discord.Color.gold(),
+            description=f"{self.member.mention}, do you accept the invitation to join **{self.name}** Tribe?",
+        )
+        embed.set_author(
+            name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+        )
+        self.message = await ctx.send(embed=embed, view=self)
+
+    async def interaction_check(self, interaction: discord.Interaction):
+        return interaction.user.id == self.member.id
+
+    @discord.ui.button(label="Accept", style=discord.ButtonStyle.secondary)
+    async def accept_button(
+        self, interaction: discord.Interaction, button: discord.ui.Button
+    ):
+        await interaction.response.defer()
+        self.playerdb.update_one(
+            {"uid": self.member.id},
+            {"$set": {"tribe": self.name}},
+        )
+        self.tribedb.update_one({"tribe": self.name}, {"$push": {"members": self.member.id}})
+        await self.message.edit(
+            content=f"Congrats! **{self.member.display_name}** is now a member of **{self.name}** Tribe",
+            embed=None,
+            view=None,
+        )
+
+    @discord.ui.button(label="Decline", style=discord.ButtonStyle.danger)
+    async def decline_button(
+        self, interaction: discord.Interaction, button: discord.ui.Button
+    ):
+        await interaction.response.defer()
+        await self.message.edit(
+            content="Invitation was declined",
+            embed=None,
+            view=None,
+        )
