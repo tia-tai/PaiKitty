@@ -79,6 +79,7 @@ class ProfileCog(commands.Cog):
                 cquery = self.chardb.find_one({"character": selected})
                 image = cquery["image"]
                 completed = query2["completed_raids"]
+                tribe = query2["tribe"]
 
                 embed = discord.Embed(
                     title=member.display_name, color=discord.Color.gold()
@@ -95,6 +96,7 @@ class ProfileCog(commands.Cog):
                 embed.add_field(
                     name="Raids Defeated :trophy:", value=coma.comma(completed)
                 )
+                embed.add_field(name="Tribe :moyai:", value=tribe)
                 embed.set_author(
                     name=ctx.author.display_name, icon_url=ctx.author.display_avatar
                 )

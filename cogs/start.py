@@ -40,6 +40,7 @@ class StartCog(commands.Cog):
                 "exp": 0,
                 "level": 0,
                 "selected": choice,
+                "tribe": None,
                 "painom": 100,
                 "paigem": 0,
                 "wish": 10,
