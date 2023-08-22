@@ -66,7 +66,7 @@ class PaiKitty(commands.Bot):
             )
             await ctx.send(embed=embed)
         else:
-            return error
+            print(error)
 
     async def on_message(self, message: Message):
         # Checks if the sender is a bot
