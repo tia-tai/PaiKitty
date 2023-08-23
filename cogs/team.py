@@ -16,6 +16,7 @@ class TeamCog(commands.Cog):
         self.characterdb = self.client.paikitty.character
         self.weapondb = self.client.paikitty.weapons
         self.artifactdb = self.client.paikitty.artifact
+        self.tribedb = self.client.paikitty.tribe
         self.misc = Misc()
         self.element = Element()
         self.coma = Comma()
@@ -86,6 +87,19 @@ class TeamCog(commands.Cog):
             )
             await ctx.send(embed=embed)
         else:
+            tribe_name = query["tribe"]
+            if not bool(tribe_name):
+                thp = 1
+                tatk = 1
+                tdef = 1
+                tspe = 1
+            else:
+                tquery = self.tribedb.find_one({"tribe": tribe_name})
+                thp = 1 + (tquery["hp"] * 0.02)
+                tatk = 1 + (tquery["atk"] * 0.02)
+                tdef = 1 + (tquery["def"] * 0.02)
+                tspe = 1 + (tquery["spe"] * 0.02)
+
             team_name = list(query["team"].keys())[query["seteam"] - 1]
             team = query["team"][team_name]
 
@@ -141,9 +155,12 @@ class TeamCog(commands.Cog):
                                 ele_bonus += float(query3["bonus"] / 100)
 
                     hp += int(
-                        cquery["hp"]
-                        + (cquery["hp"] * 0.1 * level)
-                        + ((cquery["hp"]) * 0.1 * 150 * (evo - 1) + hp_bonus)
+                        (
+                            cquery["hp"]
+                            + (cquery["hp"] * 0.1 * level)
+                            + ((cquery["hp"]) * 0.1 * 150 * (evo - 1) + hp_bonus)
+                        )
+                        * thp
                     )
                     atk += int(
                         (
@@ -154,16 +171,23 @@ class TeamCog(commands.Cog):
                         )
                         * ele_bonus
                         * atk_percent
+                        * tatk
                     )
                     defe += int(
-                        cquery["def"]
-                        + (cquery["def"] * 0.1 * level)
-                        + ((cquery["def"]) * 0.1 * 150 * (evo - 1) + def_bonus)
+                        (
+                            cquery["def"]
+                            + (cquery["def"] * 0.1 * level)
+                            + ((cquery["def"]) * 0.1 * 150 * (evo - 1) + def_bonus)
+                        )
+                        * tdef
                     )
                     spe += int(
-                        cquery["spe"]
-                        + (cquery["spe"] * 0.1 * level)
-                        + ((cquery["spe"]) * 0.1 * 150 * (evo - 1))
+                        (
+                            cquery["spe"]
+                            + (cquery["spe"] * 0.1 * level)
+                            + ((cquery["spe"]) * 0.1 * 150 * (evo - 1))
+                        )
+                        * tspe
                     )
 
                     embed.add_field(

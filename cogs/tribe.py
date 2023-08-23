@@ -75,7 +75,7 @@ class TribeCog(commands.Cog):
             )
             embed.add_field(
                 name="__Tribe Levels__",
-                value=f"**Tribe:** Level {level}\n**Painom Bonus:** Level {painom} (+{3*painom}%)\n**Crystal Bonus:** Level {crystal} (+{3*crystal}%)\n\n**:drop_of_blood: HP Bonus:** Level {hp} (+{2*hp}%)\n**:crossed_swords: ATK Bonus:** Level {atk} (+{2*atk}%)\n**:shield: DEF Bonus:** Level {defi} (+{2*defi}%)\n**:dash: SPEED Bonus:** Level {spe} (+{2*spe}%)",
+                value=f"**Tribe:** Level {level}\n**Painom Bonus:** Level {painom} (+{5*painom}%)\n**Crystal Bonus:** Level {crystal} (+{5*crystal}%)\n\n**:drop_of_blood: HP Bonus:** Level {hp} (+{2*hp}%)\n**:crossed_swords: ATK Bonus:** Level {atk} (+{2*atk}%)\n**:shield: DEF Bonus:** Level {defi} (+{2*defi}%)\n**:dash: SPEED Bonus:** Level {spe} (+{2*spe}%)",
                 inline=False,
             )
             embed.set_image(url=image)
@@ -218,7 +218,7 @@ class TribeCog(commands.Cog):
                 )
                 embed.add_field(
                     name="__Tribe Levels__",
-                    value=f"**Tribe:** Level {level}\n**Painom Bonus:** Level {painom} (+{3*painom}%)\n**Crystal Bonus:** Level {crystal} (+{3*crystal}%)\n\n**:drop_of_blood: HP Bonus:** Level {hp} (+{2*hp}%)\n**:crossed_swords: ATK Bonus:** Level {atk} (+{2*atk}%)\n**:shield: DEF Bonus:** Level {defi} (+{2*defi}%)\n**:dash: SPEED Bonus:** Level {spe} (+{2*spe}%)",
+                    value=f"**Tribe:** Level {level}\n**Painom Bonus:** Level {painom} (+{5*painom}%)\n**Crystal Bonus:** Level {crystal} (+{5*crystal}%)\n\n**:drop_of_blood: HP Bonus:** Level {hp} (+{2*hp}%)\n**:crossed_swords: ATK Bonus:** Level {atk} (+{2*atk}%)\n**:shield: DEF Bonus:** Level {defi} (+{2*defi}%)\n**:dash: SPEED Bonus:** Level {spe} (+{2*spe}%)",
                     inline=False,
                 )
                 embed.set_image(url=image)

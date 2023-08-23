@@ -21,6 +21,7 @@ class InvCog(commands.Cog):
         self.characterdb = self.client.paikitty.character
         self.weapondb = self.client.paikitty.weapons
         self.artifactdb = self.client.paikitty.artifact
+        self.tribedb = self.client.paikitty.tribe
         self.misc = Misc()
         self.element = Element()
         self.mess = Sort()
@@ -258,6 +259,19 @@ class InvCog(commands.Cog):
                     )
                     await ctx.send(embed=embed)
                 else:
+                    tribe_name = query["tribe"]
+                    if not bool(tribe_name):
+                        thp = 1
+                        tatk = 1
+                        tdef = 1
+                        tspe = 1
+                    else:
+                        tquery = self.tribedb.find_one({"tribe": tribe_name})
+                        thp = 1 + (tquery["hp"] * 0.02)
+                        tatk = 1 + (tquery["atk"] * 0.02)
+                        tdef = 1 + (tquery["def"] * 0.02)
+                        tspe = 1 + (tquery["spe"] * 0.02)
+
                     character_name = query["characters"][character - 1]
                     id = character
 
@@ -322,14 +336,14 @@ class InvCog(commands.Cog):
                             def_bonus += query3["def"]
 
                             if query3["element"] == ele:
-                                ele_bonus += float(query3["bonus"] / 100)
+                                ele_bonus += query3["bonus"]
 
                     hp = (
                         cquery["hp"]
                         + (cquery["hp"] * 0.1 * level)
                         + (cquery["hp"] * 0.1 * 150 * (evo - 1))
                         + hp_bonus
-                    )
+                    ) * thp
                     atk = (
                         (
                             cquery["atk"]
@@ -339,18 +353,19 @@ class InvCog(commands.Cog):
                         )
                         * ele_bonus
                         * atk_percent
+                        * tatk
                     )
                     defe = (
                         cquery["def"]
                         + (cquery["def"] * 0.1 * level)
                         + (cquery["def"] * 0.1 * 150 * (evo - 1))
                         + def_bonus
-                    )
+                    ) * tdef
                     spe = (
                         cquery["spe"]
                         + (cquery["spe"] * 0.1 * level)
                         + (cquery["spe"] * 0.1 * 150 * (evo - 1))
-                    )
+                    ) * tspe
 
                     embed = discord.Embed(
                         title=f"__{self.misc.promo_rank(evo)}__ {character_name} | Level {level}",

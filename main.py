@@ -12,6 +12,7 @@ from dotenv import load_dotenv
 from colorama import Fore
 from colorama import init
 import time
+from easy.comma import Comma
 
 # Automatically reset text color back to normal
 init(autoreset=True)
@@ -41,7 +42,10 @@ class PaiKitty(commands.Bot):
         # Command Handler
         await self.tree.sync()
         print("Command SYNC Status:" + Fore.BLUE + " COMPLETED")
+
+    async def on_ready(self):
         print(f"{self.user} Status:" + Fore.BLUE + " ONLINE")
+        print(f"Guild Count:" + Fore.BLUE + f" {len(self.guilds)} Guilds")
 
     async def on_command_error(self, ctx: commands.Context, error):
         # Ignore command not found errors and command cooldown

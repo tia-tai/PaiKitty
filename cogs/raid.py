@@ -32,6 +32,7 @@ class RaidCog(commands.Cog):
         self.abildb = self.client.paikitty.ability
         self.pouchdb = self.client.paikitty.pouch
         self.timg = self.client.paikitty.teamimg
+        self.tribedb = self.client.paikitty.tribe
         self.misc = Misc()
         self.element = Element()
         self.coma = Comma()
@@ -921,6 +922,20 @@ class RaidCog(commands.Cog):
                 await ctx.send(embed=embed)
             else:
                 round = 0
+                tribe_name = query["tribe"]
+                if not bool(tribe_name):
+                    thp = 1
+                    tatk = 1
+                    tdef = 1
+                    tspe = 1
+                    cry = 0
+                else:
+                    tquery = self.tribedb.find_one({"tribe": tribe_name})
+                    thp = 1 + (tquery["hp"] * 0.02)
+                    tatk = 1 + (tquery["atk"] * 0.02)
+                    tdef = 1 + (tquery["def"] * 0.02)
+                    tspe = 1 + (tquery["spe"] * 0.02)
+                    cry = 1 + (tquery["crystal"] * 0.05)
 
                 selected = query["seteam"]
                 team_name = list(query["team"].keys())[selected - 1]
@@ -999,33 +1014,49 @@ class RaidCog(commands.Cog):
 
                             hp += (
                                 int(
-                                    cquery["hp"]
-                                    + (cquery["hp"] * 0.1 * level)
-                                    + ((cquery["hp"]) * 0.1 * 150 * (evo - 1))
-                                    + hp_bonus
+                                    (
+                                        cquery["hp"]
+                                        + (cquery["hp"] * 0.1 * level)
+                                        + ((cquery["hp"]) * 0.1 * 150 * (evo - 1))
+                                        + hp_bonus
+                                    )
+                                    * thp
                                 )
                                 * 10
                             )
                             atk += int(
                                 (
-                                    cquery["atk"]
-                                    + (cquery["atk"] * 0.1 * level)
-                                    + ((cquery["atk"]) * 0.1 * 150 * (evo - 1))
-                                    + watk
+                                    (
+                                        cquery["atk"]
+                                        + (cquery["atk"] * 0.1 * level)
+                                        + ((cquery["atk"]) * 0.1 * 150 * (evo - 1))
+                                        + watk
+                                    )
+                                    * tatk
                                 )
                                 * ele_bonus
                                 * atk_percent
                             )
                             defe += int(
-                                cquery["def"]
-                                + (cquery["def"] * 0.1 * level)
-                                + ((cquery["def"]) * 0.1 * 150 * (evo - 1))
-                                + def_bonus
+                                (
+                                    (
+                                        cquery["def"]
+                                        + (cquery["def"] * 0.1 * level)
+                                        + ((cquery["def"]) * 0.1 * 150 * (evo - 1))
+                                        + def_bonus
+                                    )
+                                    * tdef
+                                )
                             )
                             speed += int(
-                                cquery["spe"]
-                                + (cquery["spe"] * 0.1 * level)
-                                + ((cquery["spe"]) * 0.1 * 150 * (evo - 1))
+                                (
+                                    (
+                                        cquery["spe"]
+                                        + (cquery["spe"] * 0.1 * level)
+                                        + ((cquery["spe"]) * 0.1 * 150 * (evo - 1))
+                                    )
+                                    * tspe
+                                )
                             )
                             elements.append(cquery["element"])
                             cons.append(con)
@@ -1133,7 +1164,8 @@ class RaidCog(commands.Cog):
                         p2_oghp = query2["health"]
                         p2_hp = query2["health"]
                         p2_ogatk = int(
-                            bossquery["atk"] + (bossquery["atk"] * 0.1 * boss_level)
+                            (bossquery["atk"] + (bossquery["atk"] * 0.1 * boss_level))
+                            * 2
                         )
                         p2_multiplier = boss_multiplier
                         p2_atk = int(p2_ogatk * boss_multiplier)
@@ -1177,7 +1209,8 @@ class RaidCog(commands.Cog):
                         p1_oghp = query2["health"]
                         p1_hp = query2["health"]
                         p1_ogatk = int(
-                            bossquery["atk"] + (bossquery["atk"] * 0.1 * boss_level)
+                            (bossquery["atk"] + (bossquery["atk"] * 0.1 * boss_level))
+                            * 2
                         )
                         p1_multiplier = boss_multiplier
                         p1_atk = int(p1_ogatk * boss_multiplier)
@@ -1935,7 +1968,9 @@ class RaidCog(commands.Cog):
                                 bonus = random.randint(amount[0], amount[1])
                             else:
                                 bonus = 0
-                            total = (2 * (query4["difficulty"] ** 2)) + bonus
+                            total = int(
+                                ((2 * (query4["difficulty"] ** 2)) + bonus) * cry
+                            )
 
                             self.pouchdb.update_one(
                                 {"uid": x},

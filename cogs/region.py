@@ -23,6 +23,7 @@ class RegionCog(commands.Cog):
         self.regdb = self.client.paikitty.region
         self.mobdb = self.client.paikitty.mob
         self.abildb = self.client.paikitty.ability
+        self.tribedb = self.client.paikitty.tribe
         self.misc = Misc()
         self.element = Element()
         self.bat = Battle()
@@ -252,6 +253,21 @@ class RegionCog(commands.Cog):
             )
             await ctx.send(embed=embed)
         else:
+            tribe_name = query["tribe"]
+            if not bool(tribe_name):
+                thp = 1
+                tatk = 1
+                tdef = 1
+                tspe = 1
+                tpainom = 1
+            else:
+                tquery = self.tribedb.find_one({"tribe": tribe_name})
+                thp = 1 + (tquery["hp"] * 0.02)
+                tatk = 1 + (tquery["atk"] * 0.02)
+                tdef = 1 + (tquery["def"] * 0.02)
+                tspe = 1 + (tquery["spe"] * 0.02)
+                tpainom = 1 + (tquery["painom"] * 0.05)
+
             query2 = self.characterdb.find_one(
                 {"uid": user, "character": query["selected"]}
             )
@@ -284,9 +300,9 @@ class RegionCog(commands.Cog):
                     await ctx.send(embed=embed)
                 else:
                     if cquery["ability"] == "Morax\u2019s Blessing":
-                        total = int((10 * boss_level * amount) * 1.25)
+                        total = int((10 * boss_level * amount) * 1.25 * tpainon)
                     else:
-                        total = 10 * boss_level * amount
+                        total = int(10 * boss_level * amount * tpainom)
                     self.playerdb.update_one(
                         {"uid": user},
                         {
@@ -360,7 +376,7 @@ class RegionCog(commands.Cog):
                     cquery["spe"]
                     + (cquery["spe"] * 0.1 * level)
                     + (int(cquery["spe"]) * 0.1 * 150 * (evo - 1))
-                )
+                ) * tdef
 
                 # Extracting Enemy Mob database from Region and Mobdb
                 boss_element = mob["ele"]
@@ -405,9 +421,12 @@ class RegionCog(commands.Cog):
                     p1 = character
                     p1_oghp = (
                         int(
-                            (cquery["hp"] + (cquery["hp"] * 0.1 * level))
-                            + ((cquery["hp"]) * 0.1 * 150 * (evo - 1))
-                            + hp_bonus
+                            (
+                                (cquery["hp"] + (cquery["hp"] * 0.1 * level))
+                                + ((cquery["hp"]) * 0.1 * 150 * (evo - 1))
+                                + hp_bonus
+                            )
+                            * thp
                         )
                         * 10
                     )
@@ -421,6 +440,7 @@ class RegionCog(commands.Cog):
                         )
                         * ele_bonus
                         * atk_percent
+                        * tatk
                     )
                     p1_multiplier = multiplier
                     p1_atk = int(p1_ogatk * multiplier)
@@ -431,6 +451,7 @@ class RegionCog(commands.Cog):
                             + ((cquery["def"]) * 0.1 * 150 * (evo - 1))
                             + def_bonus
                         )
+                        * tdef
                         / 4
                     )
                     p1_element = ele
@@ -466,13 +487,16 @@ class RegionCog(commands.Cog):
                     p2 = character
                     p2_oghp = (
                         int(
-                            (cquery["hp"] + (cquery["hp"] * 0.1 * level))
-                            + ((cquery["hp"]) * 0.1 * 150 * (evo - 1))
-                            + hp_bonus
+                            (
+                                (cquery["hp"] + (cquery["hp"] * 0.1 * level))
+                                + ((cquery["hp"]) * 0.1 * 150 * (evo - 1))
+                                + hp_bonus
+                            )
+                            * thp
                         )
                         * 10
                     )
-                    p2_hp = p2_oghp
+                    p2_hp = p1_oghp
                     p2_ogatk = int(
                         (
                             cquery["atk"]
@@ -482,9 +506,10 @@ class RegionCog(commands.Cog):
                         )
                         * ele_bonus
                         * atk_percent
+                        * tatk
                     )
                     p2_multiplier = multiplier
-                    p2_atk = int(p2_ogatk * multiplier)
+                    p2_atk = int(p1_ogatk * multiplier)
                     p2_def = int(
                         (
                             cquery["def"]
@@ -492,6 +517,7 @@ class RegionCog(commands.Cog):
                             + ((cquery["def"]) * 0.1 * 150 * (evo - 1))
                             + def_bonus
                         )
+                        * tdef
                         / 4
                     )
                     p2_element = ele
@@ -537,7 +563,7 @@ class RegionCog(commands.Cog):
                     statement = ""
 
                     p1_atk = int(p1_ogatk * p1_multiplier) - p2_def
-                    if p1_atk < p1_ogatk*0.2:
+                    if p1_atk < p1_ogatk * 0.2:
                         p1_atk = int(p1_ogatk * p1_multiplier * 0.2)
                     if random.random() < p1_crit:
                         crit = 1
@@ -746,7 +772,7 @@ class RegionCog(commands.Cog):
                         statement = ""
 
                         p2_atk = int(p2_ogatk * p2_multiplier) - p1_def
-                        if p2_atk < p2_ogatk*0.2:
+                        if p2_atk < p2_ogatk * 0.2:
                             p2_atk = int(p2_ogatk * p2_multiplier * 0.2)
                         if random.random() < p2_crit:
                             crit = 1
@@ -989,9 +1015,9 @@ class RegionCog(commands.Cog):
                             next = ""
 
                             if cquery["ability"] == "Morax\u2019s Blessing":
-                                total = int((10 * boss_level) * 1.25)
+                                total = int((10 * boss_level) * 1.25 * tpainom)
                             else:
-                                total = 10 * boss_level
+                                total = int(10 * boss_level * tpainom)
                             self.playerdb.update_one(
                                 {"uid": user},
                                 {
@@ -1106,9 +1132,9 @@ class RegionCog(commands.Cog):
                         next = ""
 
                         if cquery["ability"] == "Morax\u2019s Blessing":
-                            total = int((10 * boss_level) * 1.25)
+                            total = int((10 * boss_level) * 1.25 * tpainom)
                         else:
-                            total = 10 * boss_level
+                            total = int(10 * boss_level * tpainom)
 
                         self.playerdb.update_one(
                             {"uid": user},
