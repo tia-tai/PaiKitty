@@ -307,7 +307,7 @@ class Create_Button(discord.ui.View):
             "chief": self.ctx.author.id,
             "members": [self.ctx.author.id],
             "bal": 0,
-            "level": 1,
+            "level": 0,
             "painom": 0,
             "crystal": 0,
             "hp": 0,
@@ -363,7 +363,9 @@ class Join_Button(discord.ui.View):
             {"uid": self.member.id},
             {"$set": {"tribe": self.name}},
         )
-        self.tribedb.update_one({"tribe": self.name}, {"$push": {"members": self.member.id}})
+        self.tribedb.update_one(
+            {"tribe": self.name}, {"$push": {"members": self.member.id}}
+        )
         await self.message.edit(
             content=f"Congrats! **{self.member.display_name}** is now a member of **{self.name}** Tribe",
             embed=None,
@@ -377,6 +379,173 @@ class Join_Button(discord.ui.View):
         await interaction.response.defer()
         await self.message.edit(
             content="Invitation was declined",
+            embed=None,
+            view=None,
+        )
+
+
+class Leave_Button(discord.ui.View):
+    # Used this to confirm the leaving a tribe
+
+    async def send(self, ctx):
+        self.client = MongoClient("mongodb://localhost:27017")
+
+        self.playerdb = self.client.paikitty.player
+        self.tribedb = self.client.paikitty.tribe
+
+        embed = discord.Embed(
+            title="Leaving?",
+            color=discord.Color.gold(),
+            description=f"**{self.ctx.author.display_name}**, are you sure you want to leave **{self.name}** Tribe?",
+        )
+        embed.set_author(
+            name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+        )
+        self.message = await ctx.send(embed=embed, view=self)
+
+    async def interaction_check(self, interaction: discord.Interaction):
+        return interaction.user.id == self.ctx.author.id
+
+    @discord.ui.button(label="Leave", style=discord.ButtonStyle.danger)
+    async def leave_button(
+        self, interaction: discord.Interaction, button: discord.ui.Button
+    ):
+        await interaction.response.defer()
+        self.playerdb.update_one(
+            {"uid": self.ctx.author.id},
+            {"$set": {"tribe": None}},
+        )
+        query = self.tribedb.find_one({"tribe": self.name})
+        if query["chief"] == self.ctx.author.id:
+            if len(query["members"]) > 1:
+                self.tribedb.update_one(
+                    {"tribe": self.name}, {"$set": {"chief": query["members"][1]}}
+                )
+                self.tribedb.update_one(
+                    {"tribe": self.name}, {"$pull": {"members": self.ctx.author.id}}
+                )
+            else:
+                self.tribedb.delete_one({"tribe": self.name})
+        else:
+            self.tribedb.update_one(
+                {"tribe": self.name}, {"$pull": {"members": self.ctx.author.id}}
+            )
+        await self.message.edit(
+            content=f"You have left **{self.name}** Tribe",
+            embed=None,
+            view=None,
+        )
+
+    @discord.ui.button(label="Cancel", style=discord.ButtonStyle.secondary)
+    async def decline_button(
+        self, interaction: discord.Interaction, button: discord.ui.Button
+    ):
+        await interaction.response.defer()
+        await self.message.delete()
+
+
+class Kick_Button(discord.ui.View):
+    # Used this to confirm the leaving a tribe
+
+    async def send(self, ctx):
+        self.client = MongoClient("mongodb://localhost:27017")
+
+        self.playerdb = self.client.paikitty.player
+        self.tribedb = self.client.paikitty.tribe
+
+        embed = discord.Embed(
+            title="Kick User?",
+            color=discord.Color.gold(),
+            description=f"**{self.ctx.author.display_name}**, are you sure you want to kick **{self.member.display_name}**?",
+        )
+        embed.set_author(
+            name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+        )
+        self.message = await ctx.send(embed=embed, view=self)
+
+    async def interaction_check(self, interaction: discord.Interaction):
+        return interaction.user.id == self.ctx.author.id
+
+    @discord.ui.button(label="Kick", style=discord.ButtonStyle.danger)
+    async def kick_button(
+        self, interaction: discord.Interaction, button: discord.ui.Button
+    ):
+        await interaction.response.defer()
+        self.playerdb.update_one(
+            {"uid": self.member.id},
+            {"$set": {"tribe": None}},
+        )
+        self.tribedb.update_one(
+            {"tribe": self.name}, {"$pull": {"members": self.member.id}}
+        )
+        await self.message.edit(
+            content=f"You have kicked **{self.member.display_name}** from your tribe",
+            embed=None,
+            view=None,
+        )
+
+    @discord.ui.button(label="Cancel", style=discord.ButtonStyle.secondary)
+    async def decline_button(
+        self, interaction: discord.Interaction, button: discord.ui.Button
+    ):
+        await interaction.response.defer()
+        await self.message.delete()
+
+
+class Tribeup_Button(discord.ui.View):
+    # Used this to confirm the leaving a tribe
+
+    async def send(self, ctx):
+        self.client = MongoClient("mongodb://localhost:27017")
+
+        self.tribedb = self.client.paikitty.tribe
+
+        self.upgrades = {
+            "tribe": "Tribe",
+            "painom": "Painom Bonus",
+            "crystal": "Crystal Bonus",
+            "hp": "HP Bonus",
+            "atk": "ATK Bonus",
+            "def": "DEF Bonus",
+            "spe": "SPEED Bonus",
+        }
+
+        embed = discord.Embed(
+            title="Tribe Upgrade",
+            color=discord.Color.gold(),
+            description=f"Are you sure you want to upgrade **{self.upgrades[self.stat]}** to Level __{self.level}__ for __{self.cost}__ Painoms?",
+        )
+        embed.set_author(
+            name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+        )
+        self.message = await ctx.send(embed=embed, view=self)
+
+    async def interaction_check(self, interaction: discord.Interaction):
+        return interaction.user.id == self.ctx.author.id
+
+    @discord.ui.button(label="Upgrade", style=discord.ButtonStyle.danger)
+    async def upgrade_button(
+        self, interaction: discord.Interaction, button: discord.ui.Button
+    ):
+        await interaction.response.defer()
+
+        self.tribedb.update_one(
+            {"tribe": self.name},
+            {"$set": {self.stat: self.level, "bal": self.bal - self.cost}},
+        )
+        await self.message.edit(
+            content=f"You have successfully upgraded **{self.upgrades[self.stat]}** to Level __{self.level}__",
+            embed=None,
+            view=None,
+        )
+
+    @discord.ui.button(label="Cancel", style=discord.ButtonStyle.secondary)
+    async def decline_button(
+        self, interaction: discord.Interaction, button: discord.ui.Button
+    ):
+        await interaction.response.defer()
+        await self.message.edit(
+            content="Upgrade was not completed",
             embed=None,
             view=None,
         )

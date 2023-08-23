@@ -203,7 +203,7 @@ class RaidCog(commands.Cog):
             insert_raid = {
                 "boss": boss,
                 "level": level,
-                "health": hp * 50,
+                "health": hp * 100,
                 "squad": [],
                 "dmg": [],
                 "battles": [],
@@ -684,7 +684,7 @@ class RaidCog(commands.Cog):
             level = query2["level"]
             difi = self.dif[query2["difficulty"]]
             max_hp = query2["health"]
-            real_hp = int(cquery["hp"] + (cquery["hp"] * 0.1 * level)) * 50
+            real_hp = int(cquery["hp"] + (cquery["hp"] * 0.1 * level)) * 100
             squad = query2["squad"]
             ele = cquery["element"]
             image = cquery["image"]
@@ -1734,7 +1734,7 @@ class RaidCog(commands.Cog):
                             query3 = self.raiddb.find_one({"id": query["raid"]})
                             cquery = self.chardb.find_one({"character": query3["boss"]})
                             max_hp = int(
-                                cquery["hp"] + (cquery["hp"] * 0.1 * boss_level) * 50
+                                cquery["hp"] + (cquery["hp"] * 0.1 * boss_level) * 100
                             )
                             if p1 == boss:
                                 hp = p1_hp
@@ -1816,7 +1816,7 @@ class RaidCog(commands.Cog):
                         query3 = self.raiddb.find_one({"id": query["raid"]})
                         cquery = self.chardb.find_one({"character": query3["boss"]})
                         max_hp = int(
-                            cquery["hp"] + (cquery["hp"] * 0.1 * boss_level) * 50
+                            cquery["hp"] + (cquery["hp"] * 0.1 * boss_level) * 100
                         )
                         if p1 == boss:
                             hp = p1_hp
@@ -1894,7 +1894,7 @@ class RaidCog(commands.Cog):
                         level = query4["level"]
                         boss_element = cquery["element"]
                         img = cquery["image"]
-                        max_hp = int(cquery["hp"] + (cquery["hp"] * 0.1 * level) * 50)
+                        max_hp = int(cquery["hp"] + (cquery["hp"] * 0.1 * level) * 100)
                         rate = int(0.033 * level)
                         crystals = boss_element + " spirit crystal"
                         difi = self.dif[query4["difficulty"]]

@@ -5,6 +5,10 @@ from easy.interaction import Delete_Buttons
 from easy.comma import Comma
 from easy.interaction import Create_Button
 from easy.interaction import Join_Button
+from easy.interaction import Leave_Button
+from easy.interaction import Kick_Button
+from easy.interaction import Delete_Buttons
+from easy.interaction import Tribeup_Button
 
 
 class TribeCog(commands.Cog):
@@ -15,6 +19,7 @@ class TribeCog(commands.Cog):
         self.playerdb = self.client.paikitty.player
         self.tribedb = self.client.paikitty.tribe
         self.coma = Comma()
+        self.upgrades = ["tribe", "painom", "crystal", "atk", "hp", "def", "speed"]
 
     @commands.hybrid_group(name="tribe", with_app_command=True)
     async def tribe(self, ctx):
@@ -351,6 +356,337 @@ class TribeCog(commands.Cog):
                 join_button.ctx = ctx
                 await join_button.send(ctx)
 
+    @tribe.command(name="donate", with_app_command=True)
+    async def donate(self, ctx, amount: int = 0):
+        user = ctx.author.id
+        query = self.playerdb.find_one({"uid": user})
+
+        if not bool(query):
+            embed = discord.Embed(
+                title="Greetings Traveler!",
+                color=discord.Color.gold(),
+                description="It seems that you are new to the PaiVerse. Use `/start` to begin your adventure",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
+        elif not bool(amount):
+            embed = discord.Embed(
+                title="Usage Example",
+                color=discord.Color.gold(),
+                description="**Example:** `/tribe donate {amount}`",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
+        elif not bool(query["tribe"]):
+            embed = discord.Embed(
+                title="⚠️Command Failed⚠️",
+                color=discord.Color.red(),
+                description="You are not in a tribe",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
+        elif amount < 0:
+            embed = discord.Embed(
+                title="⚠️Command Failed⚠️",
+                color=discord.Color.red(),
+                description="The donation amount must be greater than 0",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
+        elif amount > query["painom"]:
+            embed = discord.Embed(
+                title="⚠️Command Failed⚠️",
+                color=discord.Color.red(),
+                description="The donation amount is greater than the painom in your balance",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
+        else:
+            self.playerdb.update_one(
+                {"uid": user}, {"$set": {"painom": query["painom"] - amount}}
+            )
+            query2 = self.tribedb.find_one({"tribe": query["tribe"]})
+            self.tribedb.update_one(
+                {"tribe": query["tribe"]}, {"$set": {"bal": query2["bal"] + amount}}
+            )
+
+            embed = discord.Embed(
+                title="Success!",
+                color=discord.Color.gold(),
+                description=f"You have successfully donated **__{self.coma.comma(amount)}__** Painom to your clan",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
+
+    @tribe.command(name="leave", with_app_command=True)
+    async def leave(self, ctx):
+        user = ctx.author.id
+        query = self.playerdb.find_one({"uid": user})
+
+        if not bool(query):
+            embed = discord.Embed(
+                title="Greetings Traveler!",
+                color=discord.Color.gold(),
+                description="It seems that you are new to the PaiVerse. Use `/start` to begin your adventure",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
+        elif not bool(query["tribe"]):
+            embed = discord.Embed(
+                title="⚠️Command Failed⚠️",
+                color=discord.Color.red(),
+                description="You are not in a tribe",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
+        else:
+            leaf = Leave_Button()
+            leaf.ctx = ctx
+            leaf.name = query["tribe"]
+            await leaf.send(ctx)
+
+    @tribe.command(name="kick", with_app_command=True)
+    async def kick(self, ctx, member: discord.Member):
+        user = ctx.author.id
+        query = self.playerdb.find_one({"uid": user})
+
+        if not bool(query):
+            embed = discord.Embed(
+                title="Greetings Traveler!",
+                color=discord.Color.gold(),
+                description="It seems that you are new to the PaiVerse. Use `/start` to begin your adventure",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
+        elif not bool(member):
+            embed = discord.Embed(
+                title="Usage Example",
+                color=discord.Color.gold(),
+                description="**Example:** `/tribe kick {user}`",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
+        elif not bool(query["tribe"]):
+            embed = discord.Embed(
+                title="⚠️Command Failed⚠️",
+                color=discord.Color.red(),
+                description="You are not in a tribe",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
+        else:
+            query2 = self.tribedb.find_one({"tribe": query["tribe"]})
+            if query2["chief"] != user:
+                embed = discord.Embed(
+                    title="⚠️Command Failed⚠️",
+                    color=discord.Color.red(),
+                    description="Only the tribe chief can kick members",
+                )
+                embed.set_author(
+                    name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                )
+                await ctx.send(embed=embed)
+            elif member.id == ctx.author.id:
+                embed = discord.Embed(
+                    title="⚠️Command Failed⚠️",
+                    color=discord.Color.red(),
+                    description="You can't kick yourself from the tribe",
+                )
+                embed.set_author(
+                    name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                )
+                await ctx.send(embed=embed)
+            elif member.id not in query2["members"]:
+                embed = discord.Embed(
+                    title="⚠️Command Failed⚠️",
+                    color=discord.Color.red(),
+                    description="The user you entered is not a member of your tribe",
+                )
+                embed.set_author(
+                    name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                )
+                await ctx.send(embed=embed)
+            else:
+                kic = Kick_Button()
+                kic.ctx = ctx
+                kic.member = member
+                kic.name = query["tribe"]
+                await kic.send(ctx)
+
+    @tribe.command(name="upgrade", with_app_command=True, aliases=["up"])
+    async def upgrade(self, ctx, stat: str = None):
+        user = ctx.author.id
+        query = self.playerdb.find_one({"uid": user})
+
+        if not bool(query):
+            embed = discord.Embed(
+                title="Greetings Traveler!",
+                color=discord.Color.gold(),
+                description="It seems that you are new to the PaiVerse. Use `/start` to begin your adventure",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
+        elif not bool(query["tribe"]):
+            embed = discord.Embed(
+                title="⚠️Command Failed⚠️",
+                color=discord.Color.red(),
+                description="You are not in a tribe",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
+        elif not bool(stat):
+            tribe_name = query["tribe"]
+            query2 = self.tribedb.find_one({"tribe": tribe_name})
+            chief = query2["chief"]
+            level = query2["level"]
+            painom = query2["painom"]
+            crystal = query2["crystal"]
+            hp = query2["hp"]
+            atk = query2["atk"]
+            defi = query2["def"]
+            spe = query2["spe"]
+            image = query2["image"]
+
+            if chief != user:
+                embed = discord.Embed(
+                    title="⚠️Command Failed⚠️",
+                    color=discord.Color.red(),
+                    description="Only the tribe chief can upgrade the tribe",
+                )
+                embed.set_author(
+                    name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                )
+                await ctx.send(embed=embed)
+            else:
+                embed = discord.Embed(
+                    title="Tribe Upgrades",
+                    color=discord.Color.gold(),
+                    description="Below are the clan upgrade options:",
+                )
+                embed.add_field(
+                    name=f"Tribe Level __{level}__",
+                    value=f"Upgrade Cost: __{self.coma.comma(250000*2*(level+1))}__",
+                    inline=False,
+                )
+                embed.add_field(
+                    name=f"Painom Bonus Level __{painom}__",
+                    value=f"Upgrade Cost: __{self.coma.comma(250000*2*(painom+1))}__",
+                    inline=False,
+                )
+                embed.add_field(
+                    name=f"Crystal Bonus Level __{crystal}__",
+                    value=f"Upgrade Cost: __{self.coma.comma(250000*2*(crystal+1))}__",
+                    inline=False,
+                )
+                embed.add_field(
+                    name=f":drop_of_blood: HP Bonus Level __{hp}__",
+                    value=f"Upgrade Cost: __{self.coma.comma(250000*2*(hp+1))}__",
+                    inline=False,
+                )
+                embed.add_field(
+                    name=f":crossed_swords: ATK Bonus Level __{atk}__",
+                    value=f"Upgrade Cost: __{self.coma.comma(250000*2*(atk+1))}__",
+                    inline=False,
+                )
+                embed.add_field(
+                    name=f":shield: DEF Bonus Level __{defi}__",
+                    value=f"Upgrade Cost: __{self.coma.comma(250000*2*(defi+1))}__",
+                    inline=False,
+                )
+                embed.add_field(
+                    name=f":dash: SPEED Bonus Level __{spe}__",
+                    value=f"Upgrade Cost: __{self.coma.comma(250000*2*(spe+1))}__",
+                    inline=False,
+                )
+
+                embed.set_author(
+                    name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                )
+                embed.set_thumbnail(url=image)
+                embed.set_footer(
+                    text="Use command /tribe upgrade {option} to upgrade the tribe's levels"
+                )
+
+                delete = Delete_Buttons()
+                delete.data = embed
+                delete.author = ctx.author
+                await delete.send(ctx)
+        elif stat not in self.upgrades:
+            embed = discord.Embed(
+                title="⚠️Command Failed⚠️",
+                color=discord.Color.red(),
+                description="The upgrade options are tribe, painom, crystal, hp, atk, def, or speed",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
+        else:
+            tribe_name = query["tribe"]
+            query2 = self.tribedb.find_one({"tribe": tribe_name})
+            chief = query2["chief"]
+            bal = query2["bal"]
+
+            stat = stat.lower()
+            if stat == "speed":
+                stat = "spe"
+            level = query2[stat] + 1
+
+            if chief != user:
+                embed = discord.Embed(
+                    title="⚠️Command Failed⚠️",
+                    color=discord.Color.red(),
+                    description="Only the tribe chief can upgrade the tribe",
+                )
+                embed.set_author(
+                    name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                )
+                await ctx.send(embed=embed)
+            elif bal < 250000 * 2 * (level):
+                embed = discord.Embed(
+                    title="⚠️Command Failed⚠️",
+                    color=discord.Color.red(),
+                    description="You don't have enough painom in your tribe balance to afford this upgrade",
+                )
+                embed.set_author(
+                    name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                )
+                await ctx.send(embed=embed)
+            else:
+                up = Tribeup_Button()
+                up.stat = stat
+                up.level = level
+                up.ctx = ctx
+                up.cost = 250000 * 2 * (level)
+                up.name = tribe_name
+                up.bal = bal
+                await up.send(ctx)
 
 async def setup(bot):
     await bot.add_cog(TribeCog(bot))
