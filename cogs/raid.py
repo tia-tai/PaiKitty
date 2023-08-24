@@ -278,6 +278,16 @@ class RaidCog(commands.Cog):
                     name=ctx.author.display_name, icon_url=ctx.author.display_avatar
                 )
                 await ctx.send(embed=embed)
+            elif query["raid"] != 0:
+                embed = discord.Embed(
+                    title="⚠️Command Failed⚠️",
+                    color=discord.Color.red(),
+                    description="You can't join this raid party because you are currently in another raid party",
+                )
+                embed.set_author(
+                    name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                )
+                await ctx.send(embed=embed)
             elif len(query2["squad"]) == 4:
                 embed = discord.Embed(
                     title="⚠️Command Failed⚠️",
@@ -288,11 +298,11 @@ class RaidCog(commands.Cog):
                     name=ctx.author.display_name, icon_url=ctx.author.display_avatar
                 )
                 await ctx.send(embed=embed)
-            elif query["raid"] != 0:
+            elif bool(query2["started"]):
                 embed = discord.Embed(
                     title="⚠️Command Failed⚠️",
                     color=discord.Color.red(),
-                    description="You can't join this raid party because you are currently in another raid party",
+                    description="You can't join a raid that has already started",
                 )
                 embed.set_author(
                     name=ctx.author.display_name, icon_url=ctx.author.display_avatar
@@ -1971,6 +1981,21 @@ class RaidCog(commands.Cog):
                             total = int(
                                 ((2 * (query4["difficulty"] ** 2)) + bonus) * cry
                             )
+                            mana = int(dmg / 50000)
+                            if bool(query["tribe"]):
+                                tquery = self.tribedb.find_one(
+                                    {"tribe": query["tribe"]}
+                                )
+                                if tquery["mana"] + mana > tquery["max mana"]:
+                                    self.tribedb.update_one(
+                                        {"tribe": query["tribe"]},
+                                        {"$set": {"mana": tquery["max mana"]}},
+                                    )
+                                else:
+                                    self.tribedb.update_one(
+                                        {"tribe": query["tribe"]},
+                                        {"$set": {"mana": tquery["mana"] + mana}},
+                                    )
 
                             self.pouchdb.update_one(
                                 {"uid": x},
@@ -1998,7 +2023,7 @@ class RaidCog(commands.Cog):
                             )
                             embed.add_field(
                                 name="Raid Loot",
-                                value=f"**__{total}__ {crystals.title()}**",
+                                value=f"**__{total}__ {crystals.title()}**\n**__{mana}__ Tribe Mana**",
                             )
                             embed.set_thumbnail(url=img)
                             embed.set_author(
