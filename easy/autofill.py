@@ -1,3 +1,6 @@
+import requests
+
+
 class AutoFill:
     def character(self, name: str):
         # This function is used to autocomplete longer character names
@@ -32,3 +35,23 @@ class AutoFill:
             return weapons[name]
         else:
             return name
+
+    def check_image(self, url: str):
+        image_formats = (
+            "image/png",
+            "image/jpeg",
+            "image/jpg",
+            "image/gif",
+            "image/tiff",
+        )
+        if "https://" not in url:
+            url = "https://" + url
+        try:
+            r = requests.get(url)
+            if r.status_code == 200:
+                r = requests.head(url)
+                if r.headers["content-type"] in image_formats:
+                    return True
+                return False
+        except requests.ConnectionError:
+            return False

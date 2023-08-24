@@ -549,3 +549,45 @@ class Tribeup_Button(discord.ui.View):
             embed=None,
             view=None,
         )
+
+class Transfer_Button(discord.ui.View):
+    # Used this to confirm the leaving a tribe
+
+    async def send(self, ctx):
+        self.client = MongoClient("mongodb://localhost:27017")
+
+        self.tribedb = self.client.paikitty.tribe
+
+        embed = discord.Embed(
+            title="Transfer Title?",
+            color=discord.Color.gold(),
+            description=f"**{self.ctx.author.display_name}**, are you sure you want to transfer your **Chief** title to **{self.member.display_name}**?",
+        )
+        embed.set_author(
+            name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+        )
+        self.message = await ctx.send(embed=embed, view=self)
+
+    async def interaction_check(self, interaction: discord.Interaction):
+        return interaction.user.id == self.ctx.author.id
+
+    @discord.ui.button(label="Transfer", style=discord.ButtonStyle.danger)
+    async def transfer_button(
+        self, interaction: discord.Interaction, button: discord.ui.Button
+    ):
+        await interaction.response.defer()
+        self.tribedb.update_one(
+            {"tribe": self.name}, {"$set": {"chief": self.member.id}}
+        )
+        await self.message.edit(
+            content=f"**{self.member.display_name}** is now the tribe chief",
+            embed=None,
+            view=None,
+        )
+
+    @discord.ui.button(label="Cancel", style=discord.ButtonStyle.secondary)
+    async def decline_button(
+        self, interaction: discord.Interaction, button: discord.ui.Button
+    ):
+        await interaction.response.defer()
+        await self.message.delete()

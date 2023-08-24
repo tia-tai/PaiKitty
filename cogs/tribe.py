@@ -9,6 +9,8 @@ from easy.interaction import Leave_Button
 from easy.interaction import Kick_Button
 from easy.interaction import Delete_Buttons
 from easy.interaction import Tribeup_Button
+from easy.interaction import Transfer_Button
+from easy.autofill import AutoFill
 
 
 class TribeCog(commands.Cog):
@@ -687,6 +689,252 @@ class TribeCog(commands.Cog):
                 up.name = tribe_name
                 up.bal = bal
                 await up.send(ctx)
+
+    @tribe.command(name="transfer", with_app_command=True)
+    async def transfer(self, ctx, member: discord.Member):
+        user = ctx.author.id
+        query = self.playerdb.find_one({"uid": user})
+
+        if not bool(query):
+            embed = discord.Embed(
+                title="Greetings Traveler!",
+                color=discord.Color.gold(),
+                description="It seems that you are new to the PaiVerse. Use `/start` to begin your adventure",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
+        elif not bool(member):
+            embed = discord.Embed(
+                title="Usage Example",
+                color=discord.Color.gold(),
+                description="**Example:** `/tribe transfer {user}`",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
+        elif not bool(query["tribe"]):
+            embed = discord.Embed(
+                title="⚠️Command Failed⚠️",
+                color=discord.Color.red(),
+                description="You are not in a tribe",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
+        else:
+            query2 = self.tribedb.find_one({"tribe": query["tribe"]})
+            if query2["chief"] != user:
+                embed = discord.Embed(
+                    title="⚠️Command Failed⚠️",
+                    color=discord.Color.red(),
+                    description="Only the tribe chief can transfer their chief title to another member",
+                )
+                embed.set_author(
+                    name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                )
+                await ctx.send(embed=embed)
+            elif member.id == ctx.author.id:
+                embed = discord.Embed(
+                    title="⚠️Command Failed⚠️",
+                    color=discord.Color.red(),
+                    description="You are already the tribe chief",
+                )
+                embed.set_author(
+                    name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                )
+                await ctx.send(embed=embed)
+            elif member.id not in query2["members"]:
+                embed = discord.Embed(
+                    title="⚠️Command Failed⚠️",
+                    color=discord.Color.red(),
+                    description="The user you entered is not a member of your tribe",
+                )
+                embed.set_author(
+                    name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                )
+                await ctx.send(embed=embed)
+            else:
+                kic = Transfer_Button()
+                kic.ctx = ctx
+                kic.member = member
+                kic.name = query["tribe"]
+                await kic.send(ctx)
+
+    @tribe.command(name="edit", with_app_command=True)
+    async def edit(self, ctx, *, new: str = None):
+        user = ctx.author.id
+        query = self.playerdb.find_one({"uid": user})
+
+        if not bool(query):
+            embed = discord.Embed(
+                title="Greetings Traveler!",
+                color=discord.Color.gold(),
+                description="It seems that you are new to the PaiVerse. Use `/start` to begin your adventure",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
+        elif not bool(new):
+            embed = discord.Embed(
+                title="Usage Example",
+                color=discord.Color.gold(),
+                description="**Example:** `/tribe edit {new description}`",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
+        elif not bool(query["tribe"]):
+            embed = discord.Embed(
+                title="⚠️Command Failed⚠️",
+                color=discord.Color.red(),
+                description="You are not in a tribe",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
+        else:
+            name = query["tribe"]
+            query2 = self.tribedb.find_one({"tribe": name})
+
+            if query2["chief"] != ctx.author.id:
+                embed = discord.Embed(
+                    title="⚠️Command Failed⚠️",
+                    color=discord.Color.red(),
+                    description="Only the tribe chief can edit the tribe's description",
+                )
+                embed.set_author(
+                    name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                )
+                await ctx.send(embed=embed)
+            else:
+                self.tribedb.update_one({"tribe": name}, {"$set": {"description": new}})
+
+                embed = discord.Embed(
+                    title="Success!",
+                    color=discord.Color.gold(),
+                    description="Your tribe's description was successfully changed",
+                )
+                embed.set_thumbnail(url=query2["image"])
+                embed.set_author(
+                    name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                )
+                await ctx.send(embed=embed)
+
+    @tribe.command(name="image", with_app_command=True)
+    async def image(self, ctx, url: str = None):
+        user = ctx.author.id
+        query = self.playerdb.find_one({"uid": user})
+
+        if not bool(query):
+            embed = discord.Embed(
+                title="Greetings Traveler!",
+                color=discord.Color.gold(),
+                description="It seems that you are new to the PaiVerse. Use `/start` to begin your adventure",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
+        elif not bool(url):
+            embed = discord.Embed(
+                title="Usage Example",
+                color=discord.Color.gold(),
+                description="**Example:** `/tribe image {url}`",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
+        elif not bool(query["tribe"]):
+            embed = discord.Embed(
+                title="⚠️Command Failed⚠️",
+                color=discord.Color.red(),
+                description="You are not in a tribe",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
+        else:
+            name = query["tribe"]
+            query2 = self.tribedb.find_one({"tribe": name})
+
+            if query2["chief"] != ctx.author.id:
+                embed = discord.Embed(
+                    title="⚠️Command Failed⚠️",
+                    color=discord.Color.red(),
+                    description="Only the tribe chief can set the tribe's image",
+                )
+                embed.set_author(
+                    name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                )
+                await ctx.send(embed=embed)
+            else:
+                status = AutoFill().check_image(url)
+                if not bool(status):
+                    embed = discord.Embed(
+                        title="⚠️Command Failed⚠️",
+                        color=discord.Color.red(),
+                        description="The url you entered was not an image",
+                    )
+                    embed.set_author(
+                        name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                    )
+                    await ctx.send(embed=embed)
+                else:
+                    self.tribedb.update_one({"tribe": name}, {"$set": {"image": url}})
+                    query2 = self.tribedb.find_one({"tribe": name})
+
+                    embed = discord.Embed(
+                        title="Success!",
+                        color=discord.Color.gold(),
+                        description="Your tribe's image was successfully changed",
+                    )
+                    embed.set_thumbnail(url=query2["image"])
+                    embed.set_author(
+                        name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                    )
+                    await ctx.send(embed=embed)
+
+    @tribe.command(name="members", with_app_command=True)
+    async def members(self, ctx):
+        user = ctx.author.id
+        query = self.playerdb.find_one({"uid": user})
+
+        if not bool(query):
+            embed = discord.Embed(
+                title="Greetings Traveler!",
+                color=discord.Color.gold(),
+                description="It seems that you are new to the PaiVerse. Use `/start` to begin your adventure",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
+        elif not bool(query["tribe"]):
+            embed = discord.Embed(
+                title="⚠️Command Failed⚠️",
+                color=discord.Color.red(),
+                description="You are not in a tribe",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
+        else:
+            name = query["tribe"]
+            query2 = self.tribedb.find_one({"tribe": name})
+
+            members = query2["members"]
+            
+
 
 async def setup(bot):
     await bot.add_cog(TribeCog(bot))
