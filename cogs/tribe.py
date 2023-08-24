@@ -11,6 +11,7 @@ from easy.interaction import Delete_Buttons
 from easy.interaction import Tribeup_Button
 from easy.interaction import Transfer_Button
 from easy.autofill import AutoFill
+from easy.interaction import TwoPage_Buttons
 
 
 class TribeCog(commands.Cog):
@@ -593,37 +594,37 @@ class TribeCog(commands.Cog):
                 )
                 embed.add_field(
                     name=f"Tribe Level __{level}__",
-                    value=f"Upgrade Cost: __{self.coma.comma(250000*2*(level+1))}__",
+                    value=f"Upgrade Cost: __{self.coma.comma(500000*(2**level))}__",
                     inline=False,
                 )
                 embed.add_field(
                     name=f"Painom Bonus Level __{painom}__",
-                    value=f"Upgrade Cost: __{self.coma.comma(250000*2*(painom+1))}__",
+                    value=f"Upgrade Cost: __{self.coma.comma(500000*(2**painom))}__",
                     inline=False,
                 )
                 embed.add_field(
                     name=f"Crystal Bonus Level __{crystal}__",
-                    value=f"Upgrade Cost: __{self.coma.comma(250000*2*(crystal+1))}__",
+                    value=f"Upgrade Cost: __{self.coma.comma(500000*(2**crystal))}__",
                     inline=False,
                 )
                 embed.add_field(
                     name=f":drop_of_blood: HP Bonus Level __{hp}__",
-                    value=f"Upgrade Cost: __{self.coma.comma(250000*2*(hp+1))}__",
+                    value=f"Upgrade Cost: __{self.coma.comma(500000*(2**hp))}__",
                     inline=False,
                 )
                 embed.add_field(
                     name=f":crossed_swords: ATK Bonus Level __{atk}__",
-                    value=f"Upgrade Cost: __{self.coma.comma(250000*2*(atk+1))}__",
+                    value=f"Upgrade Cost: __{self.coma.comma(500000*(2**atk))}__",
                     inline=False,
                 )
                 embed.add_field(
                     name=f":shield: DEF Bonus Level __{defi}__",
-                    value=f"Upgrade Cost: __{self.coma.comma(250000*2*(defi+1))}__",
+                    value=f"Upgrade Cost: __{self.coma.comma(500000*(2**defi))}__",
                     inline=False,
                 )
                 embed.add_field(
                     name=f":dash: SPEED Bonus Level __{spe}__",
-                    value=f"Upgrade Cost: __{self.coma.comma(250000*2*(spe+1))}__",
+                    value=f"Upgrade Cost: __{self.coma.comma(500000*(2**spe))}__",
                     inline=False,
                 )
 
@@ -658,6 +659,8 @@ class TribeCog(commands.Cog):
             stat = stat.lower()
             if stat == "speed":
                 stat = "spe"
+            if stat == "tribe":
+                stat = "level"
             level = query2[stat] + 1
 
             if chief != user:
@@ -670,7 +673,7 @@ class TribeCog(commands.Cog):
                     name=ctx.author.display_name, icon_url=ctx.author.display_avatar
                 )
                 await ctx.send(embed=embed)
-            elif bal < 250000 * 2 * (level):
+            elif bal < 500000 * (2 ** (level - 1)):
                 embed = discord.Embed(
                     title="⚠️Command Failed⚠️",
                     color=discord.Color.red(),
@@ -685,7 +688,7 @@ class TribeCog(commands.Cog):
                 up.stat = stat
                 up.level = level
                 up.ctx = ctx
-                up.cost = 250000 * 2 * (level)
+                up.cost = 500000 * (2 ** (level - 1))
                 up.name = tribe_name
                 up.bal = bal
                 await up.send(ctx)
@@ -933,7 +936,35 @@ class TribeCog(commands.Cog):
             query2 = self.tribedb.find_one({"tribe": name})
 
             members = query2["members"]
-            
+            image = query2["image"]
+
+            composite_members = [
+                members[x : x + 20] for x in range(0, len(members), 20)
+            ]
+            pages = []
+            page = 0
+            description = "The members of the tribe are listed below:\n"
+
+            for elements in composite_members:
+                page += 1
+                for element in elements:
+                    member = await self.bot.fetch_user(element)
+                    description += f"\n**{member.display_name}** ({element})"
+
+                embed = discord.Embed(
+                    title=name, color=discord.Color.gold(), description=description
+                )
+                embed.set_author(
+                    name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                )
+                embed.set_footer(text=f"Page {page} of {len(composite_members)}")
+                embed.set_thumbnail(url=image)
+                pages.append(embed)
+
+            listing = TwoPage_Buttons()
+            listing.data = pages
+            listing.author = ctx.author
+            await listing.send(ctx)
 
 
 async def setup(bot):

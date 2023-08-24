@@ -501,7 +501,7 @@ class Tribeup_Button(discord.ui.View):
         self.tribedb = self.client.paikitty.tribe
 
         self.upgrades = {
-            "tribe": "Tribe",
+            "level": "Tribe",
             "painom": "Painom Bonus",
             "crystal": "Crystal Bonus",
             "hp": "HP Bonus",
@@ -533,6 +533,11 @@ class Tribeup_Button(discord.ui.View):
             {"tribe": self.name},
             {"$set": {self.stat: self.level, "bal": self.bal - self.cost}},
         )
+        if self.stat == "level":
+            self.tribedb.update_one(
+                {"tribe": self.name},
+                {"$set": {"max mana": 10000 + (self.level * 2500)}},
+            )
         await self.message.edit(
             content=f"You have successfully upgraded **{self.upgrades[self.stat]}** to Level __{self.level}__",
             embed=None,
@@ -549,6 +554,7 @@ class Tribeup_Button(discord.ui.View):
             embed=None,
             view=None,
         )
+
 
 class Transfer_Button(discord.ui.View):
     # Used this to confirm the leaving a tribe
