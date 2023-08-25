@@ -34,6 +34,21 @@ class Element:
 
         return crystal[ele.lower()]
 
+    def ele_imgcrystal(self, ele):
+        crystal = {
+            "pyro": "https://cdn.discordapp.com/attachments/925823271113474159/1130300872954486835/D7MpY4TqzovKAAAAAElFTkSuQmCC.png",
+            "cryo": "https://cdn.discordapp.com/attachments/925823271113474159/1130300672085069955/WjhaAAAAAASUVORK5CYII.png",
+            "hydro": "https://cdn.discordapp.com/attachments/925823271113474159/1130300797444436019/wGfLF9xBYs9DAAAAABJRU5ErkJggg.png",
+            "geo": "https://cdn.discordapp.com/attachments/925823271113474159/1130300609652858880/w8HFR6fD6EQAAAABJRU5ErkJggg.png",
+            "electro": "https://cdn.discordapp.com/attachments/925823271113474159/1130300553105260654/ziEukyfoI0QAAAAABJRU5ErkJggg.png",
+            "dendro": "https://cdn.discordapp.com/attachments/925823271113474159/1130300731883257956/c1qgKUhFat9fIwxxhhjjAUFEXHYZewmcEkDY4wxtoa5XC5lZGRETU5O1hGRxwczxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhhjjDHGGGOMMcYYY4wxxhj7tf8fSvwZ9s03yRIAAAAASUVORK5CYII.png",
+            "shado": "https://cdn.discordapp.com/attachments/925823271113474159/1130300312192819320/cNfNHgKRY8AAAAASUVORK5CYII.png",
+            "photo": "https://cdn.discordapp.com/attachments/925823271113474159/1130300397282660502/x9LCuCseLmyNQAAAABJRU5ErkJggg.png",
+            "anemo": "https://cdn.discordapp.com/attachments/925823271113474159/1130300496792518756/VqjaG19hwDgAAgLmJsAt8PzS8AwAwg4XtC46IeMYYjg8GAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHzhfwVhz47d88CAAAAAElFTkSuQmCC.png",
+        }
+
+        return crystal[ele.lower()]
+
     def ele_background(self, ele):
         # Converts element to a raid/domain battle background
         background = {
