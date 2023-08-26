@@ -70,25 +70,46 @@ class Battle:
             statement += f"\n**{player}** activates **Svalinn**, gaining a __{int(oghp*(0.14+(cons*0.06)))} DMG__ shield"
             shield = int(oghp * (0.14 + (cons * 0.06)))
         elif round % 4 == 0:
-            statement += f"\n**{player}** activates **Elemental Shield**, increasing shield strength by __{int(oghp*(0.14+(cons*0.06)))} DMG__ "
+            statement += f"\n**{player}** activates **Svalinn**, increasing shield durability by __{int(oghp*(0.14+(cons*0.06)))} DMG__ "
             shield += int(oghp * (0.14 + (cons * 0.06)))
 
         return shield, statement
 
-    # def frostbite(
-    #     self,
-    #     round: int,
-    #     cons: int,
-    #     p2_ogatk: int,
-    #     player: str,
-    #     player2: str,
-    #     statement: str,
-    # ):
-    #     if round % 3 == 0:
-    #         statement += f"\n**{player}** activates **Crippling Chill**, decreasing __{int(p2_ogatk*(0.1+(cons*0.05)))} ATK__ from **{player2}**"
-    #         p2_ogatk -= int(p2_ogatk * (0.1 + (cons * 0.05)))
+    def frostbite(
+        self,
+        round: int,
+        player1: dict,
+        player2: dict,
+        statement: str,
+    ):
+        if round % 3 == 0:
+            if random.random() < 0.18 + (0.09 * player1["cons"]):
+                player = player1["player"]
+                tplayer = player2["player"]
+                statement += f"\n**{player}** activates **Frostbite**, applying **Freeze** to **{tplayer}**"
+                if not bool(player2["freeze"]):
+                    player2["freeze"] += 2
+                    player2["speed"] = player2["speed"] / 2
+                    player2["def"] = player2["def"] / 2
+                    if player1["speed"] > player2["speed"]:
+                        return player1, player2, statement
+                    else:
+                        return player2, player1, statement
+                else:
+                    player2["freeze"] += 2
+                    return player1, player2, statement
+            else:
+                statement += (
+                    f"\n**{player}** activates **Frostbite**, but it failed to freeze"
+                )
+                return player1, player2, statement
+        elif bool(player2["freeze"]):
+            player2["freeze"] -= 1
+            if player2["freeze"] == 0:
+                player2["speed"] = player2["speed"] * 2
+                player2["def"] = player2["def"] * 2
 
-    #     return p2_ogatk, statement
+        return player1, player2, statement
 
     def nuke(
         self,
@@ -111,14 +132,64 @@ class Battle:
 
         return p2_shield, p2_hp, statement
 
-    # def eclipse(
-    #     self, round: int, cons: int, evade: float, player: str, statement: str
-    # ):
-    #     if round % 4 == 0:
-    #         statement += f"\n**{player}** activates **Eclipse**, increasing evasion by __{int(5+(cons*5))}%__"
-    #         evade += float(0.05 + (cons * 0.05))
+    def eclipse(
+        self,
+        round: int,
+        cons: int,
+        evade: float,
+        player: str,
+        player2: str,
+        blindness: int,
+        statement: str,
+    ):
+        if round % 5 == 0:
+            statement += f"\n**{player}** activates **Eclipse**, inflicting {player2} with **Blindness**"
+            evade += float(0.28 + (cons * 0.04))
+            blindness += 2
+        elif bool(blindness):
+            blindness -= 1
+            if not bool(blindness):
+                evade -= float(0.28 + (cons * 0.04))
 
-    #     return evade, statement
+        return evade, blindness, statement
+
+    def ignition(
+        self,
+        round: int,
+        cons: int,
+        player: str,
+        player2: str,
+        p2_oghp: int,
+        p2_hp: int,
+        p2_shield: int,
+        p2_ogatk: int,
+        burn: int,
+        statement: str,
+    ):
+        if round % 3 == 0:
+            if random.random() < 0.18 + (0.09 * cons):
+                statement += f"\n**{player}** activates **Ignition**, applying **Burn** to **{player2}**"
+                if not bool(burn):
+                    burn += 2
+                    p2_ogatk = p2_ogatk / 2
+                else:
+                    burn += 2
+            else:
+                statement += (
+                    f"\n**{player}** activates **Ignition**, but it failed to burn"
+                )
+        elif bool(burn):
+            burn -= 1
+            dmg = int(0.06 * p2_oghp)
+            if p2_shield >= dmg:
+                p2_shield -= dmg
+            else:
+                p2_hp -= dmg - p2_shield
+                p2_shield = 0
+            if not bool(burn):
+                p2_ogatk = p2_ogatk * 2
+
+        return burn, p2_ogatk, p2_shield, p2_hp, statement
 
     def supercharge(
         self, round: int, atk: int, ogatk: int, cons: int, player: str, statement: str
