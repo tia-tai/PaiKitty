@@ -18,22 +18,17 @@ class Filter:
             "hydro",
         ]
         self.abilities = [
-            "Asclepius\u2019s Blessing",
-            "Morax\u2019s Blessing",
-            "Fervor",
-            "Analytical Eyes",
-            "Weapon Mastery",
-            "Arrow Rain",
-            "Elemental Shield",
-            "Ocean\u2019s Pulse",
-            "Split Shot",
-            "Crippling Chill",
-            "Archon\u2019s Might",
-            "Dvalin\u2019s Wings",
-            "Eternity Seeker",
-            "Yaksha\u2019s Madness",
-            "Adaptive Armor",
-            "Elemental Strike",
+            "Supercharge",
+            "Endeavor",
+            "Firework",
+            "Rejuvenation",
+            "Eclipse",
+            "Purification",
+            "Nuke",
+            "Ignition",
+            "Frostbite",
+            "Svalinn",
+            "Afterburner",
         ]
         self.weapon_types = ["sword", "claymore", "catalyst", "polearm", "bow"]
         self.dif = {
@@ -65,11 +60,7 @@ class Filter:
                 else:
                     index = filter.index(x)
                     if index + 1 < len(filter):
-                        ability = (
-                            str(x + " " + filter[index + 1])
-                            .title()
-                            .replace("'S", "\u2019s")
-                        )
+                        ability = str(x + " " + filter[index + 1]).title()
                         if ability in self.abilities:
                             fil_ability.append(ability)
 
@@ -108,11 +99,7 @@ class Filter:
                 else:
                     index = filter.index(x)
                     if index + 1 < len(filter):
-                        ability = (
-                            str(x + " " + filter[index + 1])
-                            .title()
-                            .replace("'S", "\u2019s")
-                        )
+                        ability = str(x + " " + filter[index + 1]).title()
                         if ability in self.abilities:
                             fil_ability.append(ability)
 

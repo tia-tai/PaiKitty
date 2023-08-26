@@ -122,7 +122,7 @@ class CinfoCog(commands.Cog):
                 )
                 embed.add_field(
                     name="__Stats__",
-                    value=f"**Tier:** {stars}\n**Origin:** {origin}\n**Element:** {ele.title()} {self.convert.ele_emo(ele)}\n**HP:** {hp}\n**ATK:** {atk}\n**DEF:** {defe}\n**SPEED:** {spe}\n**Weapon Type:** {wtype}\n\n**__Ability__**\n**{ability}:** {ability_des}",
+                    value=f"**Tier:** {stars}\n**Origin:** {origin}\n**Element:** {ele.title()} {self.convert.ele_emo(ele)}\n**HP:** {hp}\n**ATK:** {atk}\n**DEF:** {defe}\n**SPEED:** {spe}\n**Weapon Type:** {wtype}\n\n**__Ability__**\n**{ability}:** {ability_des}.",
                 )
                 embed.set_image(url=image)
                 embed.set_thumbnail(

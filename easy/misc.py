@@ -43,22 +43,17 @@ class Misc:
     def abil_describe(self, c: int, ability: str):
         # Function used to set up the ability description
         abilities = {
-            "Asclepius\u2019s Blessing": f"Heals {20+(c*5)}% of your max HP every 2 round",
-            "Morax\u2019s Blessing": f"Increase Painoms earned from battle",
-            "Fervor": f"Increase ATK by {10+(c*5)}% of your max ATK at the start of the battle, and heal 5% of your max HP every 3 rounds",
-            "Analytical Eyes": f"Increase damage on critical hits by {50+(c*8)}%",
-            "Weapon Mastery": f"Increase ATK by {100+(c*5)}% of your max ATK every 3 rounds",
-            "Arrow Rain": f"Deals elemental damage equal to {200+(c*5)}% of your ATK split into 4 attacks every 6 rounds",
-            "Elemental Shield": f"A barrier that can absorb enemy attacks equal to {20+(c*5)}% of your max HP, this barrier is set at the start of the battle and activates every 4 rounds",
-            "Ocean\u2019s Pulse": f"Heals your HP equal to {50+(c*5)}% of the damage you did to your enemy",
-            "Split Shot": f"Perform 2 consecutive strikes every 3 rounds",
-            "Crippling Chill": f"Decrease enemy's ATK by {10+(c*5)}% every 3 rounds",
-            "Archon\u2019s Might": f"Deals damage equal to {40+(c*5)}% of your max HP every 3 rounds",
-            "Dvalin\u2019s Wings": f"Increase evasion chances by {5+(c*5)}% every 4 rounds",
-            "Eternity Seeker": f"Increase ATK by {150+(c*20)}% of your max ATK every 3 rounds for 1 round before restoring to the original ATK",
-            "Yaksha\u2019s Madness": f"At the start of the battle increase your ATK by {100+(c*15)}%. Every round your ATK will decrease by 5%.",
-            "Adaptive Armor": f"After being attacked, your element will change to be the same as the enemy's.",
-            "Elemental Strike": f"Deal {10+(c*5)}% of your original ATK as damage every 3 rounds",
+            "Afterburner": f"At the start of the battle, increase your ATK by __{75+(c*16)}%__. Every round, your ATK will decrease by __{5-(c*0.65)}%__.",
+            "Rejuvenation": f"Every 3 rounds, you will recover __{14+(c*7)}%__ of your MAX HP.",
+            "Svalinn": f"At the start of the battle, you will generate a shield with durability equal to __{14+(c*6)}%__ of your MAX HP. Every 4 rounds, your shield regenerates durability equal to __{14+(c*6)}%__ of your MAX HP.",
+            "Purification": f"Every 6 rounds, remove all status effects affecting you.",
+            "Ignition": f"Every 3 rounds, you have a __{18+(c*9)}%__ chance to **Burn** your enemy for 2 rounds. Burn will deal 6% of your enemy's MAX HP every round and halves their ATK.",
+            "Frostbite": f"Every 3 rounds, you have a __{18+(c*9)}%__ chance to **Freeze** your enemy for 2 rounds. Freeze halves the speed and defense of your enemy.",
+            "Supercharge": f"Every 5 rounds, increase your ATK by __{100+(c*25)}%__. When the round ends, your attack returns to normal.",
+            "Endeavor": f"Every 4 rounds, increase your ATK by __{20+(c*10)}%__, but decrease your HP by __{20-(c*2)}%__.",
+            "Nuke": f"Every 5 rounds, you deal __{40+(c*10)}%__ of your MAX HP as damage.",
+            "Firework": f"Every 6 rounds, you set up projectiles, dealing __{14+(c*6)}%__ of your ATK as damage for the next 4 rounds.",
+            "Eclipse": f"Every 5 rounds, you get to inflict **Blindness** onto your enemy for 2 rounds. Blindness decreases the enemy's accuracy by __{28+(c*4)}%__.",
         }
 
         return abilities[ability]
