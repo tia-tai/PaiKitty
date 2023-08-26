@@ -82,19 +82,20 @@ class Battle:
         player2: dict,
         statement: str,
     ):
+        player = player1["player"]
+        tplayer = player2["player"]
+
         if round % 3 == 0:
             if random.random() < 0.18 + (0.09 * player1["cons"]):
-                player = player1["player"]
-                tplayer = player2["player"]
                 statement += f"\n**{player}** activates **Frostbite**, applying **Freeze** to **{tplayer}**"
                 if not bool(player2["freeze"]):
                     player2["freeze"] += 2
-                    player2["speed"] = player2["speed"] / 2
-                    player2["def"] = player2["def"] / 2
+                    player2["speed"] = int(player2["speed"] / 2)
+                    player2["def"] = int(player2["def"] / 2)
                     if player1["speed"] > player2["speed"]:
-                        return player1, player2, statement
-                    else:
                         return player2, player1, statement
+                    else:
+                        return player1, player2, statement
                 else:
                     player2["freeze"] += 2
                     return player1, player2, statement

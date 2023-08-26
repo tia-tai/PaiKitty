@@ -551,7 +551,7 @@ class RegionCog(commands.Cog):
                         * tatk
                     )
                     p2_multiplier = multiplier
-                    p2_atk = int(p1_ogatk * multiplier)
+                    p2_atk = int(p2_ogatk * multiplier)
                     p2_def = int(
                         (
                             cquery["def"]
@@ -1214,7 +1214,7 @@ class RegionCog(commands.Cog):
                             break
                 else:
                     self.playerdb.update_one({"uid": user}, {"$set": {"in_bt": False}})
-                    lookup = self.chardb.find_one({"character": player2["player"]})
+                    lookup = self.chardb.find_one({"character": player1["player"]})
                     if bool(lookup):
                         self.playerdb.update_one(
                             {"uid": user}, {"$set": {"painom": query["painom"] + 4}}
