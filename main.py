@@ -1,5 +1,5 @@
 import os
-from typing import Optional
+from typing import Any, Coroutine, List, Optional, Union
 import discord
 from discord import app_commands
 from discord.activity import BaseActivity
@@ -13,6 +13,7 @@ from colorama import Fore
 from colorama import init
 import time
 from easy.comma import Comma
+from pymongo import MongoClient
 
 # Automatically reset text color back to normal
 init(autoreset=True)
@@ -24,9 +25,18 @@ intents = discord.Intents.all()
 
 
 class PaiKitty(commands.Bot):
+    async def get_prefix(self, message: Message):
+        client = MongoClient("mongodb://localhost:27017")
+        prefixdb = client.paikitty.prefix
+        query = prefixdb.find_one({"guild": message.guild.id})
+        if bool(query):
+            return query["prefix"]
+        return "7"
+
     def __init__(self):
         # Setting up prefix
-        super().__init__(command_prefix="7", intents=intents)
+        super().__init__(command_prefix=self.get_prefix, intents=intents)
+        self.client = MongoClient("mongodb://localhost:27017")
 
     async def setup_hook(self):
         # Search cogs folder for .py files
@@ -76,8 +86,25 @@ class PaiKitty(commands.Bot):
         # Checks if the sender is a bot
         if message.author.bot:
             pass
+        elif self.user.mentioned_in(message):
+            prefixdb = self.client.paikitty.prefix
+            prefix = prefixdb.find_one({"guild": message.guild.id})
+            if not bool(prefix):
+                prefix = "7"
+            else:
+                prefix = prefix["prefix"]
+            embed = discord.Embed(
+                title="PaiKitty Supports Slash Commands!",
+                color=discord.Color.gold(),
+                description=f"Server Prefix: `{prefix}`",
+            )
+            await message.channel.send(embed=embed)
         else:
-            await bot.process_commands(message)
+            await self.process_commands(message)
+
+    async def on_guild_remove(self, guild):
+        prefixdb = self.client.paikitty.prefix
+        prefixdb.delete_one({"guild": guild.id})
 
 
 # BBC for you BBY
