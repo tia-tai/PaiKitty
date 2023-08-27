@@ -664,7 +664,7 @@ class RegionCog(commands.Cog):
                     else:
                         crit = 0
 
-                    if random.random() < player1["evade"]:
+                    if random.random() < player2["evade"]:
                         evade = 1
                     else:
                         evade = 0
@@ -692,7 +692,7 @@ class RegionCog(commands.Cog):
                             player1["hp"],
                             player1["oghp"],
                             player1["cons"],
-                            player1["multipler"],
+                            player1["multiplier"],
                             player2["def"],
                             player1["player"],
                             statement,
@@ -886,7 +886,7 @@ class RegionCog(commands.Cog):
                         else:
                             crit = 0
 
-                        if random.random() < player2["evade"]:
+                        if random.random() < player1["evade"]:
                             evade = 1
                         else:
                             evade = 0
@@ -914,7 +914,7 @@ class RegionCog(commands.Cog):
                                 player2["hp"],
                                 player2["oghp"],
                                 player2["cons"],
-                                player2["multipler"],
+                                player2["multiplier"],
                                 player1["def"],
                                 player2["player"],
                                 statement,
