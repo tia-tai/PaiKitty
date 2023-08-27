@@ -7,10 +7,10 @@ class Battle:
     ):
         if round % 3 == 0:
             statement += f"\n**{player}** activates **Rejuvenation**, healing __{int(oghp*(0.14+(cons*0.07)))} HP__"
-            if oghp - hp <= oghp * (0.14 + (cons * 0.07)):
+            if oghp <= hp + oghp * (0.14 + (cons * 0.07)):
                 hp = oghp
             else:
-                hp += int(oghp * (0.2 + (cons * 0.05)))
+                hp += int(oghp * (0.14 + (cons * 0.07)))
 
         return hp, statement
 
@@ -222,3 +222,28 @@ class Battle:
             ogatk = ogatk - int(ogatk * (0.05 - (cons * 0.065)))
 
         return ogatk, atk, statement
+
+    def purification(
+        self,
+        round: int,
+        player: list,
+        player2: list,
+        statement: str,
+    ):
+        if round % 6 == 0:
+            player1 = player["player"]
+            statement += f"\n**{player1}** activates **Purification**, removing all status effects"
+            if bool(player["burn"]):
+                player["burn"] = 0
+                player["ogatk"] = player["ogatk"] * 2
+            if bool(player["blindness"]):
+                player["blindness"] = 0
+                player2["evade"] = 0.05
+            if bool(player["freeze"]):
+                player["freeze"] = 0
+                player["speed"] = player["speed"] * 2
+                player["def"] = player["def"] * 2
+                if player["speed"] > player2["speed"]:
+                    return player2, player, statement
+
+        return player, player2, statement

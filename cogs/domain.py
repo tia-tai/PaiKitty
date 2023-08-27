@@ -820,6 +820,11 @@ class DomainCog(commands.Cog):
                                 statement,
                             )
 
+                        elif p1_ability == "Purification":
+                            player1, player2, statement = self.bat.purification(
+                                round, player1, player2, statement
+                            )
+
                     p1 = player1["player"]
                     p2 = player2["player"]
                     atk = player1["atk"]
@@ -1060,6 +1065,11 @@ class DomainCog(commands.Cog):
                                     player1["def"],
                                     player2["player"],
                                     statement,
+                                )
+
+                            elif p2_ability == "Purification":
+                                player2, player1, statement = self.bat.purification(
+                                    round, player2, player1, statement
                                 )
 
                         p1 = player1["player"]

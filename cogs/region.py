@@ -804,6 +804,11 @@ class RegionCog(commands.Cog):
                             statement,
                         )
 
+                    elif player1["ability"] == "Purification":
+                        player1, player2, statement = self.bat.purification(
+                            round, player1, player2, statement
+                        )
+
                     p1 = player1["player"]
                     p2 = player2["player"]
                     atk = player1["atk"]
@@ -1024,6 +1029,11 @@ class RegionCog(commands.Cog):
                                 player1["def"],
                                 player2["player"],
                                 statement,
+                            )
+
+                        elif player2["ability"] == "Purification":
+                            player2, player1, statement = self.bat.purification(
+                                round, player2, player1, statement
                             )
 
                         p1 = player1["player"]
