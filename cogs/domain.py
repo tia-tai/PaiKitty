@@ -107,6 +107,7 @@ class DomainCog(commands.Cog):
 
             query3 = self.artdb.find_one({"set": drop})
             emoji = query3["flower"]["emoji"]
+            gold = 10 * level
 
             embed = discord.Embed(
                 title="New Domain Boss Spawned",
@@ -115,7 +116,7 @@ class DomainCog(commands.Cog):
             )
             embed.add_field(
                 name="__Stats:__",
-                value=f"**Drop:** {drop} {emoji}\n**HP:** {hp}\n**ATK:** {atk}\n**DEF:** {defi}\n**SPEED:** {spe}\n**TOTAL:** {hp+atk+defi+spe}\n\n**__Ability:__**\n**{ability}:** {ability_des}",
+                value=f"**Drops:** \n{drop} {emoji}\nUp to __{gold}__ Painoms 🪙\n**HP:** {hp}\n**ATK:** {atk}\n**DEF:** {defi}\n**SPEED:** {spe}\n**TOTAL:** {hp+atk+defi+spe}\n\n**__Ability:__**\n**{ability}:** {ability_des}",
             )
             embed.set_image(url=img)
             await channel.send(embed=embed)
@@ -1154,6 +1155,7 @@ class DomainCog(commands.Cog):
                             else:
                                 player1["hp"] = 0
                     else:
+                        gold = random.randint(70, 300)
                         dmg = 0
                         hp = 0
                         query3 = self.domaindb.find_one({"uid": user})
@@ -1162,7 +1164,13 @@ class DomainCog(commands.Cog):
                             cquery["hp"] + (cquery["hp"] * 0.1 * boss_level) * 1000
                         )
                         self.playerdb.update_one(
-                            {"uid": user}, {"$set": {"in_wbbt": False}}
+                            {"uid": user},
+                            {
+                                "$set": {
+                                    "in_wbbt": False,
+                                    "painom": query["painom"] + gold,
+                                }
+                            },
                         )
                         if p1 == boss_name:
                             hp = p1_hp
@@ -1199,9 +1207,11 @@ class DomainCog(commands.Cog):
                             name=ctx.author.display_name,
                             icon_url=ctx.author.display_avatar,
                         )
+                        embed.set_footer(text=f"You earned {gold} Painom")
                         await message.edit(embed=embed)
                         break
                 else:
+                    gold = random.randint(70, 300)
                     dmg = 0
                     hp = 0
                     query3 = self.domaindb.find_one({"uid": user})
@@ -1210,7 +1220,8 @@ class DomainCog(commands.Cog):
                         cquery["hp"] + (cquery["hp"] * 0.1 * boss_level) * 1000
                     )
                     self.playerdb.update_one(
-                        {"uid": user}, {"$set": {"in_wbbt": False}}
+                        {"uid": user},
+                        {"$set": {"in_wbbt": False, "painom": query["painom"] + gold}},
                     )
                     if p1 == boss_name:
                         hp = p1_hp
@@ -1247,6 +1258,7 @@ class DomainCog(commands.Cog):
                         name=ctx.author.display_name,
                         icon_url=ctx.author.display_avatar,
                     )
+                    embed.set_footer(text=f"You earned {gold} Painom")
                     await message.edit(embed=embed)
 
                 query4 = self.domaindb.find_one({"role": "boss"})
@@ -1257,8 +1269,13 @@ class DomainCog(commands.Cog):
                     boss = query4["boss"]
                     level = query4["level"]
                     img = query5["image"]
+                    realmax = int((query5["hp"] + (query5["hp"] * 0.1 * level)) * 1000)
                     for x in self.domaindb.find({"role": "player"}):
                         member = await self.bot.fetch_user(x["uid"])
+                        gold = int((10 * level) * (x["dmg"] / realmax))
+                        if gold > 10 * level:
+                            gold = 10 * level
+                        query = self.playerdb.find_one({"uid": member.id})
 
                         if x["dmg"] > 1000000:
                             for x in range(4):
@@ -1276,7 +1293,11 @@ class DomainCog(commands.Cog):
                                         stats, prize, member, choice, query7[0]["id"]
                                     )
                                 )
-                                reward += f"\n{prize}"
+                                self.playerdb.update_one(
+                                    {"uid": member.id},
+                                    {"$set": {"painom": query["painom"] + gold}},
+                                )
+                                reward += f"\n{prize}\n__{gold}__ Painom"
                         elif x["dmg"] > 5000:
                             query7 = self.artifactdb.find(
                                 {"uid": member.id}, limit=1
@@ -1292,9 +1313,17 @@ class DomainCog(commands.Cog):
                                     stats, prize, member, choice, query7[0]["id"]
                                 )
                             )
-                            reward = f"{prize}"
+                            self.playerdb.update_one(
+                                {"uid": member.id},
+                                {"$set": {"painom": query["painom"] + gold}},
+                            )
+                            reward += f"\n{prize}\n__{gold}__ Painom"
                         else:
-                            reward = "No Drops"
+                            self.playerdb.update_one(
+                                {"uid": member.id},
+                                {"$set": {"painom": query["painom"] + gold}},
+                            )
+                            reward = f"No Drops\n__{gold}__ Painom"
 
                         embed = discord.Embed(
                             title="Domain Boss Defeated!",

@@ -218,6 +218,8 @@ class RaidCog(commands.Cog):
 
             self.raiddb.insert_one(insert_raid)
 
+            gold = level * 4
+
             embed = discord.Embed(
                 title=f"{boss} [{difi}]", color=self.element.ele_color(ele)
             )
@@ -230,7 +232,7 @@ class RaidCog(commands.Cog):
             )
             embed.add_field(
                 name="Raid Loot",
-                value=f"Guarantee **__{2*(dif_rate**2)}__ {crystals} {self.element.ele_crystal(ele)}**\nUp to **__{amount}__ {crystals} {self.element.ele_crystal(ele)} BONUS** ({rate}% chance)",
+                value=f"Guarantee **__{2*(dif_rate**2)}__ {crystals} {self.element.ele_crystal(ele)}**\nUp to **__{amount}__ {crystals} {self.element.ele_crystal(ele)} BONUS** ({rate}% chance)\nUp to **__{gold}__ Painom 🪙**",
                 inline=False,
             )
             embed.set_image(url=image)
@@ -439,6 +441,7 @@ class RaidCog(commands.Cog):
                 ability_des = abil_d["description"]
                 crystals = ele.title() + " Spirit Crystals"
                 rate = int(0.033 * level)
+                gold = 4 * level
 
                 embed = discord.Embed(
                     title=f"{boss} [{difi.title()}]", color=self.element.ele_color(ele)
@@ -452,7 +455,7 @@ class RaidCog(commands.Cog):
                 )
                 embed.add_field(
                     name="Raid Loot",
-                    value=f"Guarantee **__{2*(dif_rate**2)}__ {crystals} {self.element.ele_crystal(ele)}**\nUp to **__{amount}__ {crystals} {self.element.ele_crystal(ele)} BONUS** ({rate}% chance)",
+                    value=f"Guarantee **__{2*(dif_rate**2)}__ {crystals} {self.element.ele_crystal(ele)}**\nUp to **__{amount}__ {crystals} {self.element.ele_crystal(ele)} BONUS** ({rate}% chance)\nUp to **__{gold}__ Painom 🪙**",
                     inline=False,
                 )
                 embed.set_image(url=image)
@@ -1524,7 +1527,7 @@ class RaidCog(commands.Cog):
                                     player1["player"],
                                     statement,
                                 )
-                            
+
                             elif p1_ability == "Purification":
                                 player1, player2, statement = self.bat.purification(
                                     round, player1, player2, statement
@@ -1779,7 +1782,7 @@ class RaidCog(commands.Cog):
                                         player2["player"],
                                         statement,
                                     )
-                                
+
                                 elif p2_ability == "Purification":
                                     player2, player1, statement = self.bat.purification(
                                         round, player2, player1, statement
@@ -1867,10 +1870,17 @@ class RaidCog(commands.Cog):
                                 else:
                                     player1["hp"] = 0
                         else:
+                            gold = random.randint(70, 300)
                             dmg = 0
                             hp = 0
                             self.playerdb.update_one(
-                                {"uid": user}, {"$set": {"in_rdbt": False}}
+                                {"uid": user},
+                                {
+                                    "$set": {
+                                        "in_rdbt": False,
+                                        "painom": query["painom"] + gold,
+                                    }
+                                },
                             )
                             query3 = self.raiddb.find_one({"id": query["raid"]})
                             cquery = self.chardb.find_one({"character": query3["boss"]})
@@ -1946,13 +1956,21 @@ class RaidCog(commands.Cog):
                                 name=ctx.author.display_name,
                                 icon_url=ctx.author.display_avatar,
                             )
+                            embed.set_footer(text=f"You earned {gold} Painom")
                             await message.edit(embed=embed)
                             break
                     else:
+                        gold = random.randint(70, 300)
                         dmg = 0
                         hp = 0
                         self.playerdb.update_one(
-                            {"uid": user}, {"$set": {"in_rdbt": False}}
+                            {"uid": user},
+                            {
+                                "$set": {
+                                    "in_rdbt": False,
+                                    "painom": query["painom"] + gold,
+                                }
+                            },
                         )
                         query3 = self.raiddb.find_one({"id": query["raid"]})
                         cquery = self.chardb.find_one({"character": query3["boss"]})
@@ -2026,6 +2044,7 @@ class RaidCog(commands.Cog):
                             name=ctx.author.display_name,
                             icon_url=ctx.author.display_avatar,
                         )
+                        embed.set_footer(text=f"You earned {gold} Painom")
                         await message.edit(embed=embed)
 
                     query4 = self.raiddb.find_one({"id": query["raid"]})
@@ -2067,6 +2086,10 @@ class RaidCog(commands.Cog):
                             puch = self.pouchdb.find_one({"uid": x})
                             index = query4["squad"].index(x)
                             dmg = query4["dmg"][index]
+                            gold = int((4 * level) * (dmg / max_hp))
+                            if gold > 10*level:
+                                gold = 10* level
+
                             if dmg < max_hp * 0.05:
                                 result = random.choice(quarter)
                             else:
@@ -2111,6 +2134,7 @@ class RaidCog(commands.Cog):
                                         "raid": 0,
                                         "completed_raids": query5["completed_raids"]
                                         + 1,
+                                        "painom": query5["painom"] + gold
                                     }
                                 },
                             )
@@ -2121,7 +2145,7 @@ class RaidCog(commands.Cog):
                             )
                             embed.add_field(
                                 name="Raid Loot",
-                                value=f"**__{total}__ {crystals.title()}**\n**__{mana}__ Tribe Mana**",
+                                value=f"**__{total}__ {crystals.title()}**\n**__{mana}__ Tribe Mana**\n**__{gold}__ Painom**",
                             )
                             embed.set_thumbnail(url=img)
                             embed.set_author(
