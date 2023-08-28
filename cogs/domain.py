@@ -1276,6 +1276,10 @@ class DomainCog(commands.Cog):
                         if gold > 10 * level:
                             gold = 10 * level
                         query = self.playerdb.find_one({"uid": member.id})
+                        self.playerdb.update_one(
+                            {"uid": member.id},
+                            {"$set": {"painom": query["painom"] + gold}},
+                        )
 
                         if x["dmg"] > 1000000:
                             for x in range(4):
@@ -1293,11 +1297,7 @@ class DomainCog(commands.Cog):
                                         stats, prize, member, choice, query7[0]["id"]
                                     )
                                 )
-                                self.playerdb.update_one(
-                                    {"uid": member.id},
-                                    {"$set": {"painom": query["painom"] + gold}},
-                                )
-                                reward += f"\n{prize}\n__{gold}__ Painom"
+                                reward += f"{prize}\n"
                         elif x["dmg"] > 5000:
                             query7 = self.artifactdb.find(
                                 {"uid": member.id}, limit=1
@@ -1313,17 +1313,11 @@ class DomainCog(commands.Cog):
                                     stats, prize, member, choice, query7[0]["id"]
                                 )
                             )
-                            self.playerdb.update_one(
-                                {"uid": member.id},
-                                {"$set": {"painom": query["painom"] + gold}},
-                            )
-                            reward += f"\n{prize}\n__{gold}__ Painom"
+                            reward += f"{prize}\n"
                         else:
-                            self.playerdb.update_one(
-                                {"uid": member.id},
-                                {"$set": {"painom": query["painom"] + gold}},
-                            )
-                            reward = f"No Drops\n__{gold}__ Painom"
+                            reward = ""
+                        
+                        reward += f"__{gold}__ Painom"
 
                         embed = discord.Embed(
                             title="Domain Boss Defeated!",
