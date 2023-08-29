@@ -26,12 +26,15 @@ intents = discord.Intents.all()
 
 class PaiKitty(commands.Bot):
     async def get_prefix(self, message: Message):
-        client = MongoClient("mongodb://localhost:27017")
-        prefixdb = client.paikitty.prefix
-        query = prefixdb.find_one({"guild": message.guild.id})
-        if bool(query):
-            return query["prefix"]
-        return "7"
+        try:
+            client = MongoClient("mongodb://localhost:27017")
+            prefixdb = client.paikitty.prefix
+            query = prefixdb.find_one({"guild": message.guild.id})
+            if bool(query):
+                return query["prefix"]
+            return "7"
+        except Exception:
+            return "7"
 
     def __init__(self):
         # Setting up prefix
