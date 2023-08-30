@@ -134,9 +134,10 @@ class RegionCog(commands.Cog):
                 for element in elements:
                     mob = query2["floor"][element]["boss"]
                     level = query2["floor"][element]["level"]
+                    evo = query2["floor"][element]["evo"]
 
                     title = f"Area {element}"
-                    des = f"**Guardian:** Lvl {level} {mob}"
+                    des = f"**Guardian:** Lvl {level} __{self.misc.promo_rank(evo)}__ {mob}"
 
                     stuffs.update({title: des})
 
@@ -198,18 +199,18 @@ class RegionCog(commands.Cog):
 
                 boss = query2["floor"][floor]["boss"]
                 level = query2["floor"][floor]["level"]
+                con = query2["floor"][floor]["con"]
+                evo = query2["floor"][floor]["evo"]
 
                 query3 = self.mobdb.find_one({"mob": boss})
 
-                hp = query3["hp"] + (query3["hp"] * 0.1 * level)
-                atk = query3["atk"] + (query3["atk"] * 0.1 * level)
-                defe = query3["def"] + (query3["def"] * 0.1 * level)
-                speed = query3["spe"] + (query3["spe"] * 0.1 * level)
+                hp = query3["hp"] + (query3["hp"] * 0.1 * level) + (query3["hp"] * 0.1 * 150 * (evo - 1))
+                atk = query3["atk"] + (query3["atk"] * 0.1 * level) + (query3["atk"] * 0.1 * 150 * (evo - 1))
+                defe = query3["def"] + (query3["def"] * 0.1 * level) + (query3["def"] * 0.1 * 150 * (evo - 1))
+                speed = query3["spe"] + (query3["spe"] * 0.1 * level) + (query3["spe"] * 0.1 * 150 * (evo - 1))
                 ability = query3["ability"]
 
-                query4 = self.abildb.find_one({"ability": ability})
-
-                ability_des = query4["description"]
+                ability_des = self.misc.abil_describe(con, ability)
                 img = query3["image"]
                 ele = query3["ele"]
 
@@ -217,8 +218,8 @@ class RegionCog(commands.Cog):
                     title=f"Area {floor}", color=self.element.ele_color(ele)
                 )
                 embed.add_field(
-                    name=f"Guardian: Lvl {level} {boss}",
-                    value=f"**Element:** {ele.title()} {self.element.ele_emo(ele)}\n**HP:** {int(hp)}\n**ATK:** {int(atk)}\n**DEF:** {int(defe)}\n**SPEED:** {int(speed)}\n\n**Ability-**\n**{ability}:** {ability_des}",
+                    name=f"Guardian: Lvl {level} __{self.misc.promo_rank(evo)}__ {boss}",
+                    value=f"**Element:** {ele.title()} {self.element.ele_emo(ele)}\n**HP:** {int(hp)}\n**ATK:** {int(atk)}\n**DEF:** {int(defe)}\n**SPEED:** {int(speed)}\n**Constellation:** {con}\n\n**Ability-**\n**{ability}:** {ability_des}",
                 )
                 embed.set_thumbnail(url=img)
                 embed.set_author(
@@ -283,6 +284,8 @@ class RegionCog(commands.Cog):
             region = self.regdb.find_one({"region": int(query["location"])})
             boss = region["floor"][str(query["location"])]["boss"]
             boss_level = region["floor"][str(query["location"])]["level"]
+            boss_evo = region["floor"][str(query["location"])]["evo"]
+            boss_con = region["floor"][str(query["location"])]["con"]
 
             if amount < 1 or amount > 5:
                 await ctx.send("Use command like `7battle {1 =< Amount >= 5}`")
@@ -379,7 +382,7 @@ class RegionCog(commands.Cog):
                 boss_element = mob["ele"]
                 boss_img = mob["image"]
 
-                boss_speed = mob["spe"] + (mob["spe"] * 0.1 * boss_level)
+                boss_speed = mob["spe"] + (mob["spe"] * 0.1 * boss_level) + (mob["spe"] * 0.1 * 150 * (boss_evo-1))
 
                 # Atk multiplier for elemental weakness
                 multiplier, boss_multiplier = self.element.ele_multiplier(
@@ -486,20 +489,20 @@ class RegionCog(commands.Cog):
                     }
 
                     p2 = boss
-                    p2_oghp = int((mob["hp"] + (mob["hp"] * 0.1 * boss_level)) * 10)
-                    p2_ogatk = int(mob["atk"] + (mob["atk"] * 0.1 * boss_level))
+                    p2_oghp = int((mob["hp"] + (mob["hp"] * 0.1 * boss_level) + (mob["hp"] * 0.1 * 150 * (boss_evo-1))) * 10)
+                    p2_ogatk = int(mob["atk"] + (mob["atk"] * 0.1 * boss_level) + (mob["atk"] * 0.1 * 150 * (boss_evo-1)))
                     p2_multiplier = boss_multiplier
                     p2_atk = int(p2_ogatk * boss_multiplier)
-                    p2_def = int((mob["def"] + (mob["def"] * 0.1 * boss_level)) / 4)
+                    p2_def = int((mob["def"] + (mob["def"] * 0.1 * boss_level) + (mob["def"] * 0.1 * 150 * (boss_evo-1))) / 4)
                     p2_element = boss_element
                     p2_evade = 0.05
                     p2_crit = 0.05
                     p2_shield = 0
                     p2_turns = 0
-                    p2_cons = 0
+                    p2_cons = boss_con
                     p2_ability = mob["ability"]
                     p2_level = boss_level
-                    p2_evo = 1
+                    p2_evo = boss_evo
                     p2_critdmg = 1
 
                     player2 = {
@@ -598,20 +601,20 @@ class RegionCog(commands.Cog):
                     }
 
                     p1 = boss
-                    p1_oghp = int((mob["hp"] + (mob["hp"] * 0.1 * boss_level)) * 10)
-                    p1_ogatk = int(mob["atk"] + (mob["atk"] * 0.1 * boss_level))
+                    p1_oghp = int((mob["hp"] + (mob["hp"] * 0.1 * boss_level) + (mob["hp"] * 0.1 * 150 * (boss_evo-1))) * 10)
+                    p1_ogatk = int(mob["atk"] + (mob["atk"] * 0.1 * boss_level) + (mob["atk"] * 0.1 * 150 * (boss_evo-1)))
                     p1_multiplier = boss_multiplier
                     p1_atk = int(p1_ogatk * boss_multiplier)
-                    p1_def = int((mob["def"] + (mob["def"] * 0.1 * boss_level)) / 4)
+                    p1_def = int((mob["def"] + (mob["def"] * 0.1 * boss_level) + (mob["def"] * 0.1 * 150 * (boss_evo-1))) / 4)
                     p1_element = boss_element
                     p1_evade = 0.05
                     p1_crit = 0.05
                     p1_shield = 0
                     p1_turns = 0
-                    p1_cons = 0
+                    p1_cons = boss_con
                     p1_ability = mob["ability"]
                     p1_level = boss_level
-                    p1_evo = 1
+                    p1_evo = boss_evo
                     p1_critdmg = 1
 
                     player1 = {
