@@ -1161,7 +1161,7 @@ class DomainCog(commands.Cog):
                         query3 = self.domaindb.find_one({"uid": user})
                         cquery = self.dbossdb.find_one({"boss": boss_name})
                         max_hp = int(
-                            cquery["hp"] + (cquery["hp"] * 0.1 * boss_level) * 1000
+                            (cquery["hp"] + (cquery["hp"] * 0.1 * boss_level)) * 1000
                         )
                         self.playerdb.update_one(
                             {"uid": user},
@@ -1217,7 +1217,7 @@ class DomainCog(commands.Cog):
                     query3 = self.domaindb.find_one({"uid": user})
                     cquery = self.dbossdb.find_one({"boss": boss_name})
                     max_hp = int(
-                        cquery["hp"] + (cquery["hp"] * 0.1 * boss_level) * 1000
+                        (cquery["hp"] + (cquery["hp"] * 0.1 * boss_level)) * 1000
                     )
                     self.playerdb.update_one(
                         {"uid": user},
