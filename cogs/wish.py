@@ -12,6 +12,7 @@ class WishCog(commands.Cog):
         self.client = MongoClient("mongodb://localhost:27017")
         self.playerdb = self.client.paikitty.player
         self.bagdb = self.client.paikitty.bag
+        self.storagedb = self.client.paikitty.storage
         self.characterdb = self.client.paikitty.character
         self.chardb = self.client.paikitty.characters
         self.weapondb = self.client.paikitty.weapons
@@ -70,48 +71,13 @@ class WishCog(commands.Cog):
                 cquery = self.chardb.find_one({"character": item})
 
                 if bool(cquery):
-                    if item not in query["characters"]:
-                        self.playerdb.update_one(
-                            {"uid": user}, {"$push": {"characters": item}}
-                        )
-                        character_insert = {
-                            "uid": user,
-                            "character": item,
-                            "exp": 0,
-                            "level": 0,
-                            "cons": 0,
-                            "weapon": "No Weapon",
-                            "evo": 1,
-                            "artifact": ["Empty", "Empty", "Empty", "Empty", "Empty"],
-                        }
+                    character_insert = {"uid": user, "character": item}
 
-                        self.characterdb.insert_one(character_insert)
+                    self.storagedb.insert_one(character_insert)
 
-                        itemlist.append(item)
-                        items.update({len(itemlist): cquery["image"]})
+                    itemlist.append(item)
+                    items.update({len(itemlist): cquery["image"]})
 
-                    else:
-                        query2 = self.characterdb.find_one(
-                            {"uid": user, "character": item}
-                        )
-
-                        if int(query2["cons"]) < 6:
-                            self.characterdb.update_one(
-                                {"uid": user, "character": item},
-                                {"$set": {"cons": query2["cons"] + 1}},
-                            )
-
-                            cons = query2["cons"]
-                            itemlist.append(f"{item} --> C{cons+1}")
-                            items.update({len(itemlist): cquery["image"]})
-                        else:
-                            self.playerdb.update_one(
-                                {"uid": user},
-                                {"$set": {"painom": query["painom"] + 3200}},
-                            )
-
-                            itemlist.append(f"{item} --> 3200 Painoms")
-                            items.update({len(itemlist): cquery["image"]})
                 else:
                     wquery = self.weapondb.find_one({"weapon": item})
 
@@ -224,48 +190,13 @@ class WishCog(commands.Cog):
                 cquery = self.chardb.find_one({"character": item})
 
                 if bool(cquery):
-                    if item not in query["characters"]:
-                        self.playerdb.update_one(
-                            {"uid": user}, {"$push": {"characters": item}}
-                        )
-                        character_insert = {
-                            "uid": user,
-                            "character": item,
-                            "exp": 0,
-                            "level": 0,
-                            "cons": 0,
-                            "weapon": "No Weapon",
-                            "evo": 1,
-                            "artifact": ["Empty", "Empty", "Empty", "Empty", "Empty"],
-                        }
+                    character_insert = {"uid": user, "character": item}
 
-                        self.characterdb.insert_one(character_insert)
+                    self.storagedb.insert_one(character_insert)
 
-                        itemlist.append(item)
-                        items.update({len(itemlist): cquery["image"]})
+                    itemlist.append(item)
+                    items.update({len(itemlist): cquery["image"]})
 
-                    else:
-                        query2 = self.characterdb.find_one(
-                            {"uid": user, "character": item}
-                        )
-
-                        if int(query2["cons"]) < 6:
-                            self.characterdb.update_one(
-                                {"uid": user, "character": item},
-                                {"$set": {"cons": query2["cons"] + 1}},
-                            )
-
-                            cons = query2["cons"]
-                            itemlist.append(f"{item} --> C{cons+1}")
-                            items.update({len(itemlist): cquery["image"]})
-                        else:
-                            self.playerdb.update_one(
-                                {"uid": user},
-                                {"$set": {"painom": query["painom"] + 3200}},
-                            )
-
-                            itemlist.append(f"{item} --> 3200 Painoms")
-                            items.update({len(itemlist): cquery["image"]})
                 else:
                     wquery = self.weapondb.find_one({"weapon": item})
                     if item not in query["bag"]:

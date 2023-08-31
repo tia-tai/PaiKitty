@@ -61,7 +61,7 @@ class PaiKitty(commands.Bot):
         print(f"Guild Count:" + Fore.BLUE + f" {len(self.guilds)} Guilds")
 
     async def on_command_error(self, ctx: commands.Context, error):
-        # Ignore command not found errors and command cooldown
+        # Ignore command not found errors and command cool down
         if isinstance(error, commands.CommandNotFound):
             return
         elif isinstance(error, commands.CommandOnCooldown):
@@ -76,7 +76,7 @@ class PaiKitty(commands.Bot):
             embed = discord.Embed(
                 title="⚠️Command Failed⚠️",
                 color=discord.Color.red(),
-                description=f"This command is on cooldown. Try again in **{timer}**",
+                description=f"This command is on cool down. Try again in **{timer}**",
             )
             embed.set_author(
                 name=ctx.author.display_name, icon_url=ctx.author.display_avatar
