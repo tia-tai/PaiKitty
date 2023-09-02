@@ -672,3 +672,54 @@ class Activate_Button(discord.ui.View):
     ):
         await interaction.response.defer()
         await self.message.delete()
+
+
+class Sell_Button(discord.ui.View):
+    # Used this to confirm the creation of a tribe
+
+    async def send(self, ctx):
+        self.client = MongoClient("mongodb://localhost:27017")
+
+        self.marketdb = self.client.paiglobal.market
+        self.storagedb = self.client.paiglobal.storage
+
+        embed = discord.Embed(
+            title="Market Sell",
+            color=discord.Color.gold(),
+            description=f"Are you sure you want to sell **{self.name}** Stardust for __{self.price}__ Painoms?",
+        )
+        embed.set_author(
+            name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+        )
+        embed.set_thumbnail(url=self.image)
+        self.message = await ctx.send(embed=embed, view=self)
+
+    async def interaction_check(self, interaction: discord.Interaction):
+        return interaction.user.id == self.ctx.author.id
+
+    @discord.ui.button(label="Sell", style=discord.ButtonStyle.secondary)
+    async def sell_button(
+        self, interaction: discord.Interaction, button: discord.ui.Button
+    ):
+        await interaction.response.defer()
+        self.storagedb.delete_one({"id": self.id})
+
+        market_insert = {
+            "uid": self.ctx.author.id,
+            "id": self.id,
+            "character": self.name,
+            "price": self.price,
+        }
+        self.marketdb.insert_one(market_insert)
+        await self.message.edit(
+            content=f"**{self.name}** Stardust ({self.id}) has successfully ben posted on the global market for __**{self.price}**__",
+            embed=None,
+            view=None,
+        )
+
+    @discord.ui.button(label="Cancel", style=discord.ButtonStyle.danger)
+    async def cancel_button(
+        self, interaction: discord.Interaction, button: discord.ui.Button
+    ):
+        await interaction.response.defer()
+        await self.message.delete()

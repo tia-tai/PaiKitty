@@ -48,9 +48,9 @@ class InvCog(commands.Cog):
             stardust = []
             ids = []
             for x in self.storagedb.find({"uid": user}):
-                x = x["character"]
+                w = x["character"]
                 y = x["id"]
-                stardust.append(x)
+                stardust.append(w)
                 ids.append(y)
 
             composite_stardust = [
