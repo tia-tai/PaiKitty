@@ -1,21 +1,23 @@
+import asyncio
+import datetime
+import os
+import random
+import time
+
 import discord
+import pytz
+import requests
+from PIL import Image
+from bson.timestamp import Timestamp
 from discord.ext import commands, tasks
 from pymongo import MongoClient
-from easy.misc import Misc
-from easy.element import Element
-from easy.comma import Comma
-from easy.filter import Filter
-import random
-import datetime
-from bson.timestamp import Timestamp
-import pytz
-import time
-from easy.interaction import TwoPage_Buttons
-from PIL import Image
-import requests
-import os
-import asyncio
+
 from easy.battle import Battle
+from easy.comma import Comma
+from easy.element import Element
+from easy.filter import Filter
+from easy.interaction import TwoPage_Buttons
+from easy.misc import Misc
 
 
 class RaidCog(commands.Cog):
@@ -24,15 +26,15 @@ class RaidCog(commands.Cog):
 
         self.client = MongoClient("mongodb://localhost:27017")
         self.playerdb = self.client.paikitty.player
-        self.chardb = self.client.paikitty.characters
+        self.chardb = self.client.painfo.characters
         self.characterdb = self.client.paikitty.character
-        self.weapondb = self.client.paikitty.weapons
+        self.weapondb = self.client.painfo.weapons
         self.artifactdb = self.client.paikitty.artifact
-        self.raiddb = self.client.paikitty.raid
-        self.abildb = self.client.paikitty.ability
+        self.raiddb = self.client.paiglobal.raid
+        self.abildb = self.client.painfo.abilities
         self.pouchdb = self.client.paikitty.pouch
         self.timg = self.client.paikitty.teamimg
-        self.tribedb = self.client.paikitty.tribe
+        self.tribedb = self.client.paiglobal.tribe
         self.misc = Misc()
         self.element = Element()
         self.coma = Comma()
@@ -228,17 +230,17 @@ class RaidCog(commands.Cog):
             )
             embed.add_field(
                 name=f"Level {self.coma.comma(level)}",
-                value=f"**Element:** {ele.title()} {self.element.ele_emo(ele)}\n**HP:** {self.coma.comma(int(hp))}\n**ATK:** {self.coma.comma(int(atk))}\n**DEF:** {self.coma.comma(int(defe))}\n**SPEED:** {self.coma.comma(int(spe))}\n**TOTAL:** {self.coma.comma(int(hp+atk+defe+spe))}\n\n**Ability-**\n**{ability}:** {ability_des}",
+                value=f"**Element:** {ele.title()} {self.element.ele_emo(ele)}\n**HP:** {self.coma.comma(int(hp))}\n**ATK:** {self.coma.comma(int(atk))}\n**DEF:** {self.coma.comma(int(defe))}\n**SPEED:** {self.coma.comma(int(spe))}\n**TOTAL:** {self.coma.comma(int(hp + atk + defe + spe))}\n\n**Ability-**\n**{ability}:** {ability_des}",
             )
             embed.add_field(
                 name="Raid Loot",
-                value=f"Guarantee **__{2*(dif_rate**2)}__ {crystals} {self.element.ele_crystal(ele)}**\nUp to **__{amount}__ {crystals} {self.element.ele_crystal(ele)} BONUS** ({rate}% chance)\nUp to **__{gold}__ Painom 🪙**",
+                value=f"Guarantee **__{2 * (dif_rate ** 2)}__ {crystals} {self.element.ele_crystal(ele)}**\nUp to **__{amount}__ {crystals} {self.element.ele_crystal(ele)} BONUS** ({rate}% chance)\nUp to **__{gold}__ Painom 🪙**",
                 inline=False,
             )
             embed.set_image(url=image)
             embed.set_footer(text=f"Use /raid join {id} to join the raid")
             embed.set_thumbnail(
-                url="https://cdn.discordapp.com/attachments/1128122842924462160/1145519015343689879/Screenshot_from_2023-08-27_20-42-08.png"
+                url="https://media.discordapp.net/attachments/782775683943235584/1146477134794207232/mYQbeMtC5MqXswqX-1Boe.png"
             )
             await ctx.author.send(embed=embed)
 
@@ -451,17 +453,17 @@ class RaidCog(commands.Cog):
                 )
                 embed.add_field(
                     name=f"Level {self.coma.comma(level)}",
-                    value=f"**Element:** {ele.title()} {self.element.ele_emo(ele)}\n**HP:** {self.coma.comma(int(hp))}\n**ATK:** {self.coma.comma(int(atk))}\n**DEF:** {self.coma.comma(int(defe))}\n**SPEED:** {self.coma.comma(int(spe))}\n**TOTAL:** {self.coma.comma(int(hp+atk+defe+spe))}\n\n**Ability-**\n**{ability}:** {ability_des}",
+                    value=f"**Element:** {ele.title()} {self.element.ele_emo(ele)}\n**HP:** {self.coma.comma(int(hp))}\n**ATK:** {self.coma.comma(int(atk))}\n**DEF:** {self.coma.comma(int(defe))}\n**SPEED:** {self.coma.comma(int(spe))}\n**TOTAL:** {self.coma.comma(int(hp + atk + defe + spe))}\n\n**Ability-**\n**{ability}:** {ability_des}",
                 )
                 embed.add_field(
                     name="Raid Loot",
-                    value=f"Guarantee **__{2*(dif_rate**2)}__ {crystals} {self.element.ele_crystal(ele)}**\nUp to **__{amount}__ {crystals} {self.element.ele_crystal(ele)} BONUS** ({rate}% chance)\nUp to **__{gold}__ Painom 🪙**",
+                    value=f"Guarantee **__{2 * (dif_rate ** 2)}__ {crystals} {self.element.ele_crystal(ele)}**\nUp to **__{amount}__ {crystals} {self.element.ele_crystal(ele)} BONUS** ({rate}% chance)\nUp to **__{gold}__ Painom 🪙**",
                     inline=False,
                 )
                 embed.set_image(url=image)
                 embed.set_footer(text=f"Raid ID: {id}")
                 embed.set_thumbnail(
-                    url="https://cdn.discordapp.com/attachments/1128122842924462160/1145519015343689879/Screenshot_from_2023-08-27_20-42-08.png"
+                    url="https://media.discordapp.net/attachments/782775683943235584/1146477134794207232/mYQbeMtC5MqXswqX-1Boe.png"
                 )
                 await ctx.send(embed=embed)
 
@@ -656,7 +658,7 @@ class RaidCog(commands.Cog):
                         embed.add_field(name=x, value=stuff[x], inline=False)
                     embed.set_footer(text=f"Page {page} of {len(composite_raids)}")
                     embed.set_thumbnail(
-                        url="https://cdn.discordapp.com/attachments/1128122842924462160/1145519015343689879/Screenshot_from_2023-08-27_20-42-08.png"
+                        url="https://media.discordapp.net/attachments/782775683943235584/1146477134794207232/mYQbeMtC5MqXswqX-1Boe.png"
                     )
                     pages.append(embed)
 
@@ -1558,7 +1560,7 @@ class RaidCog(commands.Cog):
 
                             statement = (
                                 statement
-                                + f"\n**{p1}** deals __{int(atk *1.25 * critdmg)} DMG__ to **{p2}**. **CRITICAL HIT**"
+                                + f"\n**{p1}** deals __{int(atk * 1.25 * critdmg)} DMG__ to **{p2}**. **CRITICAL HIT**"
                             )
                         else:
                             if player2["shield"] >= player1["atk"]:
@@ -1809,7 +1811,7 @@ class RaidCog(commands.Cog):
 
                                 statement = (
                                     statement
-                                    + f"\n**{p2}** deals __{int(atk *1.25 * critdmg)} DMG__ to **{p1}**. **CRITICAL HIT**"
+                                    + f"\n**{p2}** deals __{int(atk * 1.25 * critdmg)} DMG__ to **{p1}**. **CRITICAL HIT**"
                                 )
                             else:
                                 if player1["shield"] >= player2["atk"]:
@@ -2087,8 +2089,8 @@ class RaidCog(commands.Cog):
                             index = query4["squad"].index(x)
                             dmg = query4["dmg"][index]
                             gold = int((4 * level) * (dmg / max_hp))
-                            if gold > 10*level:
-                                gold = 10* level
+                            if gold > 10 * level:
+                                gold = 10 * level
 
                             if dmg < max_hp * 0.05:
                                 result = random.choice(quarter)
@@ -2134,7 +2136,7 @@ class RaidCog(commands.Cog):
                                         "raid": 0,
                                         "completed_raids": query5["completed_raids"]
                                         + 1,
-                                        "painom": query5["painom"] + gold
+                                        "painom": query5["painom"] + gold,
                                     }
                                 },
                             )

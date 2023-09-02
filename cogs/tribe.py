@@ -20,7 +20,7 @@ class TribeCog(commands.Cog):
 
         self.client = MongoClient("mongodb://localhost:27017")
         self.playerdb = self.client.paikitty.player
-        self.tribedb = self.client.paikitty.tribe
+        self.tribedb = self.client.paiglobal.tribe
         self.coma = Comma()
         self.upgrades = ["tribe", "painom", "crystal", "atk", "hp", "def", "speed"]
 

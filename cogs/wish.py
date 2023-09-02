@@ -14,9 +14,9 @@ class WishCog(commands.Cog):
         self.bagdb = self.client.paikitty.bag
         self.storagedb = self.client.paikitty.storage
         self.characterdb = self.client.paikitty.character
-        self.chardb = self.client.paikitty.characters
-        self.weapondb = self.client.paikitty.weapons
-        self.wishdb = self.client.paikitty.wish
+        self.chardb = self.client.painfo.characters
+        self.weapondb = self.client.painfo.weapons
+        self.wishdb = self.client.painfo.wish
 
     @commands.hybrid_command(name="wish", with_app_command=True)
     @commands.cooldown(1, 2, commands.BucketType.user)
@@ -71,7 +71,17 @@ class WishCog(commands.Cog):
                 cquery = self.chardb.find_one({"character": item})
 
                 if bool(cquery):
-                    character_insert = {"uid": user, "character": item}
+                    check = False
+                    while check == False:
+                        cid = random.randint(0, 999999999)
+                        checker = self.characterdb.find_one({"id": cid})
+                        checker2 = self.storagedb.find_one({"id": cid})
+                        if bool(checker) or bool(checker2):
+                            pass
+                        else:
+                            check = True
+
+                    character_insert = {"uid": user, "id": cid, "character": item}
 
                     self.storagedb.insert_one(character_insert)
 
@@ -190,7 +200,16 @@ class WishCog(commands.Cog):
                 cquery = self.chardb.find_one({"character": item})
 
                 if bool(cquery):
-                    character_insert = {"uid": user, "character": item}
+                    check = False
+                    while check == False:
+                        cid = random.randint(0, 999999999)
+                        checker = self.characterdb.find_one({"id": cid})
+                        checker2 = self.storagedb.find_one({"id": cid})
+                        if bool(checker) or bool(checker2):
+                            pass
+                        else:
+                            check = True
+                    character_insert = {"uid": user, "id": cid, "character": item}
 
                     self.storagedb.insert_one(character_insert)
 

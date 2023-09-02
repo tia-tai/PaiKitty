@@ -1,11 +1,11 @@
 import discord
 from discord.ext import commands
 from pymongo import MongoClient
+
+from easy.autofill import AutoFill
 from easy.element import Element
 from easy.filter import Filter
-from easy.interaction import Dex_Buttons
-from easy.autofill import AutoFill
-from easy.interaction import Delete_Buttons
+from easy.interaction import Dex_Buttons, Delete_Buttons
 
 
 class CinfoCog(commands.Cog):
@@ -13,8 +13,8 @@ class CinfoCog(commands.Cog):
         self.bot = bot
 
         self.client = MongoClient("mongodb://localhost:27017")
-        self.chardb = self.client.paikitty.characters
-        self.abildb = self.client.paikitty.ability
+        self.chardb = self.client.painfo.characters
+        self.abildb = self.client.painfo.abilities
         self.convert = Element()
 
     @commands.hybrid_command(name="dex", with_app_command=True)
@@ -68,7 +68,7 @@ class CinfoCog(commands.Cog):
                 embed.add_field(name=stuffs[x], value=stuff[stuffs[x]], inline=False)
             embed.set_footer(text=f"Page {page} of {len(composite_characters)}")
             embed.set_thumbnail(
-                url="https://cdn.discordapp.com/attachments/1128122842924462160/1145519015343689879/Screenshot_from_2023-08-27_20-42-08.png"
+                url="https://media.discordapp.net/attachments/782775683943235584/1146477134794207232/mYQbeMtC5MqXswqX-1Boe.png"
             )
             pages.append(embed)
 
@@ -126,7 +126,7 @@ class CinfoCog(commands.Cog):
                 )
                 embed.set_image(url=image)
                 embed.set_thumbnail(
-                    url="https://cdn.discordapp.com/attachments/1128122842924462160/1145519015343689879/Screenshot_from_2023-08-27_20-42-08.png"
+                    url="https://media.discordapp.net/attachments/782775683943235584/1146477134794207232/mYQbeMtC5MqXswqX-1Boe.png"
                 )
 
                 dex_buttons = Delete_Buttons()

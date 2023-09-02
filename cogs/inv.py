@@ -1,14 +1,13 @@
 import discord
 from discord.ext import commands
 from pymongo import MongoClient
-from easy.interaction import Dex_Buttons
-from easy.autofill import AutoFill
-from easy.filter import Filter
-from easy.misc import Misc
-from easy.element import Element
-from easy.sort import Sort
-from easy.interaction import TwoPage_Buttons
+
 from easy.artgenerate import Artgenerate
+from easy.element import Element
+from easy.filter import Filter
+from easy.interaction import Dex_Buttons, TwoPage_Buttons, Activate_Button
+from easy.misc import Misc
+from easy.sort import Sort
 
 
 class InvCog(commands.Cog):
@@ -17,15 +16,159 @@ class InvCog(commands.Cog):
 
         self.client = MongoClient("mongodb://localhost:27017")
         self.playerdb = self.client.paikitty.player
-        self.chardb = self.client.paikitty.characters
+        self.chardb = self.client.painfo.characters
         self.characterdb = self.client.paikitty.character
-        self.weapondb = self.client.paikitty.weapons
+        self.weapondb = self.client.painfo.weapons
         self.artifactdb = self.client.paikitty.artifact
-        self.tribedb = self.client.paikitty.tribe
+        self.tribedb = self.client.paiglobal.tribe
+        self.storagedb = self.client.paikitty.storage
         self.misc = Misc()
         self.element = Element()
         self.mess = Sort()
         self.artgen = Artgenerate()
+
+    @commands.hybrid_command(name="storage", with_add_command=True)
+    async def storage(self, ctx, *, filter: str = "None"):
+        user = ctx.author.id
+        query = self.playerdb.find_one({"uid": user})
+
+        if not bool(query):
+            embed = discord.Embed(
+                title="Greetings Traveler!",
+                color=discord.Color.gold(),
+                description="It seems that you are new to the PaiVerse. Use `/start` to begin your adventure",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
+        else:
+            fil_ele, fil_ability, fil_wtype = Filter().cfilter(filter)
+
+            stardust = []
+            ids = []
+            for x in self.storagedb.find({"uid": user}):
+                x = x["character"]
+                y = x["id"]
+                stardust.append(x)
+                ids.append(y)
+
+            composite_stardust = [
+                stardust[x : x + 10] for x in range(0, len(stardust), 10)
+            ]
+            pages = []
+            page = 0
+            id = 0
+            stuff = {}
+
+            for elements in composite_stardust:
+                for element in elements:
+                    id += 1
+                    cquery = self.chardb.find_one({"character": element})
+                    ele = cquery["element"]
+                    if (
+                        cquery["element"] in fil_ele
+                        and cquery["ability"] in fil_ability
+                    ):
+                        if cquery["type"] in fil_wtype:
+                            title = f"ID: {id} | {element} {self.element.ele_emo(ele)}"
+                            stuff.update({title: f"Global ID: {ids[id-1]}"})
+
+            stuffs = list(stuff.keys())
+            composite_embed = [stuffs[x : x + 10] for x in range(0, len(stuffs), 10)]
+
+            for items in composite_embed:
+                page += 1
+                embed = discord.Embed(
+                    title=f"{ctx.author.display_name}'s Storage",
+                    colour=discord.Colour.gold(),
+                    description="Your Stardusts are shown below:",
+                )
+                embed.set_author(
+                    name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                )
+                for x in items:
+                    embed.add_field(name=x, value=stuff[x], inline=False)
+                embed.set_footer(text=f"Page {page} of {len(composite_embed)}")
+                embed.set_thumbnail(
+                    url="https://media.discordapp.net/attachments/782775683943235584/1146477134794207232/mYQbeMtC5MqXswqX-1Boe.png"
+                )
+                pages.append(embed)
+
+            dex_buttons = Dex_Buttons()
+            dex_buttons.data = pages
+            dex_buttons.author = ctx.author
+            await dex_buttons.send(ctx)
+
+    @commands.hybrid_command(name="activate", with_app_command=True)
+    async def activate(self, ctx, stardust: int = 0):
+        user = ctx.author.id
+        query = self.playerdb.find_one({"uid": user})
+
+        if not bool(query):
+            embed = discord.Embed(
+                title="Greetings Traveler!",
+                color=discord.Color.gold(),
+                description="It seems that you are new to the PaiVerse. Use `/start` to begin your adventure",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
+        elif not bool(stardust):
+            embed = discord.Embed(
+                title="Usage Example",
+                color=discord.Color.gold(),
+                description="**Example:** `/activate {stardust ID}`",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
+        else:
+            count = self.storagedb.count_documents({"uid": user})
+            if stardust > count:
+                embed = discord.Embed(
+                    title="⚠️Command Failed⚠️",
+                    color=discord.Color.red(),
+                    description="Invalid stardust ID. Check your storage to make sure that the ID you entered exists",
+                )
+                embed.set_author(
+                    name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                )
+                await ctx.send(embed=embed)
+            else:
+                full = self.storagedb.find({"uid": user})
+                character = full[stardust - 1]["character"]
+                query2 = self.characterdb.find_one(
+                    {"uid": user, "character": character}
+                )
+                procede = False
+
+                if not bool(query2):
+                    procede = True
+                elif query2["cons"] < 6:
+                    procede = True
+                else:
+                    embed = discord.Embed(
+                        title="⚠️Command Failed⚠️",
+                        color=discord.Color.red(),
+                        description=f"{character} is at max constellation",
+                    )
+                    embed.set_author(
+                        name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                    )
+                    await ctx.send(embed=embed)
+
+                if procede:
+                    cquery = self.chardb.find_one({"character": character})
+                    activation = Activate_Button()
+                    activation.ctx = ctx
+                    activation.character = character
+                    activation.id = full[stardust - 1]["_id"]
+                    activation.cid = full[stardust - 1]["id"]
+                    activation.image = cquery["image"]
+                    await activation.send(ctx)
 
     @commands.hybrid_group(
         name="inventory",
@@ -75,19 +218,13 @@ class InvCog(commands.Cog):
                     )
                     evo = query2["evo"]
                     cons = query2["cons"]
-                    exp = query2["exp"]
                     level = query2["level"]
                     weapon = query2["weapon"]
-                    if exp == 300000:
-                        xp = 5970
-                        xp_needed = 5970
-                    else:
-                        xp = exp - (level**2 * 30)
-                        xp_needed = ((level + 1) ** 2 * 30) - (level**2 * 30)
                     ele = cquery["element"]
+                    cid = query2["id"]
 
                     title = f"ID: {id} | __{self.misc.promo_rank(evo)}__ {element} {self.element.ele_emo(ele)}"
-                    des = f"C{cons} | {weapon} | Level {level} | {xp} / {xp_needed} EXP"
+                    des = f"C{cons} | {weapon} | Level {level} | Global ID: {cid}"
 
                     stuff.update({title: des})
 
@@ -108,7 +245,7 @@ class InvCog(commands.Cog):
                     embed.add_field(name=x, value=stuff[x], inline=False)
                 embed.set_footer(text=f"Page {page} of {len(composite_embed)}")
                 embed.set_thumbnail(
-                    url="https://cdn.discordapp.com/attachments/1128122842924462160/1145519015343689879/Screenshot_from_2023-08-27_20-42-08.png"
+                    url="https://media.discordapp.net/attachments/782775683943235584/1146477134794207232/mYQbeMtC5MqXswqX-1Boe.png"
                 )
                 pages.append(embed)
 
@@ -381,7 +518,7 @@ class InvCog(commands.Cog):
                     embed.set_image(url=image)
                     embed.set_footer(text=f"Character ID: {id}")
                     embed.set_thumbnail(
-                        url="https://cdn.discordapp.com/attachments/1128122842924462160/1145519015343689879/Screenshot_from_2023-08-27_20-42-08.png"
+                        url="https://media.discordapp.net/attachments/782775683943235584/1146477134794207232/mYQbeMtC5MqXswqX-1Boe.png"
                     )
 
                     stuff = {}

@@ -1,13 +1,15 @@
+import asyncio
+import random
+from math import sqrt
+
 import discord
 from discord.ext import commands
 from pymongo import MongoClient
+
+from easy.battle import Battle
+from easy.element import Element
 from easy.interaction import TwoPage_Buttons
 from easy.misc import Misc
-from easy.element import Element
-from easy.battle import Battle
-from math import sqrt
-import random
-import asyncio
 
 
 class RegionCog(commands.Cog):
@@ -16,14 +18,14 @@ class RegionCog(commands.Cog):
 
         self.client = MongoClient("mongodb://localhost:27017")
         self.playerdb = self.client.paikitty.player
-        self.chardb = self.client.paikitty.characters
+        self.chardb = self.client.painfo.characters
         self.characterdb = self.client.paikitty.character
-        self.weapondb = self.client.paikitty.weapons
+        self.weapondb = self.client.painfo.weapons
         self.artifactdb = self.client.paikitty.artifact
-        self.regdb = self.client.paikitty.region
-        self.mobdb = self.client.paikitty.mob
-        self.abildb = self.client.paikitty.ability
-        self.tribedb = self.client.paikitty.tribe
+        self.regdb = self.client.painfo.region
+        self.mobdb = self.client.painfo.mob
+        self.abildb = self.client.painfo.abilities
+        self.tribedb = self.client.paiglobal.tribe
         self.misc = Misc()
         self.element = Element()
         self.bat = Battle()
@@ -58,7 +60,7 @@ class RegionCog(commands.Cog):
                 name=ctx.author.display_name, icon_url=ctx.author.display_avatar
             )
             embed.set_thumbnail(
-                url="https://cdn.discordapp.com/attachments/1128122842924462160/1145519015343689879/Screenshot_from_2023-08-27_20-42-08.png"
+                url="https://media.discordapp.net/attachments/782775683943235584/1146477134794207232/mYQbeMtC5MqXswqX-1Boe.png"
             )
             await ctx.send(embed=embed)
         else:
@@ -204,10 +206,26 @@ class RegionCog(commands.Cog):
 
                 query3 = self.mobdb.find_one({"mob": boss})
 
-                hp = query3["hp"] + (query3["hp"] * 0.1 * level) + (query3["hp"] * 0.1 * 150 * (evo - 1))
-                atk = query3["atk"] + (query3["atk"] * 0.1 * level) + (query3["atk"] * 0.1 * 150 * (evo - 1))
-                defe = query3["def"] + (query3["def"] * 0.1 * level) + (query3["def"] * 0.1 * 150 * (evo - 1))
-                speed = query3["spe"] + (query3["spe"] * 0.1 * level) + (query3["spe"] * 0.1 * 150 * (evo - 1))
+                hp = (
+                    query3["hp"]
+                    + (query3["hp"] * 0.1 * level)
+                    + (query3["hp"] * 0.1 * 150 * (evo - 1))
+                )
+                atk = (
+                    query3["atk"]
+                    + (query3["atk"] * 0.1 * level)
+                    + (query3["atk"] * 0.1 * 150 * (evo - 1))
+                )
+                defe = (
+                    query3["def"]
+                    + (query3["def"] * 0.1 * level)
+                    + (query3["def"] * 0.1 * 150 * (evo - 1))
+                )
+                speed = (
+                    query3["spe"]
+                    + (query3["spe"] * 0.1 * level)
+                    + (query3["spe"] * 0.1 * 150 * (evo - 1))
+                )
                 ability = query3["ability"]
 
                 ability_des = self.misc.abil_describe(con, ability)
@@ -337,7 +355,7 @@ class RegionCog(commands.Cog):
                         name=ctx.author.display_name, icon_url=ctx.author.display_avatar
                     )
                     embed.set_thumbnail(
-                        url="https://cdn.discordapp.com/attachments/1128122842924462160/1145519015343689879/Screenshot_from_2023-08-27_20-42-08.png"
+                        url="https://media.discordapp.net/attachments/782775683943235584/1146477134794207232/mYQbeMtC5MqXswqX-1Boe.png"
                     )
                     await ctx.send(embed=embed)
 
@@ -382,7 +400,11 @@ class RegionCog(commands.Cog):
                 boss_element = mob["ele"]
                 boss_img = mob["image"]
 
-                boss_speed = mob["spe"] + (mob["spe"] * 0.1 * boss_level) + (mob["spe"] * 0.1 * 150 * (boss_evo-1))
+                boss_speed = (
+                    mob["spe"]
+                    + (mob["spe"] * 0.1 * boss_level)
+                    + (mob["spe"] * 0.1 * 150 * (boss_evo - 1))
+                )
 
                 # Atk multiplier for elemental weakness
                 multiplier, boss_multiplier = self.element.ele_multiplier(
@@ -489,11 +511,29 @@ class RegionCog(commands.Cog):
                     }
 
                     p2 = boss
-                    p2_oghp = int((mob["hp"] + (mob["hp"] * 0.1 * boss_level) + (mob["hp"] * 0.1 * 150 * (boss_evo-1))) * 10)
-                    p2_ogatk = int(mob["atk"] + (mob["atk"] * 0.1 * boss_level) + (mob["atk"] * 0.1 * 150 * (boss_evo-1)))
+                    p2_oghp = int(
+                        (
+                            mob["hp"]
+                            + (mob["hp"] * 0.1 * boss_level)
+                            + (mob["hp"] * 0.1 * 150 * (boss_evo - 1))
+                        )
+                        * 10
+                    )
+                    p2_ogatk = int(
+                        mob["atk"]
+                        + (mob["atk"] * 0.1 * boss_level)
+                        + (mob["atk"] * 0.1 * 150 * (boss_evo - 1))
+                    )
                     p2_multiplier = boss_multiplier
                     p2_atk = int(p2_ogatk * boss_multiplier)
-                    p2_def = int((mob["def"] + (mob["def"] * 0.1 * boss_level) + (mob["def"] * 0.1 * 150 * (boss_evo-1))) / 4)
+                    p2_def = int(
+                        (
+                            mob["def"]
+                            + (mob["def"] * 0.1 * boss_level)
+                            + (mob["def"] * 0.1 * 150 * (boss_evo - 1))
+                        )
+                        / 4
+                    )
                     p2_element = boss_element
                     p2_evade = 0.05
                     p2_crit = 0.05
@@ -601,11 +641,29 @@ class RegionCog(commands.Cog):
                     }
 
                     p1 = boss
-                    p1_oghp = int((mob["hp"] + (mob["hp"] * 0.1 * boss_level) + (mob["hp"] * 0.1 * 150 * (boss_evo-1))) * 10)
-                    p1_ogatk = int(mob["atk"] + (mob["atk"] * 0.1 * boss_level) + (mob["atk"] * 0.1 * 150 * (boss_evo-1)))
+                    p1_oghp = int(
+                        (
+                            mob["hp"]
+                            + (mob["hp"] * 0.1 * boss_level)
+                            + (mob["hp"] * 0.1 * 150 * (boss_evo - 1))
+                        )
+                        * 10
+                    )
+                    p1_ogatk = int(
+                        mob["atk"]
+                        + (mob["atk"] * 0.1 * boss_level)
+                        + (mob["atk"] * 0.1 * 150 * (boss_evo - 1))
+                    )
                     p1_multiplier = boss_multiplier
                     p1_atk = int(p1_ogatk * boss_multiplier)
-                    p1_def = int((mob["def"] + (mob["def"] * 0.1 * boss_level) + (mob["def"] * 0.1 * 150 * (boss_evo-1))) / 4)
+                    p1_def = int(
+                        (
+                            mob["def"]
+                            + (mob["def"] * 0.1 * boss_level)
+                            + (mob["def"] * 0.1 * 150 * (boss_evo - 1))
+                        )
+                        / 4
+                    )
                     p1_element = boss_element
                     p1_evade = 0.05
                     p1_crit = 0.05
@@ -831,7 +889,7 @@ class RegionCog(commands.Cog):
 
                         statement = (
                             statement
-                            + f"\n**{p1}** deals __{int(atk *1.25 * critdmg)} DMG__ to **{p2}**. **CRITICAL HIT**"
+                            + f"\n**{p1}** deals __{int(atk * 1.25 * critdmg)} DMG__ to **{p2}**. **CRITICAL HIT**"
                         )
                     else:
                         if player2["shield"] >= player1["atk"]:
@@ -1060,7 +1118,7 @@ class RegionCog(commands.Cog):
 
                             statement = (
                                 statement
-                                + f"\n**{p2}** deals __{int(atk *1.25 * critdmg)} DMG__ to **{p1}**. **CRITICAL HIT**"
+                                + f"\n**{p2}** deals __{int(atk * 1.25 * critdmg)} DMG__ to **{p1}**. **CRITICAL HIT**"
                             )
                         else:
                             if player1["shield"] >= player2["atk"]:
@@ -1127,7 +1185,7 @@ class RegionCog(commands.Cog):
                                 icon_url=ctx.author.display_avatar,
                             )
                             embed.set_thumbnail(
-                                url="https://cdn.discordapp.com/attachments/1128122842924462160/1145519015343689879/Screenshot_from_2023-08-27_20-42-08.png"
+                                url="https://media.discordapp.net/attachments/782775683943235584/1146477134794207232/mYQbeMtC5MqXswqX-1Boe.png"
                             )
                             await ctx.send(embed=embed)
                             break
@@ -1205,7 +1263,7 @@ class RegionCog(commands.Cog):
                                 icon_url=ctx.author.display_avatar,
                             )
                             embed.set_thumbnail(
-                                url="https://cdn.discordapp.com/attachments/1128122842924462160/1145519015343689879/Screenshot_from_2023-08-27_20-42-08.png"
+                                url="https://media.discordapp.net/attachments/782775683943235584/1146477134794207232/mYQbeMtC5MqXswqX-1Boe.png"
                             )
                             await ctx.send(embed=embed)
 
@@ -1242,7 +1300,7 @@ class RegionCog(commands.Cog):
                             icon_url=ctx.author.display_avatar,
                         )
                         embed.set_thumbnail(
-                            url="https://cdn.discordapp.com/attachments/1128122842924462160/1145519015343689879/Screenshot_from_2023-08-27_20-42-08.png"
+                            url="https://media.discordapp.net/attachments/782775683943235584/1146477134794207232/mYQbeMtC5MqXswqX-1Boe.png"
                         )
                         await ctx.send(embed=embed)
                     else:
@@ -1318,7 +1376,7 @@ class RegionCog(commands.Cog):
                             icon_url=ctx.author.display_avatar,
                         )
                         embed.set_thumbnail(
-                            url="https://cdn.discordapp.com/attachments/1128122842924462160/1145519015343689879/Screenshot_from_2023-08-27_20-42-08.png"
+                            url="https://media.discordapp.net/attachments/782775683943235584/1146477134794207232/mYQbeMtC5MqXswqX-1Boe.png"
                         )
                         await ctx.send(embed=embed)
 

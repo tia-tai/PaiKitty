@@ -8,14 +8,13 @@ class StartCog(commands.Cog):
     def __init__(self, bot):
         self.bot = bot
 
-        # Loading all of database in MongoDB required for the start command
-
         self.client = MongoClient("mongodb://localhost:27017")
         self.playerdb = self.client.paikitty.player
         self.characterdb = self.client.paikitty.character
         self.bagdb = self.client.paikitty.bag
-        self.chardb = self.client.paikitty.characters
+        self.chardb = self.client.painfo.characters
         self.pouchdb = self.client.paikitty.pouch
+        self.storagedb = self.client.paikitty.storage
 
     @commands.hybrid_command(name="start", with_app_command=True)
     @commands.cooldown(1, 2, commands.BucketType.user)
@@ -23,18 +22,23 @@ class StartCog(commands.Cog):
         user = ctx.author.id
         query = self.playerdb.find_one({"uid": user})
 
-        # This happens only if query is false/null
         if not bool(query):
-            # Randomly picking the player's starter character
-            characters = []
-            for character in self.chardb.find():
-                characters.append(character["character"])
-            choice = characters[random.randint(0, len(characters) - 1)]
+            characters = self.chardb.find({})
+            character = self.chardb.count_documents({})
+            choice = characters[random.randint(0, character - 1)]["character"]
 
             cquery = self.chardb.find_one({"character": choice})
-            image = cquery["image"]
+            check = False
 
-            # Formating Player Document for MongoDB
+            while check == False:
+                cid = random.randint(0, 999999999)
+                checker = self.characterdb.find_one({"id": cid})
+                checker2 = self.storagedb.find_one({"id": cid})
+                if bool(checker) or bool(checker2):
+                    pass
+                else:
+                    check = True
+
             player_insert = {
                 "uid": user,
                 "exp": 0,
@@ -63,9 +67,9 @@ class StartCog(commands.Cog):
                 "in_wbbt": False,
             }
 
-            # Formating New Character Document for MongoDB
             character_insert = {
                 "uid": user,
+                "id": cid,
                 "character": choice,
                 "exp": 0,
                 "level": 0,
@@ -75,7 +79,6 @@ class StartCog(commands.Cog):
                 "artifact": ["Empty", "Empty", "Empty", "Empty", "Empty"],
             }
 
-            # Formating Player Crystal Pouch Document for MongoDB
             pouch_insert = {
                 "uid": user,
                 "pyro spirit crystal": {
@@ -130,7 +133,7 @@ class StartCog(commands.Cog):
             embed.set_author(
                 name=ctx.author.display_name, icon_url=ctx.author.display_avatar
             )
-            embed.set_thumbnail(url=image)
+            embed.set_thumbnail(url=cquery["image"])
             await ctx.send(embed=embed)
         else:
             # If the player document is already in MongoDB

@@ -1,9 +1,10 @@
 import discord
 from discord.ext import commands
 from pymongo import MongoClient
-from easy.misc import Misc
-from easy.element import Element
+
 from easy.comma import Comma
+from easy.element import Element
+from easy.misc import Misc
 
 
 class TeamCog(commands.Cog):
@@ -12,11 +13,11 @@ class TeamCog(commands.Cog):
 
         self.client = MongoClient("mongodb://localhost:27017")
         self.playerdb = self.client.paikitty.player
-        self.chardb = self.client.paikitty.characters
+        self.chardb = self.client.painfo.characters
         self.characterdb = self.client.paikitty.character
-        self.weapondb = self.client.paikitty.weapons
+        self.weapondb = self.client.painfo.weapons
         self.artifactdb = self.client.paikitty.artifact
-        self.tribedb = self.client.paikitty.tribe
+        self.tribedb = self.client.paiglobal.tribe
         self.misc = Misc()
         self.element = Element()
         self.coma = Comma()
@@ -61,7 +62,7 @@ class TeamCog(commands.Cog):
                 name=ctx.author.display_name, icon_url=ctx.author.display_avatar
             )
             embed.set_thumbnail(
-                url="https://cdn.discordapp.com/attachments/1128122842924462160/1145519015343689879/Screenshot_from_2023-08-27_20-42-08.png"
+                url="https://media.discordapp.net/attachments/782775683943235584/1146477134794207232/mYQbeMtC5MqXswqX-1Boe.png"
             )
             await ctx.send(embed=embed)
 
@@ -202,13 +203,13 @@ class TeamCog(commands.Cog):
 
             embed.add_field(
                 name="__Total Stat__",
-                value=f"**HP:** {self.coma.comma(hp)}\n**ATK:** {self.coma.comma(atk)}\n**DEF:** {self.coma.comma(defe)}\n**SPE:** {self.coma.comma(spe)}\n\n**TOTAL:** {self.coma.comma(hp+atk+defe+spe)}",
+                value=f"**HP:** {self.coma.comma(hp)}\n**ATK:** {self.coma.comma(atk)}\n**DEF:** {self.coma.comma(defe)}\n**SPE:** {self.coma.comma(spe)}\n\n**TOTAL:** {self.coma.comma(hp + atk + defe + spe)}",
             )
             embed.set_author(
                 name=ctx.author.display_name, icon_url=ctx.author.display_avatar
             )
             embed.set_thumbnail(
-                url="https://cdn.discordapp.com/attachments/1128122842924462160/1145519015343689879/Screenshot_from_2023-08-27_20-42-08.png"
+                url="https://media.discordapp.net/attachments/782775683943235584/1146477134794207232/mYQbeMtC5MqXswqX-1Boe.png"
             )
             await ctx.send(embed=embed)
 
@@ -382,13 +383,13 @@ class TeamCog(commands.Cog):
 
             embed.add_field(
                 name="__Total Stat__",
-                value=f"**HP:** {self.coma.comma(hp)}\n**ATK:** {self.coma.comma(atk)}\n**DEF:** {self.coma.comma(defe)}\n**SPE:** {self.coma.comma(spe)}\n\n**TOTAL:** {self.coma.comma(hp+atk+defe+spe)}",
+                value=f"**HP:** {self.coma.comma(hp)}\n**ATK:** {self.coma.comma(atk)}\n**DEF:** {self.coma.comma(defe)}\n**SPE:** {self.coma.comma(spe)}\n\n**TOTAL:** {self.coma.comma(hp + atk + defe + spe)}",
             )
             embed.set_author(
                 name=ctx.author.display_name, icon_url=ctx.author.display_avatar
             )
             embed.set_thumbnail(
-                url="https://cdn.discordapp.com/attachments/1128122842924462160/1145519015343689879/Screenshot_from_2023-08-27_20-42-08.png"
+                url="https://media.discordapp.net/attachments/782775683943235584/1146477134794207232/mYQbeMtC5MqXswqX-1Boe.png"
             )
             await ctx.send(embed=embed)
 
@@ -541,7 +542,7 @@ class TeamCog(commands.Cog):
                         {"uid": user}, {"$set": {f"team.{name}.{index}": "Empty"}}
                     )
                     self.playerdb.update_one(
-                        {"uid": user}, {"$set": {f"team.{name}.{pos-1}": character}}
+                        {"uid": user}, {"$set": {f"team.{name}.{pos - 1}": character}}
                     )
 
                     await ctx.send(
@@ -549,7 +550,7 @@ class TeamCog(commands.Cog):
                     )
             else:
                 self.playerdb.update_one(
-                    {"uid": user}, {"$set": {f"team.{name}.{pos-1}": character}}
+                    {"uid": user}, {"$set": {f"team.{name}.{pos - 1}": character}}
                 )
                 cquery = self.chardb.find_one({"character": character})
                 image = cquery["image"]
@@ -613,7 +614,7 @@ class TeamCog(commands.Cog):
             await ctx.send(embed=embed)
         else:
             self.playerdb.update_one(
-                {"uid": user}, {"$set": {f"team.{name}.{pos-1}": "Empty"}}
+                {"uid": user}, {"$set": {f"team.{name}.{pos - 1}": "Empty"}}
             )
 
             await ctx.send(

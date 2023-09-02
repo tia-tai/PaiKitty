@@ -1,8 +1,10 @@
+import random
+
 import discord
 from discord.ext import commands
-from easy.comma import Comma
 from pymongo import MongoClient
-import random
+
+from easy.comma import Comma
 
 
 class SimpleEconCog(commands.Cog):
@@ -45,7 +47,7 @@ class SimpleEconCog(commands.Cog):
                 name=ctx.author.display_name, icon_url=ctx.author.display_avatar
             )
             embed.set_thumbnail(
-                url="https://cdn.discordapp.com/attachments/1128122842924462160/1145519015343689879/Screenshot_from_2023-08-27_20-42-08.png"
+                url="https://media.discordapp.net/attachments/782775683943235584/1146477134794207232/mYQbeMtC5MqXswqX-1Boe.png"
             )
             await ctx.send(embed=embed)
 
@@ -213,7 +215,7 @@ class SimpleEconCog(commands.Cog):
                         },
                     )
                     await ctx.send(
-                        f"**Transaction Successful** You bought **{amount} wish** for **{amount*160}** painoms"
+                        f"**Transaction Successful** You bought **{amount} wish** for **{amount * 160}** painoms"
                     )
                 else:
                     embed = discord.Embed(
@@ -237,7 +239,7 @@ class SimpleEconCog(commands.Cog):
                         },
                     )
                     await ctx.send(
-                        f"**Transaction Successful** You bought **{amount} lucky wish** for **{amount*16000}** painoms"
+                        f"**Transaction Successful** You bought **{amount} lucky wish** for **{amount * 16000}** painoms"
                     )
                 else:
                     embed = discord.Embed(

@@ -13,7 +13,7 @@ class BagCog(commands.Cog):
         self.client = MongoClient("mongodb://localhost:27017")
         self.playerdb = self.client.paikitty.player
         self.bagdb = self.client.paikitty.bag
-        self.weapondb = self.client.paikitty.weapons
+        self.weapondb = self.client.painfo.weapons
         self.mess = Sort()
         self.weapon_types = ["sword", "claymore", "catalyst", "polearm", "bow"]
 

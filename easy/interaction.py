@@ -1,5 +1,6 @@
 import discord
 from pymongo import MongoClient
+import random
 
 
 class Dex_Buttons(discord.ui.View):
@@ -197,7 +198,7 @@ class Promote_Button(discord.ui.View):
         self.client = MongoClient("mongodb://localhost:27017")
 
         self.playerdb = self.client.paikitty.player
-        self.chardb = self.client.paikitty.characters
+        self.chardb = self.client.painfo.characters
         self.pouchdb = self.client.paikitty.pouch
         self.characterdb = self.client.paikitty.character
 
@@ -240,7 +241,7 @@ class Promote_Button(discord.ui.View):
             {"$set": {"evo": int(self.evo + 1), "level": 0, "exp": 0}},
         )
         await self.message.edit(
-            content=f"**{self.card}** has been promoted to **__{self.promo_rank(self.evo+1)}__**",
+            content=f"**{self.card}** has been promoted to **__{self.promo_rank(self.evo + 1)}__**",
             embed=None,
             view=None,
         )
@@ -276,7 +277,7 @@ class Create_Button(discord.ui.View):
         self.client = MongoClient("mongodb://localhost:27017")
 
         self.playerdb = self.client.paikitty.player
-        self.tribedb = self.client.paikitty.tribe
+        self.tribedb = self.client.paiglobal.tribe
 
         embed = discord.Embed(
             title="Tribe Creation",
@@ -339,7 +340,7 @@ class Join_Button(discord.ui.View):
         self.client = MongoClient("mongodb://localhost:27017")
 
         self.playerdb = self.client.paikitty.player
-        self.tribedb = self.client.paikitty.tribe
+        self.tribedb = self.client.paiglobal.tribe
 
         embed = discord.Embed(
             title="Tribe Invitation",
@@ -391,7 +392,7 @@ class Leave_Button(discord.ui.View):
         self.client = MongoClient("mongodb://localhost:27017")
 
         self.playerdb = self.client.paikitty.player
-        self.tribedb = self.client.paikitty.tribe
+        self.tribedb = self.client.paiglobal.tribe
 
         embed = discord.Embed(
             title="Leaving?",
@@ -451,7 +452,7 @@ class Kick_Button(discord.ui.View):
         self.client = MongoClient("mongodb://localhost:27017")
 
         self.playerdb = self.client.paikitty.player
-        self.tribedb = self.client.paikitty.tribe
+        self.tribedb = self.client.paiglobal.tribe
 
         embed = discord.Embed(
             title="Kick User?",
@@ -498,7 +499,7 @@ class Tribeup_Button(discord.ui.View):
     async def send(self, ctx):
         self.client = MongoClient("mongodb://localhost:27017")
 
-        self.tribedb = self.client.paikitty.tribe
+        self.tribedb = self.client.paiglobal.tribe
 
         self.upgrades = {
             "level": "Tribe",
@@ -562,7 +563,7 @@ class Transfer_Button(discord.ui.View):
     async def send(self, ctx):
         self.client = MongoClient("mongodb://localhost:27017")
 
-        self.tribedb = self.client.paikitty.tribe
+        self.tribedb = self.client.paiglobal.tribe
 
         embed = discord.Embed(
             title="Transfer Title?",
@@ -593,6 +594,80 @@ class Transfer_Button(discord.ui.View):
 
     @discord.ui.button(label="Cancel", style=discord.ButtonStyle.secondary)
     async def decline_button(
+        self, interaction: discord.Interaction, button: discord.ui.Button
+    ):
+        await interaction.response.defer()
+        await self.message.delete()
+
+
+class Activate_Button(discord.ui.View):
+    # Used this to confirm the activation of a stardust
+
+    async def send(self, ctx):
+        self.client = MongoClient("mongodb://localhost:27017")
+
+        self.playerdb = self.client.paikitty.player
+        self.storagedb = self.client.paikitty.storage
+        self.chardb = self.client.painfo.characters
+        self.characterdb = self.client.paikitty.character
+
+        embed = discord.Embed(
+            title="Activation",
+            color=discord.Color.gold(),
+            description=f"Are you sure you want to activate the **{self.character}** Stardust?",
+        )
+        embed.set_author(
+            name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+        )
+        embed.set_thumbnail(url=self.image)
+        self.message = await ctx.send(embed=embed, view=self)
+
+    async def interaction_check(self, interaction: discord.Interaction):
+        return interaction.user.id == self.ctx.author.id
+
+    @discord.ui.button(label="Activate", style=discord.ButtonStyle.secondary)
+    async def activate_button(
+        self, interaction: discord.Interaction, button: discord.ui.Button
+    ):
+        await interaction.response.defer()
+        query = self.playerdb.find_one({"uid": self.ctx.author.id})
+        if self.character not in query["characters"]:
+            self.playerdb.update_one(
+                {"uid": self.ctx.author.id},
+                {"$push": {"characters": self.character}},
+            )
+
+            character_insert = {
+                "uid": self.ctx.author.id,
+                "id": self.cid,
+                "character": self.character,
+                "exp": 0,
+                "level": 0,
+                "cons": 0,
+                "weapon": "No Weapon",
+                "evo": 1,
+                "artifact": ["Empty", "Empty", "Empty", "Empty", "Empty"],
+            }
+            self.characterdb.insert_one(character_insert)
+        else:
+            query2 = self.characterdb.find_one(
+                {"uid": self.ctx.author.id, "character": self.character}
+            )
+            self.characterdb.update_one(
+                {"uid": self.ctx.author.id, "character": self.character},
+                {"$set": {"cons": query2["cons"] + 1}},
+            )
+
+        self.storagedb.delete_one({"_id": self.id})
+
+        await self.message.edit(
+            content=f"**{self.character}** Stardust has been successfully activated",
+            embed=None,
+            view=None,
+        )
+
+    @discord.ui.button(label="Cancel", style=discord.ButtonStyle.danger)
+    async def cancel_button(
         self, interaction: discord.Interaction, button: discord.ui.Button
     ):
         await interaction.response.defer()

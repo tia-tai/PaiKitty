@@ -24,16 +24,16 @@ class DomainCog(commands.Cog):
 
         self.client = MongoClient("mongodb://localhost:27017")
         self.playerdb = self.client.paikitty.player
-        self.chardb = self.client.paikitty.characters
+        self.chardb = self.client.painfo.characters
         self.characterdb = self.client.paikitty.character
-        self.weapondb = self.client.paikitty.weapons
+        self.weapondb = self.client.painfo.weapons
         self.artifactdb = self.client.paikitty.artifact
-        self.abildb = self.client.paikitty.ability
-        self.domaindb = self.client.paikitty.domain
-        self.dbossdb = self.client.paikitty.domboss
-        self.artdb = self.client.paikitty.artifacts
+        self.abildb = self.client.painfo.abilities
+        self.domaindb = self.client.paiglobal.domain
+        self.dbossdb = self.client.painfo.domboss
+        self.artdb = self.client.painfo.artifacts
         self.timg = self.client.paikitty.teamimg
-        self.tribedb = self.client.paikitty.tribe
+        self.tribedb = self.client.paiglobal.tribe
         self.loot = ["flower", "feather", "hourglass", "goblet", "circlet"]
         self.stat = ["crit rate", "crit dmg", "atk", "def", "hp" "element"]
         self.misc = Misc()
@@ -1316,7 +1316,7 @@ class DomainCog(commands.Cog):
                             reward += f"{prize}\n"
                         else:
                             reward = ""
-                        
+
                         reward += f"__{gold}__ Painom"
 
                         embed = discord.Embed(

@@ -10,8 +10,8 @@ class ProfileCog(commands.Cog):
 
         self.client = MongoClient("mongodb://localhost:27017")
         self.playerdb = self.client.paikitty.player
-        self.chardb = self.client.paikitty.characters
-        self.regdb = self.client.paikitty.region
+        self.chardb = self.client.painfo.characters
+        self.regdb = self.client.painfo.region
 
     @commands.hybrid_command(name="profile", with_app_command=True, aliases=["p"])
     @commands.cooldown(1, 2, commands.BucketType.user)

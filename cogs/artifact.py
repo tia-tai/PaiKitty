@@ -16,7 +16,7 @@ class ArtifactCog(commands.Cog):
         self.client = MongoClient("mongodb://localhost:27017")
         self.playerdb = self.client.paikitty.player
         self.characterdb = self.client.paikitty.character
-        self.artdb = self.client.paikitty.artifacts
+        self.artdb = self.client.painfo.artifacts
         self.artifactdb = self.client.paikitty.artifact
 
         self.elem = Element()

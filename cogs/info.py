@@ -1,8 +1,8 @@
 import discord
 from discord.ext import commands
 from pymongo import MongoClient
-from easy.interaction import TwoPage_Buttons
-from easy.interaction import Delete_Buttons
+
+from easy.interaction import TwoPage_Buttons, Delete_Buttons
 
 
 class InfoCog(commands.Cog):
@@ -10,7 +10,7 @@ class InfoCog(commands.Cog):
         self.bot = bot
 
         self.client = MongoClient("mongodb://localhost:27017")
-        self.abildb = self.client.paikitty.ability
+        self.abildb = self.client.painfo.abilities
 
     @commands.hybrid_command(name="element", with_app_command=True, aliases=["ele"])
     @commands.cooldown(1, 2, commands.BucketType.user)
@@ -43,7 +43,7 @@ class InfoCog(commands.Cog):
         embed.add_field(name=f"Photo ☀️-", value=photo)
         embed.add_field(name=f"Shado 👻-", value=shado)
         embed.set_thumbnail(
-            url="https://cdn.discordapp.com/attachments/1128122842924462160/1145519015343689879/Screenshot_from_2023-08-27_20-42-08.png"
+            url="https://media.discordapp.net/attachments/782775683943235584/1146477134794207232/mYQbeMtC5MqXswqX-1Boe.png"
         )
         dex_buttons = Delete_Buttons()
         dex_buttons.data = embed
@@ -57,7 +57,7 @@ class InfoCog(commands.Cog):
         ability = []
         for x in abilities:
             ability.append(x["ability"])
-        composite_abilities = [ability[x : x + 10] for x in range(0, len(ability), 10)]
+        composite_abilities = [ability[x: x + 10] for x in range(0, len(ability), 10)]
         pages = []
         page = 0
 
@@ -84,7 +84,7 @@ class InfoCog(commands.Cog):
                 embed.add_field(name=stuffs[x], value=stuff[stuffs[x]], inline=False)
             embed.set_footer(text=f"Page {page} of {len(composite_abilities)}")
             embed.set_thumbnail(
-                url="https://cdn.discordapp.com/attachments/1128122842924462160/1145519015343689879/Screenshot_from_2023-08-27_20-42-08.png"
+                url="https://media.discordapp.net/attachments/782775683943235584/1146477134794207232/mYQbeMtC5MqXswqX-1Boe.png"
             )
             pages.append(embed)
 

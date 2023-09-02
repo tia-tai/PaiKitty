@@ -1,48 +1,33 @@
 import os
-from typing import Any, Coroutine, List, Optional, Union
+import time
 import discord
-from discord import app_commands
-from discord.activity import BaseActivity
-from discord.enums import Status
 from discord.ext import commands
-from discord.ext.commands import errors
-from discord.ext.commands.context import Context
 from discord.message import Message
 from dotenv import load_dotenv
-from colorama import Fore
-from colorama import init
-import time
-from easy.comma import Comma
 from pymongo import MongoClient
+from colorama import Fore, init
 
-# Automatically reset text color back to normal
 init(autoreset=True)
-
-# Load .env file
 load_dotenv()
-
-intents = discord.Intents.all()
 
 
 class PaiKitty(commands.Bot):
     async def get_prefix(self, message: Message):
         try:
-            client = MongoClient("mongodb://localhost:27017")
-            prefixdb = client.paikitty.prefix
-            query = prefixdb.find_one({"guild": message.guild.id})
-            if bool(query):
-                return query["prefix"]
+            query = self.prefixdb.find_one({"guild": message.guild.id})
+            return query["prefix"]
+        except AttributeError:
             return "7"
-        except Exception:
+        except TypeError:
             return "7"
 
     def __init__(self):
-        # Setting up prefix
-        super().__init__(command_prefix=self.get_prefix, intents=intents)
         self.client = MongoClient("mongodb://localhost:27017")
+        self.prefixdb = self.client.paikitty.prefix
+
+        super().__init__(command_prefix=self.get_prefix, intents=discord.Intents.all())
 
     async def setup_hook(self):
-        # Search cogs folder for .py files
         for filename in os.listdir("./cogs"):
             if filename.endswith(".py"):
                 try:
@@ -52,13 +37,9 @@ class PaiKitty(commands.Bot):
                     print(f"Loading {filename}:" + Fore.RED + " FAILURE")
                     print(f"ERROR: {e}")
 
-        # Command Handler
         await self.tree.sync()
         print("Command SYNC Status:" + Fore.BLUE + " COMPLETED")
-
-    async def on_ready(self):
         print(f"{self.user} Status:" + Fore.BLUE + " ONLINE")
-        print(f"Guild Count:" + Fore.BLUE + f" {len(self.guilds)} Guilds")
 
     async def on_command_error(self, ctx: commands.Context, error):
         # Ignore command not found errors and command cool down
@@ -90,12 +71,13 @@ class PaiKitty(commands.Bot):
         if message.author.bot:
             pass
         elif self.user.mentioned_in(message):
-            prefixdb = self.client.paikitty.prefix
-            prefix = prefixdb.find_one({"guild": message.guild.id})
-            if not bool(prefix):
-                prefix = "7"
-            else:
+            try:
+                prefix = self.prefixdb.find_one({"guild": message.guild.id})
                 prefix = prefix["prefix"]
+            except TypeError:
+                prefix = "7"
+            except AttributeError:
+                prefix = "7"
             embed = discord.Embed(
                 title="PaiKitty Supports Slash Commands!",
                 color=discord.Color.gold(),
@@ -106,10 +88,8 @@ class PaiKitty(commands.Bot):
             await self.process_commands(message)
 
     async def on_guild_remove(self, guild):
-        prefixdb = self.client.paikitty.prefix
-        prefixdb.delete_one({"guild": guild.id})
+        self.prefixdb.delete_one({"guild": guild.id})
 
 
-# BBC for you BBY
 bot = PaiKitty()
 bot.run(os.getenv("TOKEN"))

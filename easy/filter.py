@@ -5,7 +5,7 @@ class Filter:
     def __init__(self):
         # Establish all filter categories
         self.client = MongoClient("mongodb://localhost:27017")
-        self.chardb = self.client.paikitty.characters
+        self.chardb = self.client.painfo.characters
         self.elements = [
             "pyro",
             "cryo",
