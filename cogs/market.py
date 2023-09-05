@@ -4,7 +4,7 @@ from pymongo import MongoClient
 
 from easy.element import Element
 from easy.filter import Filter
-from easy.interaction import Dex_Buttons, Sell_Button, Buy_Button
+from easy.interaction import Dex_Buttons, Sell_Button, Buy_Button, TwoPage_Buttons
 from easy.misc import Misc
 from easy.comma import Comma
 
@@ -79,7 +79,7 @@ class MarketCog(commands.Cog):
             for items in composite_embed:
                 page += 1
                 embed = discord.Embed(
-                    title=f"{ctx.author.display_name}'s Inventory",
+                    title="Global Market",
                     colour=discord.Colour.gold(),
                     description="Your characters are shown below:",
                 )
@@ -221,6 +221,83 @@ class MarketCog(commands.Cog):
                 buy.seller = await self.bot.fetch_user(query2["uid"])
                 buy.image = cquery["image"]
                 await buy.send(ctx)
+
+    @market.command(name="list", with_app_command=True)
+    async def list(self, ctx, *, filter: str = "None"):
+        user = ctx.author.id
+        query = self.playerdb.find_one({"uid": user})
+
+        if not bool(query):
+            embed = discord.Embed(
+                title="Greetings Traveler!",
+                color=discord.Color.gold(),
+                description="It seems that you are new to the PaiVerse. Use `/start` to begin your adventure",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
+        else:
+            fil_ele, fil_ability, fil_wtype, fil_character = Filter().market_filter(
+                filter
+            )
+
+            stocks = []
+            market = self.marketdb.find({"uid": user})
+            for x in market:
+                if x["character"] in fil_character:
+                    cquery = self.chardb.find_one({"character": x["character"]})
+                    if (
+                        cquery["element"] in fil_ele
+                        and cquery["ability"] in fil_ability
+                    ):
+                        if cquery["type"] in fil_wtype:
+                            stocks.append(x["id"])
+
+            composite_stardust = [stocks[x : x + 10] for x in range(0, len(stocks), 10)]
+
+            pages = []
+            page = 0
+            stuff = {}
+
+            for elements in composite_stardust:
+                for element in elements:
+                    query2 = self.marketdb.find_one({"id": element})
+                    character = query2["character"]
+                    cquery = self.chardb.find_one({"character": character})
+                    ele = cquery["element"]
+                    price = query2["price"]
+
+                    title = f"{character} {self.element.ele_emo(ele)} | __{self.coma.comma(price)}__ Painom"
+                    des = f"ID: __{element}__"
+
+                    stuff.update({title: des})
+
+            stuffs = list(stuff.keys())
+            composite_embed = [stuffs[x : x + 10] for x in range(0, len(stuffs), 10)]
+
+            for items in composite_embed:
+                page += 1
+                embed = discord.Embed(
+                    title=f"{ctx.author.display_name}'s Market Listing",
+                    colour=discord.Colour.gold(),
+                    description="The stardust you are selling on the global market are shown below:",
+                )
+                embed.set_author(
+                    name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                )
+                for x in items:
+                    embed.add_field(name=x, value=stuff[x], inline=False)
+                embed.set_footer(text=f"Page {page} of {len(composite_embed)}")
+                embed.set_thumbnail(
+                    url="https://media.discordapp.net/attachments/782775683943235584/1146477134794207232/mYQbeMtC5MqXswqX-1Boe.png"
+                )
+                pages.append(embed)
+
+            dex_buttons = TwoPage_Buttons()
+            dex_buttons.data = pages
+            dex_buttons.author = ctx.author
+            await dex_buttons.send(ctx)
 
 
 async def setup(bot):
