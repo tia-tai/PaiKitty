@@ -723,3 +723,68 @@ class Sell_Button(discord.ui.View):
     ):
         await interaction.response.defer()
         await self.message.delete()
+
+
+class Buy_Button(discord.ui.View):
+    # Used this to confirm the creation of a tribe
+
+    async def send(self, ctx):
+        self.client = MongoClient("mongodb://localhost:27017")
+
+        self.marketdb = self.client.paiglobal.market
+        self.storagedb = self.client.paiglobal.storage
+        self.playerdb = self.client.paikitty.player
+
+        embed = discord.Embed(
+            title="Market Buy",
+            color=discord.Color.gold(),
+            description=f"Are you sure you want to buy **{self.name}** Stardust for __{self.price}__ Painoms?",
+        )
+        embed.set_author(
+            name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+        )
+        embed.set_thumbnail(url=self.image)
+        self.message = await ctx.send(embed=embed, view=self)
+
+    async def interaction_check(self, interaction: discord.Interaction):
+        return interaction.user.id == self.ctx.author.id
+
+    @discord.ui.button(label="Buy", style=discord.ButtonStyle.secondary)
+    async def buy_button(
+        self, interaction: discord.Interaction, button: discord.ui.Button
+    ):
+        await interaction.response.defer()
+        character_insert = {
+            "uid": self.ctx.author.id,
+            "id": self.id,
+            "character": self.name,
+        }
+
+        self.storagedb.insert_one(character_insert)
+
+        self.marketdb.delete_one({"id": self.id})
+
+        self.playerdb.update_one(
+            {"uid": self.ctx.author.id}, {"$set": {"painom": self.bal - self.price}}
+        )
+
+        self.playerdb.update_one(
+            {"uid": self.seller.id},
+            {"$set": {"painom": self.sellerbal + int(self.price * 0.95)}},
+        )
+
+        await self.message.edit(
+            content=f"You successfully bought **{self.name}** Stardust ({self.id}) for __**{self.price}**__ Painom",
+            embed=None,
+            view=None,
+        )
+        await self.seller.send(
+            f"Someone bought your **{self.name}** Stardust ({self.id}). You earned **{int(self.price*0.95)}**"
+        )
+
+    @discord.ui.button(label="Cancel", style=discord.ButtonStyle.danger)
+    async def cancel_button(
+        self, interaction: discord.Interaction, button: discord.ui.Button
+    ):
+        await interaction.response.defer()
+        await self.message.delete()

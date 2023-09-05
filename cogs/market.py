@@ -4,7 +4,7 @@ from pymongo import MongoClient
 
 from easy.element import Element
 from easy.filter import Filter
-from easy.interaction import Dex_Buttons, Sell_Button
+from easy.interaction import Dex_Buttons, Sell_Button, Buy_Button
 from easy.misc import Misc
 from easy.comma import Comma
 
@@ -159,6 +159,68 @@ class MarketCog(commands.Cog):
                 sell.price = price
                 sell.image = cquery["image"]
                 await sell.send(ctx)
+
+    @market.command(name="buy", with_app_command=True)
+    async def buy(self, ctx, card: int = 0):
+        user = ctx.author.id
+        query = self.playerdb.find_one({"uid": user})
+
+        if not bool(query):
+            embed = discord.Embed(
+                title="Greetings Traveler!",
+                color=discord.Color.gold(),
+                description="It seems that you are new to the PaiVerse. Use `/start` to begin your adventure",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
+        elif not bool(card):
+            embed = discord.Embed(
+                title="Usage Example",
+                color=discord.Color.gold(),
+                description="**Example:** `/market buy {Stardust ID}`",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
+        else:
+            query2 = self.marketdb.find_one({"id": card})
+            if not bool(query2):
+                embed = discord.Embed(
+                    title="⚠️Command Failed⚠️",
+                    color=discord.Color.red(),
+                    description="Invalid stardust ID. The ID you entered doesn't exist on the market",
+                )
+                embed.set_author(
+                    name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                )
+                await ctx.send(embed=embed)
+            elif query2["price"] > query["painom"]:
+                embed = discord.Embed(
+                    title="⚠️Command Failed⚠️",
+                    color=discord.Color.red(),
+                    description="You can't afford the stardust",
+                )
+                embed.set_author(
+                    name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                )
+                await ctx.send(embed=embed)
+            else:
+                query3 = self.playerdb.find_one({"uid": query2["uid"]})
+                cquery = self.chardb.find_one({"character": query2["character"]})
+
+                buy = Buy_Button()
+                buy.ctx = ctx
+                buy.id = query2["id"]
+                buy.name = query2["character"]
+                buy.price = query2["price"]
+                buy.bal = query["painom"]
+                buy.sellerbal = query3["painom"]
+                buy.seller = await self.bot.fetch_user(query2["uid"])
+                buy.image = cquery["image"]
+                await buy.send(ctx)
 
 
 async def setup(bot):
