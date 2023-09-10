@@ -68,13 +68,8 @@ class ProfileCog(commands.Cog):
                     if "(" not in loca:
                         if ")" not in loca:
                             loc += f"{x} "
-                # This is for max exp
-                if exp == 500000:
-                    xp = 9950
-                    xp_needed = 9950
-                else:
-                    xp = exp - (level**2 * 50)
-                    xp_needed = ((level + 1) ** 2 * 50) - (level**2 * 50)
+                xp = exp - (level**2 * 50)
+                xp_needed = ((level + 1) ** 2 * 50) - (level**2 * 50)
                 selected = query2["selected"]
                 cquery = self.chardb.find_one({"character": selected})
                 image = cquery["image"]
@@ -92,6 +87,7 @@ class ProfileCog(commands.Cog):
                 embed.add_field(name="Location", value=loc)
                 embed.add_field(name="Paigem :gem:", value=coma.comma(paigem))
                 embed.add_field(name="Lucky Wish :dizzy:", value=coma.comma(lucky))
+                embed.add_field(name="Max Loc", value=max)
                 embed.add_field(name="Selected", value=f"{selected}")
                 embed.add_field(
                     name="Raids Defeated :trophy:", value=coma.comma(completed)
