@@ -54,50 +54,66 @@ class MarketCog(commands.Cog):
                         if cquery["type"] in fil_wtype:
                             stocks.append(x["id"])
 
-            composite_stardust = [stocks[x : x + 10] for x in range(0, len(stocks), 10)]
+            try:
+                composite_stardust = [
+                    stocks[x : x + 10] for x in range(0, len(stocks), 10)
+                ]
 
-            pages = []
-            page = 0
-            stuff = {}
+                pages = []
+                page = 0
+                stuff = {}
 
-            for elements in composite_stardust:
-                for element in elements:
-                    query2 = self.marketdb.find_one({"id": element})
-                    character = query2["character"]
-                    cquery = self.chardb.find_one({"character": character})
-                    ele = cquery["element"]
-                    price = query2["price"]
+                for elements in composite_stardust:
+                    for element in elements:
+                        query2 = self.marketdb.find_one({"id": element})
+                        character = query2["character"]
+                        cquery = self.chardb.find_one({"character": character})
+                        ele = cquery["element"]
+                        price = query2["price"]
 
-                    title = f"{character} {self.element.ele_emo(ele)} | __{self.coma.comma(price)}__ Painom"
-                    des = f"ID: __{element}__"
+                        title = f"{character} {self.element.ele_emo(ele)} | __{self.coma.comma(price)}__ Painom"
+                        des = f"ID: __{element}__"
 
-                    stuff.update({title: des})
+                        stuff.update({title: des})
 
-            stuffs = list(stuff.keys())
-            composite_embed = [stuffs[x : x + 10] for x in range(0, len(stuffs), 10)]
+                stuffs = list(stuff.keys())
+                composite_embed = [
+                    stuffs[x : x + 10] for x in range(0, len(stuffs), 10)
+                ]
 
-            for items in composite_embed:
-                page += 1
+                for items in composite_embed:
+                    page += 1
+                    embed = discord.Embed(
+                        title="Global Market",
+                        colour=discord.Colour.gold(),
+                        description="Your characters are shown below:",
+                    )
+                    embed.set_author(
+                        name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                    )
+                    for x in items:
+                        embed.add_field(name=x, value=stuff[x], inline=False)
+                    embed.set_footer(text=f"Page {page} of {len(composite_embed)}")
+                    embed.set_thumbnail(
+                        url="https://media.discordapp.net/attachments/782775683943235584/1146477134794207232/mYQbeMtC5MqXswqX-1Boe.png"
+                    )
+                    pages.append(embed)
+
+                dex_buttons = Dex_Buttons()
+                dex_buttons.data = pages
+                dex_buttons.author = ctx.author
+                await dex_buttons.send(ctx)
+
+            except IndexError:
                 embed = discord.Embed(
-                    title="Global Market",
-                    colour=discord.Colour.gold(),
-                    description="Your characters are shown below:",
+                    title="⚠️Command Failed⚠️",
+                    color=discord.Color.red(),
+                    description="No stardust were found on the market",
                 )
                 embed.set_author(
                     name=ctx.author.display_name, icon_url=ctx.author.display_avatar
                 )
-                for x in items:
-                    embed.add_field(name=x, value=stuff[x], inline=False)
-                embed.set_footer(text=f"Page {page} of {len(composite_embed)}")
-                embed.set_thumbnail(
-                    url="https://media.discordapp.net/attachments/782775683943235584/1146477134794207232/mYQbeMtC5MqXswqX-1Boe.png"
-                )
-                pages.append(embed)
-
-            dex_buttons = Dex_Buttons()
-            dex_buttons.data = pages
-            dex_buttons.author = ctx.author
-            await dex_buttons.send(ctx)
+                await ctx.send(embed=embed)
 
     @market.command(name="sell", with_app_command=True)
     async def sell(self, ctx, id: int = 0, price: int = 0):
@@ -254,50 +270,136 @@ class MarketCog(commands.Cog):
                         if cquery["type"] in fil_wtype:
                             stocks.append(x["id"])
 
-            composite_stardust = [stocks[x : x + 10] for x in range(0, len(stocks), 10)]
+            try:
+                composite_stardust = [
+                    stocks[x : x + 10] for x in range(0, len(stocks), 10)
+                ]
 
-            pages = []
-            page = 0
-            stuff = {}
+                pages = []
+                page = 0
+                stuff = {}
 
-            for elements in composite_stardust:
-                for element in elements:
-                    query2 = self.marketdb.find_one({"id": element})
-                    character = query2["character"]
-                    cquery = self.chardb.find_one({"character": character})
-                    ele = cquery["element"]
-                    price = query2["price"]
+                for elements in composite_stardust:
+                    for element in elements:
+                        query2 = self.marketdb.find_one({"id": element})
+                        character = query2["character"]
+                        cquery = self.chardb.find_one({"character": character})
+                        ele = cquery["element"]
+                        price = query2["price"]
 
-                    title = f"{character} {self.element.ele_emo(ele)} | __{self.coma.comma(price)}__ Painom"
-                    des = f"ID: __{element}__"
+                        title = f"{character} {self.element.ele_emo(ele)} | __{self.coma.comma(price)}__ Painom"
+                        des = f"ID: __{element}__"
 
-                    stuff.update({title: des})
+                        stuff.update({title: des})
 
-            stuffs = list(stuff.keys())
-            composite_embed = [stuffs[x : x + 10] for x in range(0, len(stuffs), 10)]
+                stuffs = list(stuff.keys())
+                composite_embed = [
+                    stuffs[x : x + 10] for x in range(0, len(stuffs), 10)
+                ]
 
-            for items in composite_embed:
-                page += 1
+                for items in composite_embed:
+                    page += 1
+                    embed = discord.Embed(
+                        title=f"{ctx.author.display_name}'s Market Listing",
+                        colour=discord.Colour.gold(),
+                        description="The stardust you are selling on the global market are shown below:",
+                    )
+                    embed.set_author(
+                        name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                    )
+                    for x in items:
+                        embed.add_field(name=x, value=stuff[x], inline=False)
+                    embed.set_footer(text=f"Page {page} of {len(composite_embed)}")
+                    embed.set_thumbnail(
+                        url="https://media.discordapp.net/attachments/782775683943235584/1146477134794207232/mYQbeMtC5MqXswqX-1Boe.png"
+                    )
+                    pages.append(embed)
+
+                dex_buttons = TwoPage_Buttons()
+                dex_buttons.data = pages
+                dex_buttons.author = ctx.author
+                await dex_buttons.send(ctx)
+            except IndexError:
                 embed = discord.Embed(
-                    title=f"{ctx.author.display_name}'s Market Listing",
-                    colour=discord.Colour.gold(),
-                    description="The stardust you are selling on the global market are shown below:",
+                    title="⚠️Command Failed⚠️",
+                    color=discord.Color.red(),
+                    description="You are not selling any stardust at the moment",
                 )
                 embed.set_author(
                     name=ctx.author.display_name, icon_url=ctx.author.display_avatar
                 )
-                for x in items:
-                    embed.add_field(name=x, value=stuff[x], inline=False)
-                embed.set_footer(text=f"Page {page} of {len(composite_embed)}")
-                embed.set_thumbnail(
-                    url="https://media.discordapp.net/attachments/782775683943235584/1146477134794207232/mYQbeMtC5MqXswqX-1Boe.png"
-                )
-                pages.append(embed)
+                await ctx.send(embed=embed)
 
-            dex_buttons = TwoPage_Buttons()
-            dex_buttons.data = pages
-            dex_buttons.author = ctx.author
-            await dex_buttons.send(ctx)
+    @market.command(name="cancel", with_app_command=True)
+    async def cancel(self, ctx, cid: int = 0):
+        user = ctx.author.id
+        query = self.playerdb.find_one({"uid": user})
+
+        if not bool(query):
+            embed = discord.Embed(
+                title="Greetings Traveler!",
+                color=discord.Color.gold(),
+                description="It seems that you are new to the PaiVerse. Use `/start` to begin your adventure",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
+        elif not bool(cid):
+            embed = discord.Embed(
+                title="Usage Example",
+                color=discord.Color.gold(),
+                description="**Example:** `/market cancel {Stardust ID}`",
+            )
+            embed.set_author(
+                name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+            )
+            await ctx.send(embed=embed)
+        else:
+            query2 = self.marketdb.find_one({"id": cid})
+            if not bool(query2):
+                embed = discord.Embed(
+                    title="⚠️Command Failed⚠️",
+                    color=discord.Color.red(),
+                    description="This stardust doesn't exist on the global market",
+                )
+                embed.set_author(
+                    name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                )
+                await ctx.send(embed=embed)
+            elif user != query2["uid"]:
+                embed = discord.Embed(
+                    title="⚠️Command Failed⚠️",
+                    color=discord.Color.red(),
+                    description="You are not the seller of this stardust",
+                )
+                embed.set_author(
+                    name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                )
+                await ctx.send(embed=embed)
+            else:
+                name = query2["character"]
+                cquery = self.chardb.find_one({"character": name})
+                image = cquery["image"]
+                character_insert = {
+                    "uid": user,
+                    "id": query2["id"],
+                    "character": name,
+                }
+
+                self.storagedb.insert_one(character_insert)
+                self.marketdb.delete_one({"id": cid})
+
+                embed = discord.Embed(
+                    title="Success!",
+                    color=discord.Color.gold(),
+                    description=f"Your **{name}** Stardust ({cid}) has been taken off the global market",
+                )
+                embed.set_thumbnail(url=image)
+                embed.set_author(
+                    name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                )
+                await ctx.send(embed=embed)
 
 
 async def setup(bot):

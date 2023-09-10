@@ -76,72 +76,86 @@ class ArtifactCog(commands.Cog):
                 )
                 await ctx.send(embed=embed)
             else:
-                composite_characters = [
-                    artifacts[x : x + 10] for x in range(0, len(artifacts), 10)
-                ]
-                pages = []
-                page = 0
-                stuff = {}
+                try:
+                    composite_characters = [
+                        artifacts[x : x + 10] for x in range(0, len(artifacts), 10)
+                    ]
+                    pages = []
+                    page = 0
+                    stuff = {}
 
-                for elements in composite_characters:
-                    for element in elements:
-                        query3 = self.artifactdb.find_one({"uid": user, "id": element})
-                        name = query3["artifact"]
-                        atype = query3["type"]
-                        level = query3["level"]
-                        equip = query3["equip"]
-                        stats = 0
-                        favorite = ":unlock:"
-                        if bool(query3["crit rate"]):
-                            stats += 1
-                        if bool(query3["crit dmg"]):
-                            stats += 1
-                        if bool(query3["atk"]):
-                            stats += 1
-                        if bool(query3["def"]):
-                            stats += 1
-                        if bool(query3["hp"]):
-                            stats += 1
-                        if bool(query3["element"]):
-                            stats += 1
-                        if bool(query3["favorite"]):
-                            favorite = ":lock:"
+                    for elements in composite_characters:
+                        for element in elements:
+                            query3 = self.artifactdb.find_one(
+                                {"uid": user, "id": element}
+                            )
+                            name = query3["artifact"]
+                            atype = query3["type"]
+                            level = query3["level"]
+                            equip = query3["equip"]
+                            stats = 0
+                            favorite = ":unlock:"
+                            if bool(query3["crit rate"]):
+                                stats += 1
+                            if bool(query3["crit dmg"]):
+                                stats += 1
+                            if bool(query3["atk"]):
+                                stats += 1
+                            if bool(query3["def"]):
+                                stats += 1
+                            if bool(query3["hp"]):
+                                stats += 1
+                            if bool(query3["element"]):
+                                stats += 1
+                            if bool(query3["favorite"]):
+                                favorite = ":lock:"
 
-                        query4 = self.artdb.find_one({f"{atype}.name": name})
-                        emoji = query4[atype]["emoji"]
+                            query4 = self.artdb.find_one({f"{atype}.name": name})
+                            emoji = query4[atype]["emoji"]
 
-                        title = f"{favorite} ID: {element} | {name} {emoji} [{atype.title()}]"
-                        des = f"{equip} | {stats} stats | Level {level}"
+                            title = f"{favorite} ID: {element} | {name} {emoji} [{atype.title()}]"
+                            des = f"{equip} | {stats} stats | Level {level}"
 
-                        stuff.update({title: des})
+                            stuff.update({title: des})
 
-                stuffs = list(stuff.keys())
-                composite_embed = [
-                    stuffs[x : x + 10] for x in range(0, len(stuffs), 10)
-                ]
+                    stuffs = list(stuff.keys())
+                    composite_embed = [
+                        stuffs[x : x + 10] for x in range(0, len(stuffs), 10)
+                    ]
 
-                for items in composite_embed:
-                    page += 1
+                    for items in composite_embed:
+                        page += 1
+                        embed = discord.Embed(
+                            title=f"{ctx.author.display_name}'s Artifacts",
+                            colour=discord.Colour.gold(),
+                            description="Your artifacts are shown below:",
+                        )
+                        embed.set_author(
+                            name=ctx.author.display_name,
+                            icon_url=ctx.author.display_avatar,
+                        )
+                        for x in items:
+                            embed.add_field(name=x, value=stuff[x], inline=False)
+                        embed.set_footer(text=f"Page {page} of {len(composite_embed)}")
+                        embed.set_thumbnail(
+                            url="https://media.discordapp.net/attachments/925081269178617856/1142129037439942865/0EfFz1O5XRziT9bjOtQ6--1--df34v.png"
+                        )
+                        pages.append(embed)
+
+                    dex_buttons = Dex_Buttons()
+                    dex_buttons.data = pages
+                    dex_buttons.author = ctx.author
+                    await dex_buttons.send(ctx)
+                except IndexError:
                     embed = discord.Embed(
-                        title=f"{ctx.author.display_name}'s Artifacts",
-                        colour=discord.Colour.gold(),
-                        description="Your artifacts are shown below:",
+                        title="⚠️Command Failed⚠️",
+                        color=discord.Color.red(),
+                        description="You don't own any artifacts",
                     )
                     embed.set_author(
                         name=ctx.author.display_name, icon_url=ctx.author.display_avatar
                     )
-                    for x in items:
-                        embed.add_field(name=x, value=stuff[x], inline=False)
-                    embed.set_footer(text=f"Page {page} of {len(composite_embed)}")
-                    embed.set_thumbnail(
-                        url="https://media.discordapp.net/attachments/925081269178617856/1142129037439942865/0EfFz1O5XRziT9bjOtQ6--1--df34v.png"
-                    )
-                    pages.append(embed)
-
-                dex_buttons = Dex_Buttons()
-                dex_buttons.data = pages
-                dex_buttons.author = ctx.author
-                await dex_buttons.send(ctx)
+                    await ctx.send(embed=embed)
 
     @commands.hybrid_command(name="ainfo", with_app_command=True)
     @commands.cooldown(1, 2, commands.BucketType.user)

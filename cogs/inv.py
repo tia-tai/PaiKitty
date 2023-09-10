@@ -202,57 +202,70 @@ class InvCog(commands.Cog):
                     if cquery["type"] in fil_wtype:
                         characters.append(x)
 
-            composite_characters = [
-                characters[x : x + 10] for x in range(0, len(characters), 10)
-            ]
-            pages = []
-            page = 0
-            stuff = {}
+            try:
+                composite_characters = [
+                    characters[x : x + 10] for x in range(0, len(characters), 10)
+                ]
+                pages = []
+                page = 0
+                stuff = {}
 
-            for elements in composite_characters:
-                for element in elements:
-                    cquery = self.chardb.find_one({"character": element})
-                    id = query["characters"].index(element) + 1
-                    query2 = self.characterdb.find_one(
-                        {"uid": user, "character": element}
+                for elements in composite_characters:
+                    for element in elements:
+                        cquery = self.chardb.find_one({"character": element})
+                        id = query["characters"].index(element) + 1
+                        query2 = self.characterdb.find_one(
+                            {"uid": user, "character": element}
+                        )
+                        evo = query2["evo"]
+                        cons = query2["cons"]
+                        level = query2["level"]
+                        weapon = query2["weapon"]
+                        ele = cquery["element"]
+                        cid = query2["id"]
+
+                        title = f"ID: {id} | __{self.misc.promo_rank(evo)}__ {element} {self.element.ele_emo(ele)}"
+                        des = f"C{cons} | {weapon} | Level {level} | Global ID: {cid}"
+
+                        stuff.update({title: des})
+
+                stuffs = list(stuff.keys())
+                composite_embed = [
+                    stuffs[x : x + 10] for x in range(0, len(stuffs), 10)
+                ]
+
+                for items in composite_embed:
+                    page += 1
+                    embed = discord.Embed(
+                        title=f"{ctx.author.display_name}'s Inventory",
+                        colour=discord.Colour.gold(),
+                        description="Your characters are shown below:",
                     )
-                    evo = query2["evo"]
-                    cons = query2["cons"]
-                    level = query2["level"]
-                    weapon = query2["weapon"]
-                    ele = cquery["element"]
-                    cid = query2["id"]
+                    embed.set_author(
+                        name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                    )
+                    for x in items:
+                        embed.add_field(name=x, value=stuff[x], inline=False)
+                    embed.set_footer(text=f"Page {page} of {len(composite_embed)}")
+                    embed.set_thumbnail(
+                        url="https://media.discordapp.net/attachments/782775683943235584/1146477134794207232/mYQbeMtC5MqXswqX-1Boe.png"
+                    )
+                    pages.append(embed)
 
-                    title = f"ID: {id} | __{self.misc.promo_rank(evo)}__ {element} {self.element.ele_emo(ele)}"
-                    des = f"C{cons} | {weapon} | Level {level} | Global ID: {cid}"
-
-                    stuff.update({title: des})
-
-            stuffs = list(stuff.keys())
-            composite_embed = [stuffs[x : x + 10] for x in range(0, len(stuffs), 10)]
-
-            for items in composite_embed:
-                page += 1
+                dex_buttons = Dex_Buttons()
+                dex_buttons.data = pages
+                dex_buttons.author = ctx.author
+                await dex_buttons.send(ctx)
+            except IndexError:
                 embed = discord.Embed(
-                    title=f"{ctx.author.display_name}'s Inventory",
-                    colour=discord.Colour.gold(),
-                    description="Your characters are shown below:",
+                    title="⚠️Command Failed⚠️",
+                    color=discord.Color.red(),
+                    description="No characters were found",
                 )
                 embed.set_author(
                     name=ctx.author.display_name, icon_url=ctx.author.display_avatar
                 )
-                for x in items:
-                    embed.add_field(name=x, value=stuff[x], inline=False)
-                embed.set_footer(text=f"Page {page} of {len(composite_embed)}")
-                embed.set_thumbnail(
-                    url="https://media.discordapp.net/attachments/782775683943235584/1146477134794207232/mYQbeMtC5MqXswqX-1Boe.png"
-                )
-                pages.append(embed)
-
-            dex_buttons = Dex_Buttons()
-            dex_buttons.data = pages
-            dex_buttons.author = ctx.author
-            await dex_buttons.send(ctx)
+                await ctx.send(embed=embed)
 
     @inventory.command(name="sort", with_app_command=True)
     @commands.cooldown(1, 5, commands.BucketType.user)

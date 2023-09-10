@@ -60,61 +60,76 @@ class BagCog(commands.Cog):
                 for x in wquery:
                     weapons.append(x["weapon"])
 
-                composite_items = [
-                    query["bag"][x : x + 10] for x in range(0, len(query["bag"]), 10)
-                ]
-                pages = []
-                page = 0
-                id = 0
+                try:
+                    composite_items = [
+                        query["bag"][x : x + 10]
+                        for x in range(0, len(query["bag"]), 10)
+                    ]
+                    pages = []
+                    page = 0
+                    id = 0
 
-                stuff = {}
+                    stuff = {}
 
-                for elements in composite_items:
-                    for element in elements:
-                        id += 1
-                        if element in weapons:
-                            query2 = self.bagdb.find_one({"uid": user, "item": element})
-                            query3 = self.weapondb.find_one({"weapon": element})
-                            amount = query2["amount"]
-                            inuse = query2["in-use"]
-                            itype = query2["type"]
-                            tier = ""
+                    for elements in composite_items:
+                        for element in elements:
+                            id += 1
+                            if element in weapons:
+                                query2 = self.bagdb.find_one(
+                                    {"uid": user, "item": element}
+                                )
+                                query3 = self.weapondb.find_one({"weapon": element})
+                                amount = query2["amount"]
+                                inuse = query2["in-use"]
+                                itype = query2["type"]
+                                tier = ""
 
-                            for x in range(0, query3["star"]):
-                                tier += "⭐"
+                                for x in range(0, query3["star"]):
+                                    tier += "⭐"
 
-                            title = f"ID: {id} | {element} [{itype}]"
-                            des = f"{tier} | Amount: {amount} | {inuse} In-Use"
+                                title = f"ID: {id} | {element} [{itype}]"
+                                des = f"{tier} | Amount: {amount} | {inuse} In-Use"
 
-                            stuff.update({title: des})
+                                stuff.update({title: des})
 
-                stuffs = list(stuff.keys())
-                composite_embed = [
-                    stuffs[x : x + 10] for x in range(0, len(stuffs), 10)
-                ]
+                    stuffs = list(stuff.keys())
+                    composite_embed = [
+                        stuffs[x : x + 10] for x in range(0, len(stuffs), 10)
+                    ]
 
-                for items in composite_embed:
-                    page += 1
+                    for items in composite_embed:
+                        page += 1
+                        embed = discord.Embed(
+                            title=f"{ctx.author.display_name}'s Bag",
+                            colour=discord.Colour.gold(),
+                            description="Your items are shown below:",
+                        )
+                        embed.set_author(
+                            name=ctx.author.display_name,
+                            icon_url=ctx.author.display_avatar,
+                        )
+                        for x in items:
+                            embed.add_field(name=x, value=stuff[x], inline=False)
+                        embed.set_footer(text=f"Page {page} of {len(composite_embed)}")
+                        embed.set_thumbnail(
+                            url="https://media.discordapp.net/attachments/925081269178617856/1142129611602407495/208hdmZkcxN1j6H5aKL6--1--nmn88.png"
+                        )
+                        pages.append(embed)
+
+                    dex_buttons = Dex_Buttons()
+                    dex_buttons.data = pages
+                    dex_buttons.author = ctx.author
+                    await dex_buttons.send(ctx)
+                except IndexError:
                     embed = discord.Embed(
-                        title=f"{ctx.author.display_name}'s Bag",
-                        colour=discord.Colour.gold(),
-                        description="Your items are shown below:",
+                        title="⚠️Command Failed⚠️",
+                        color=discord.Color.red(),
+                        description="You don't own any weapons",
                     )
                     embed.set_author(
                         name=ctx.author.display_name, icon_url=ctx.author.display_avatar
                     )
-                    for x in items:
-                        embed.add_field(name=x, value=stuff[x], inline=False)
-                    embed.set_footer(text=f"Page {page} of {len(composite_embed)}")
-                    embed.set_thumbnail(
-                        url="https://media.discordapp.net/attachments/925081269178617856/1142129611602407495/208hdmZkcxN1j6H5aKL6--1--nmn88.png"
-                    )
-                    pages.append(embed)
-
-                dex_buttons = Dex_Buttons()
-                dex_buttons.data = pages
-                dex_buttons.author = ctx.author
-                await dex_buttons.send(ctx)
+                    await ctx.send(embed=embed)
 
     @bag.command(name="sort", with_app_command=True)
     @commands.cooldown(1, 5, commands.BucketType.user)

@@ -681,7 +681,7 @@ class Sell_Button(discord.ui.View):
         self.client = MongoClient("mongodb://localhost:27017")
 
         self.marketdb = self.client.paiglobal.market
-        self.storagedb = self.client.paiglobal.storage
+        self.storagedb = self.client.paikitty.storage
 
         embed = discord.Embed(
             title="Market Sell",
@@ -732,7 +732,7 @@ class Buy_Button(discord.ui.View):
         self.client = MongoClient("mongodb://localhost:27017")
 
         self.marketdb = self.client.paiglobal.market
-        self.storagedb = self.client.paiglobal.storage
+        self.storagedb = self.client.paikitty.storage
         self.playerdb = self.client.paikitty.player
 
         embed = discord.Embed(
@@ -754,33 +754,41 @@ class Buy_Button(discord.ui.View):
         self, interaction: discord.Interaction, button: discord.ui.Button
     ):
         await interaction.response.defer()
-        character_insert = {
-            "uid": self.ctx.author.id,
-            "id": self.id,
-            "character": self.name,
-        }
+        query = self.marketdb.find_one({"id": self.id})
+        if bool(query):
+            character_insert = {
+                "uid": self.ctx.author.id,
+                "id": self.id,
+                "character": self.name,
+            }
 
-        self.storagedb.insert_one(character_insert)
+            self.storagedb.insert_one(character_insert)
 
-        self.marketdb.delete_one({"id": self.id})
+            self.marketdb.delete_one({"id": self.id})
 
-        self.playerdb.update_one(
-            {"uid": self.ctx.author.id}, {"$set": {"painom": self.bal - self.price}}
-        )
+            self.playerdb.update_one(
+                {"uid": self.ctx.author.id}, {"$set": {"painom": self.bal - self.price}}
+            )
 
-        self.playerdb.update_one(
-            {"uid": self.seller.id},
-            {"$set": {"painom": self.sellerbal + int(self.price * 0.95)}},
-        )
+            self.playerdb.update_one(
+                {"uid": self.seller.id},
+                {"$set": {"painom": self.sellerbal + int(self.price * 0.95)}},
+            )
 
-        await self.message.edit(
-            content=f"You successfully bought **{self.name}** Stardust ({self.id}) for __**{self.price}**__ Painom",
-            embed=None,
-            view=None,
-        )
-        await self.seller.send(
-            f"Someone bought your **{self.name}** Stardust ({self.id}). You earned **{int(self.price*0.95)}**"
-        )
+            await self.message.edit(
+                content=f"You successfully bought **{self.name}** Stardust ({self.id}) for __**{self.price}**__ Painom",
+                embed=None,
+                view=None,
+            )
+            await self.seller.send(
+                f"Someone bought your **{self.name}** Stardust ({self.id}). You earned __**{int(self.price*0.95)}**__ Painom"
+            )
+        else:
+            await self.message.edit(
+                content="It seems this stardust has already been bought by another traveler",
+                embed=None,
+                view=None,
+            )
 
     @discord.ui.button(label="Cancel", style=discord.ButtonStyle.danger)
     async def cancel_button(

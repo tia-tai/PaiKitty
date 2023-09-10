@@ -620,52 +620,63 @@ class RaidCog(commands.Cog):
                         if cquery["ability"] in fil_ability and difi in fil_difficulty:
                             raids.append(raid["id"])
 
-                composite_raids = [raids[x : x + 10] for x in range(0, len(raids), 10)]
-                pages = []
-                page = 0
+                try:
+                    composite_raids = [raids[x : x + 10] for x in range(0, len(raids), 10)]
+                    pages = []
+                    page = 0
 
-                for elements in composite_raids:
-                    stuff = {}
-                    page += 1
-                    for element in elements:
-                        query4 = self.raiddb.find_one({"id": element})
-                        id = element
-                        boss = query4["boss"]
-                        level = query4["level"]
-                        cquery = self.chardb.find_one({"character": boss})
-                        ele = cquery["element"]
-                        dif = self.dif[query4["difficulty"]]
-                        lobby = len(query4["squad"])
+                    for elements in composite_raids:
+                        stuff = {}
+                        page += 1
+                        for element in elements:
+                            query4 = self.raiddb.find_one({"id": element})
+                            id = element
+                            boss = query4["boss"]
+                            level = query4["level"]
+                            cquery = self.chardb.find_one({"character": boss})
+                            ele = cquery["element"]
+                            dif = self.dif[query4["difficulty"]]
+                            lobby = len(query4["squad"])
 
-                        title = f"{boss} [{dif.title()}] {self.element.ele_emo(ele)}"
-                        des = (
-                            f"Level {self.coma.comma(level)} | ID: {id} | **{lobby}/4**"
+                            title = f"{boss} [{dif.title()}] {self.element.ele_emo(ele)}"
+                            des = (
+                                f"Level {self.coma.comma(level)} | ID: {id} | **{lobby}/4**"
+                            )
+
+                            stuff.update({title: des})
+
+                        stuffs = list(stuff.keys())
+
+                        embed = discord.Embed(
+                            title="PaiKitty.Raids",
+                            colour=discord.Colour.gold(),
+                            description="All available raid parties are shown below:",
                         )
+                        embed.set_author(
+                            name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+                        )
+                        for x in stuffs:
+                            embed.add_field(name=x, value=stuff[x], inline=False)
+                        embed.set_footer(text=f"Page {page} of {len(composite_raids)}")
+                        embed.set_thumbnail(
+                            url="https://media.discordapp.net/attachments/782775683943235584/1146477134794207232/mYQbeMtC5MqXswqX-1Boe.png"
+                        )
+                        pages.append(embed)
 
-                        stuff.update({title: des})
-
-                    stuffs = list(stuff.keys())
-
+                    dex_buttons = TwoPage_Buttons()
+                    dex_buttons.data = pages
+                    dex_buttons.author = ctx.author
+                    await dex_buttons.send(ctx)
+                except IndexError:
                     embed = discord.Embed(
-                        title="PaiKitty.Raids",
-                        colour=discord.Colour.gold(),
-                        description="All available raid parties are shown below:",
+                        title="⚠️Command Failed⚠️",
+                        color=discord.Color.red(),
+                        description="No public raids were found",
                     )
                     embed.set_author(
                         name=ctx.author.display_name, icon_url=ctx.author.display_avatar
                     )
-                    for x in stuffs:
-                        embed.add_field(name=x, value=stuff[x], inline=False)
-                    embed.set_footer(text=f"Page {page} of {len(composite_raids)}")
-                    embed.set_thumbnail(
-                        url="https://media.discordapp.net/attachments/782775683943235584/1146477134794207232/mYQbeMtC5MqXswqX-1Boe.png"
-                    )
-                    pages.append(embed)
-
-                dex_buttons = TwoPage_Buttons()
-                dex_buttons.data = pages
-                dex_buttons.author = ctx.author
-                await dex_buttons.send(ctx)
+                    await ctx.send(embed=embed)
 
     @raid.command(name="party", with_app_command=True)
     @commands.cooldown(1, 2, commands.BucketType.user)
