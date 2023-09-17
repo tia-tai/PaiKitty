@@ -31,7 +31,7 @@ class TradeCog(commands.Cog):
                 name=ctx.author.display_name, icon_url=ctx.author.display_avatar
             )
             await ctx.send(embed=embed)
-        elif not bool(member):
+        elif not bool(member) or member.bot:
             embed = discord.Embed(
                 title="Usage Example",
                 color=discord.Color.gold(),

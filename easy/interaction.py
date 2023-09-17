@@ -848,13 +848,30 @@ class Trade_Button(discord.ui.View):
                 "p2_offer": {},
                 "check1": False,
                 "check2": False,
+                "message": self.message.id,
             }
 
             self.tradedb.insert_one(trade_insert)
 
+            embed = discord.Embed(title="Trade", color=discord.Color.gold())
+            embed.add_field(
+                name=f"{self.ctx.author.display_name}'s Offer",
+                value="``` \n \n \n \n```",
+            )
+            embed.add_field(
+                name=f"{self.member.display_name}'s Offer", value="``` \n \n \n \n```"
+            )
+            embed.set_thumbnail(
+                url="https://cdn.discordapp.com/attachments/925829655125192744/1152772764911030374/image-removebg-preview.png"
+            )
+            embed.set_author(
+                name=self.ctx.author.display_name,
+                icon_url=self.ctx.author.display_avatar,
+            )
+
             await self.message.edit(
-                content=f"The trade request was accepted. Use `/trade view` to view the current status of the trade.",
-                embed=None,
+                content=None,
+                embed=embed,
                 view=None,
             )
         else:

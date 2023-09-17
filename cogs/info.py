@@ -43,7 +43,7 @@ class InfoCog(commands.Cog):
         embed.add_field(name=f"Photo ☀️-", value=photo)
         embed.add_field(name=f"Shado 👻-", value=shado)
         embed.set_thumbnail(
-            url="https://media.discordapp.net/attachments/782775683943235584/1146477134794207232/mYQbeMtC5MqXswqX-1Boe.png"
+            url="https://cdn.discordapp.com/attachments/925829655125192744/1152772764911030374/image-removebg-preview.png"
         )
         dex_buttons = Delete_Buttons()
         dex_buttons.data = embed
@@ -57,7 +57,7 @@ class InfoCog(commands.Cog):
         ability = []
         for x in abilities:
             ability.append(x["ability"])
-        composite_abilities = [ability[x: x + 10] for x in range(0, len(ability), 10)]
+        composite_abilities = [ability[x : x + 10] for x in range(0, len(ability), 10)]
         pages = []
         page = 0
 
@@ -84,7 +84,7 @@ class InfoCog(commands.Cog):
                 embed.add_field(name=stuffs[x], value=stuff[stuffs[x]], inline=False)
             embed.set_footer(text=f"Page {page} of {len(composite_abilities)}")
             embed.set_thumbnail(
-                url="https://media.discordapp.net/attachments/782775683943235584/1146477134794207232/mYQbeMtC5MqXswqX-1Boe.png"
+                url="https://cdn.discordapp.com/attachments/925829655125192744/1152772764911030374/image-removebg-preview.png"
             )
             pages.append(embed)
 

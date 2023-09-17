@@ -59,7 +59,7 @@ class WinfoCog(commands.Cog):
                 embed.add_field(name=stuffs[x], value=stuff[stuffs[x]], inline=False)
             embed.set_footer(text=f"Page {page} of {len(composite_weapons)}")
             embed.set_thumbnail(
-                url="https://media.discordapp.net/attachments/782775683943235584/1146477134794207232/mYQbeMtC5MqXswqX-1Boe.png"
+                url="https://cdn.discordapp.com/attachments/925829655125192744/1152772764911030374/image-removebg-preview.png"
             )
             pages.append(embed)
 
