@@ -1,6 +1,9 @@
 import discord
 from pymongo import MongoClient
 import random
+from bson import Timestamp
+import datetime
+import pytz
 
 
 class Dex_Buttons(discord.ui.View):
@@ -791,6 +794,77 @@ class Buy_Button(discord.ui.View):
             )
 
     @discord.ui.button(label="Cancel", style=discord.ButtonStyle.danger)
+    async def cancel_button(
+        self, interaction: discord.Interaction, button: discord.ui.Button
+    ):
+        await interaction.response.defer()
+        await self.message.delete()
+
+
+class Trade_Button(discord.ui.View):
+    # Used this to confirm the creation of a tribe
+
+    async def send(self, ctx):
+        self.client = MongoClient("mongodb://localhost:27017")
+
+        self.tradedb = self.client.paiglobal.trade
+
+        embed = discord.Embed(
+            title="Trade Request",
+            color=discord.Color.gold(),
+            description=f"{self.member.mention}, do you accept **{self.ctx.author.display_name}'s** trade request?",
+        )
+        embed.set_author(
+            name=ctx.author.display_name, icon_url=ctx.author.display_avatar
+        )
+        self.message = await ctx.send(embed=embed, view=self)
+
+    async def interaction_check(self, interaction: discord.Interaction):
+        return interaction.user.id == self.member.id
+
+    @discord.ui.button(label="Accept", style=discord.ButtonStyle.secondary)
+    async def accept_button(
+        self, interaction: discord.Interaction, button: discord.ui.Button
+    ):
+        tquery = self.tradedb.find_one({"p1": self.ctx.author.id})
+        tquery2 = self.tradedb.find_one({"p1": self.member.id})
+        tquery3 = self.tradedb.find_one({"p2": self.ctx.author.id})
+        tquery4 = self.tradedb.find_one({"p2": self.member.id})
+        if (
+            not bool(tquery)
+            or not bool(tquery2)
+            or not bool(tquery3)
+            or not bool(tquery4)
+        ):
+            timestamp = Timestamp(
+                int(datetime.datetime.now(tz=pytz.timezone("US/Eastern")).timestamp()),
+                1,
+            )
+            trade_insert = {
+                "p1": self.ctx.author.id,
+                "p2": self.member.id,
+                "start": timestamp,
+                "p1_offer": {},
+                "p2_offer": {},
+                "check1": False,
+                "check2": False,
+            }
+
+            self.tradedb.insert_one(trade_insert)
+
+            await self.message.edit(
+                content=f"The trade request was accepted. Use `/trade view` to view the current status of the trade.",
+                embed=None,
+                view=None,
+            )
+        else:
+            await self.message.edit(
+                content=f"**{self.ctx.author.display_name}** is already in a trade",
+                embed=None,
+                view=None,
+            )
+
+    @discord.ui.button(label="Decline", style=discord.ButtonStyle.danger)
     async def cancel_button(
         self, interaction: discord.Interaction, button: discord.ui.Button
     ):
