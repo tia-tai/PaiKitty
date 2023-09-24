@@ -435,6 +435,7 @@ class InvCog(commands.Cog):
                     c = query2["cons"]
                     exp = query2["exp"]
                     level = query2["level"]
+                    global_id = query2["id"]
 
                     ability = cquery["ability"]
                     ability_des = self.misc.abil_describe(c, ability)
@@ -526,7 +527,7 @@ class InvCog(commands.Cog):
                     )
                     embed.add_field(
                         name=f"{xp} / {xp_needed} EXP",
-                        value=f"**Tier:** {stars}\n**Origin:** {origin}\n**Element:** {ele.title()} {self.element.ele_emo(ele)}\n**HP:** {int(hp)}\n**ATK:** {int(atk)}\n**DEF:** {int(defe)}\n**SPEED:** {int(spe)}\n**Constellation:** {c}\n**Weapon:** {weapon}\n\n**__Ability__**\n**{ability}:** {ability_des}",
+                        value=f"**Tier:** {stars}\n**Origin:** {origin}\n**Global ID:** {global_id}\n**Element:** {ele.title()} {self.element.ele_emo(ele)}\n**HP:** {int(hp)}\n**ATK:** {int(atk)}\n**DEF:** {int(defe)}\n**SPEED:** {int(spe)}\n**Constellation:** {c}\n**Weapon:** {weapon}\n\n**__Ability__**\n**{ability}:** {ability_des}",
                     )
                     embed.set_image(url=image)
                     embed.set_footer(text=f"Character ID: {id}")
