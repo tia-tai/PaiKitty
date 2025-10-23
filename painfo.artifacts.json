@@ -1,0 +1,217 @@
+[{
+  "_id": {
+    "$oid": "64db7d78135bbafdab3ae725"
+  },
+  "set": "Crimson Witch Of Flames",
+  "flower": {
+    "name": "Witch's Flower of Blaze",
+    "image": "https://static.wikia.nocookie.net/gensin-impact/images/0/0f/Item_Witch%27s_Flower_of_Blaze.png/revision/latest?cb=20201120065356",
+    "emoji": "<:witchflowerofblaze:1141003910224564355>"
+  },
+  "feather": {
+    "name": "Witch's Ever-Burning Plume",
+    "image": "https://static.wikia.nocookie.net/gensin-impact/images/b/b3/Item_Witch%27s_Ever-Burning_Plume.png/revision/latest?cb=20201120065406",
+    "emoji": "<:witcheverburningplume:1141003973344628817>"
+  },
+  "hourglass": {
+    "name": "Witch's End Time",
+    "image": "https://static.wikia.nocookie.net/gensin-impact/images/1/14/Item_Witch%27s_End_Time.png/revision/latest?cb=20201120065447",
+    "emoji": "<:witchendtime:1141003801378160660>"
+  },
+  "goblet": {
+    "name": "Witch's Heart Flames",
+    "image": "https://static.wikia.nocookie.net/gensin-impact/images/b/ba/Item_Witch%27s_Heart_Flames.png/revision/latest?cb=20201120065420",
+    "emoji": "<:witchheartflame:1141004042349334628>"
+  },
+  "circlet": {
+    "name": "Witch's Scorching Hat",
+    "image": "https://static.wikia.nocookie.net/gensin-impact/images/e/ea/Item_Witch%27s_Scorching_Hat.png/revision/latest?cb=20201120065429",
+    "emoji": "<:witchscorchinghat:1141004102252376104>"
+  }
+},
+{
+  "_id": {
+    "$oid": "64dc063a075a4e572b5919be"
+  },
+  "set": "Deepwood Memories",
+  "flower": {
+    "name": "Labyrinth Wayfarer",
+    "image": "https://static.wikia.nocookie.net/gensin-impact/images/a/ab/Item_Labyrinth_Wayfarer.png/revision/latest?cb=20220826125326",
+    "emoji": "<:labyrinthwayfarer:1141020544024707092>"
+  },
+  "feather": {
+    "name": "Scholar Of Vines",
+    "image": "https://static.wikia.nocookie.net/gensin-impact/images/0/0f/Item_Scholar_of_Vines.png/revision/latest?cb=20220824130412",
+    "emoji": "<:scholarofvines:1141020536944742471>"
+  },
+  "hourglass": {
+    "name": "A Time Of Insight",
+    "image": "https://static.wikia.nocookie.net/gensin-impact/images/7/7c/Item_A_Time_of_Insight.png/revision/latest?cb=20220824130419",
+    "emoji": "<:timeofinsight:1141020542137274398>"
+  },
+  "goblet": {
+    "name": "Lamp Of The Lost",
+    "image": "https://static.wikia.nocookie.net/gensin-impact/images/c/cd/Item_Lamp_of_the_Lost.png/revision/latest?cb=20220824130432",
+    "emoji": "<:lampofthelost:1141020540434391090>"
+  },
+  "circlet": {
+    "name": "Laurel Coronet",
+    "image": "https://static.wikia.nocookie.net/gensin-impact/images/b/b8/Item_Laurel_Coronet.png/revision/latest?cb=20220824130425",
+    "emoji": "<:laurelcoronet:1141020538735693864>"
+  }
+},
+{
+  "_id": {
+    "$oid": "64dc06c2075a4e572b5919bf"
+  },
+  "set": "Gladiator’s Finale",
+  "flower": {
+    "name": "Gladiator's Nostalgia",
+    "image": "https://static.wikia.nocookie.net/gensin-impact/images/b/b1/Item_Gladiator%27s_Nostalgia.png/revision/latest?cb=20201120063313",
+    "emoji": "<:gladiatornostalgia:1141013758538436680>"
+  },
+  "feather": {
+    "name": "Gladiator's Destiny",
+    "image": "https://static.wikia.nocookie.net/gensin-impact/images/9/94/Item_Gladiator%27s_Destiny.png/revision/latest?cb=20201120063322",
+    "emoji": "<:gladiatordestiny:1141013756575498240>"
+  },
+  "hourglass": {
+    "name": "Gladiator's Longing",
+    "image": "https://static.wikia.nocookie.net/gensin-impact/images/0/0c/Item_Gladiator%27s_Longing.png/revision/latest?cb=20201120063332",
+    "emoji": "<:gladiatorlonging:1141013754985844799>"
+  },
+  "goblet": {
+    "name": "Gladiator's Intoxication",
+    "image": "https://static.wikia.nocookie.net/gensin-impact/images/6/6d/Item_Gladiator%27s_Intoxication.png/revision/latest?cb=20201120063342",
+    "emoji": "<:gladiatorintoxication:1141013753643663471>"
+  },
+  "circlet": {
+    "name": "Gladiator's Triumphus",
+    "image": "https://static.wikia.nocookie.net/gensin-impact/images/9/9b/Item_Gladiator%27s_Triumphus.png/revision/latest?cb=20201120063353",
+    "emoji": "<:gladiatortriumphus:1141013751454240851>"
+  }
+},
+{
+  "_id": {
+    "$oid": "64dc088f075a4e572b5919c1"
+  },
+  "set": "Wanderer’s Troupe",
+  "flower": {
+    "name": "Troupe's Dawnlight",
+    "image": "https://static.wikia.nocookie.net/gensin-impact/images/a/ad/Item_Troupe%27s_Dawnlight.png/revision/latest?cb=20201120063930",
+    "emoji": "<:troupedawnlight:1141022275752177754>"
+  },
+  "feather": {
+    "name": "Bard's Arrow Feather",
+    "image": "https://static.wikia.nocookie.net/gensin-impact/images/4/4e/Item_Bard%27s_Arrow_Feather.png/revision/latest?cb=20201120063940",
+    "emoji": "<:bardarrowfeather:1141022277685747773>"
+  },
+  "hourglass": {
+    "name": "Concert's Final Hour",
+    "image": "https://static.wikia.nocookie.net/gensin-impact/images/9/9e/Item_Concert%27s_Final_Hour.png/revision/latest?cb=20201120063951",
+    "emoji": "<:concertfinalhour:1141022279300567234>"
+  },
+  "goblet": {
+    "name": "Wanderer's String-Kettle",
+    "image": "https://static.wikia.nocookie.net/gensin-impact/images/0/06/Item_Wanderer%27s_String-Kettle.png/revision/latest?cb=20201120064002",
+    "emoji": "<:wandererstringkettle:1141022281137655978>"
+  },
+  "circlet": {
+    "name": "Conductor's Top Hat",
+    "image": "https://static.wikia.nocookie.net/gensin-impact/images/8/81/Item_Conductor%27s_Top_Hat.png/revision/latest?cb=20201120064011",
+    "emoji": "<:conductortophat:1141022284132405258>"
+  }
+},
+{
+  "_id": {
+    "$oid": "64dc0a26075a4e572b5919c2"
+  },
+  "set": "Tenacity Of The Millelith",
+  "flower": {
+    "name": "Flower Of Accolades",
+    "image": "https://static.wikia.nocookie.net/gensin-impact/images/5/51/Item_Flower_of_Accolades.png/revision/latest?cb=20210416205617",
+    "emoji": "<:flowerofaccolades:1141028018400264252>"
+  },
+  "feather": {
+    "name": "Ceremonial War-Plume",
+    "image": "https://static.wikia.nocookie.net/gensin-impact/images/8/86/Item_Ceremonial_War-Plume.png/revision/latest?cb=20210428200249",
+    "emoji": "<:ceremonialwarplume:1141028020359008367>"
+  },
+  "hourglass": {
+    "name": "Orichalceous Time-Dial",
+    "image": "https://static.wikia.nocookie.net/gensin-impact/images/9/92/Item_Orichalceous_Time-Dial.png/revision/latest?cb=20210428200248",
+    "emoji": "<:orichalceoustimedial:1141028021906714694>"
+  },
+  "goblet": {
+    "name": "Noble's Pledging Vessel",
+    "image": "https://static.wikia.nocookie.net/gensin-impact/images/f/f4/Item_Noble%27s_Pledging_Vessel.png/revision/latest?cb=20210428200251",
+    "emoji": "<:noblepledgevessel:1141028023890616361>"
+  },
+  "circlet": {
+    "name": "General's Ancient Helm",
+    "image": "https://static.wikia.nocookie.net/gensin-impact/images/b/b9/Item_General%27s_Ancient_Helm.png/revision/latest?cb=20210428200250",
+    "emoji": "<:generalancienthelment:1141028024813363284>"
+  }
+},
+{
+  "_id": {
+    "$oid": "64dc0b6e075a4e572b5919c3"
+  },
+  "set": "Blizzard Strayer",
+  "flower": {
+    "name": "Snowswept Memory",
+    "image": "https://static.wikia.nocookie.net/gensin-impact/images/6/69/Item_Snowswept_Memory.png/revision/latest?cb=20201225230245",
+    "emoji": "<:snowsweptmemory:1141028026180718663>"
+  },
+  "feather": {
+    "name": "Icebreaker's Resolve",
+    "image": "https://static.wikia.nocookie.net/gensin-impact/images/d/d6/Item_Icebreaker%27s_Resolve.png/revision/latest?cb=20201225230054",
+    "emoji": "<:icebreakerresolve:1141028013417435307>"
+  },
+  "hourglass": {
+    "name": "Frozen Homeland's Demise",
+    "image": "https://static.wikia.nocookie.net/gensin-impact/images/5/58/Item_Frozen_Homeland%27s_Demise.png/revision/latest?cb=20201225230234",
+    "emoji": "<:frozenhomelanddemise:1141028014977720501>"
+  },
+  "goblet": {
+    "name": "Frost-Weaved Dignity",
+    "image": "https://static.wikia.nocookie.net/gensin-impact/images/6/6a/Item_Frost-Weaved_Dignity.png/revision/latest?cb=20201225230040",
+    "emoji": "<:frostweavedignity:1141028017011961946>"
+  },
+  "circlet": {
+    "name": "Broken Rime's Echo",
+    "image": "https://static.wikia.nocookie.net/gensin-impact/images/d/df/Item_Broken_Rime%27s_Echo.png/revision/latest?cb=20201225230157",
+    "emoji": "<:brokenrimeecho:1141028028172992532>"
+  }
+},
+{
+  "_id": {
+    "$oid": "64dc0d01075a4e572b5919c4"
+  },
+  "set": "Thundering Fury",
+  "flower": {
+    "name": "Thunderbird's Mercy",
+    "image": "https://static.wikia.nocookie.net/gensin-impact/images/5/57/Item_Thunderbird%27s_Mercy.png/revision/latest?cb=20201120064634",
+    "emoji": "<:thunderbirdmercy:1141038113624436838>"
+  },
+  "feather": {
+    "name": "Survivor Of Catastrophe",
+    "image": "https://static.wikia.nocookie.net/gensin-impact/images/e/e9/Item_Survivor_of_Catastrophe.png/revision/latest?cb=20201120064643",
+    "emoji": "<:survivorofcatastrophe:1141038111414038619>"
+  },
+  "hourglass": {
+    "name": "Hourglass Of Thunder",
+    "image": "https://static.wikia.nocookie.net/gensin-impact/images/9/94/Item_Hourglass_of_Thunder.png/revision/latest?cb=20201120064652",
+    "emoji": "<:hourglassofthunder:1141038110138957874>"
+  },
+  "goblet": {
+    "name": "Omen Of Thunderstorm",
+    "image": "https://static.wikia.nocookie.net/gensin-impact/images/c/cd/Item_Omen_of_Thunderstorm.png/revision/latest?cb=20201120064701",
+    "emoji": "<:omenofthethunderstorm:1141038108780011520>"
+  },
+  "circlet": {
+    "name": "Thunder Summoner's Crown",
+    "image": "https://static.wikia.nocookie.net/gensin-impact/images/a/a5/Item_Thunder_Summoner%27s_Crown.png/revision/latest?cb=20201120064711",
+    "emoji": "<:thundersummonercrown:1141038106125017148>"
+  }
+}]

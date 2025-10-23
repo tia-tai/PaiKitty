@@ -1,0 +1,1580 @@
+[{
+  "_id": {
+    "$oid": "64c068646e89f0f9499642e0"
+  },
+  "weapon": "Dull Blade",
+  "atk": 13,
+  "star": 1,
+  "type": "sword",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/2/2f/Weapon_Dull_Blade.png/revision/latest/scale-to-width-down/60?cb=20201119235841"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f9499642e1"
+  },
+  "weapon": "Silver Sword",
+  "atk": 23,
+  "star": 2,
+  "type": "sword",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/3/32/Weapon_Silver_Sword.png/revision/latest/scale-to-width-down/60?cb=20201116035150"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f9499642e2"
+  },
+  "weapon": "Skyrider Sword",
+  "atk": 28,
+  "star": 3,
+  "type": "sword",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/3/34/Weapon_Skyrider_Sword.png/revision/latest/scale-to-width-down/60?cb=20201116035206"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f9499642e3"
+  },
+  "weapon": "Cool Steel",
+  "atk": 29,
+  "star": 3,
+  "type": "sword",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/9/9c/Weapon_Cool_Steel.png/revision/latest/scale-to-width-down/60?cb=20201119233444"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f9499642e4"
+  },
+  "weapon": "Dark Iron",
+  "atk": 29,
+  "star": 3,
+  "type": "sword",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/3/3a/Weapon_Dark_Iron_Sword.png/revision/latest/scale-to-width-down/60?cb=20201119235556"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f9499642e5"
+  },
+  "weapon": "Fillet Blade",
+  "atk": 29,
+  "star": 3,
+  "type": "sword",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/f/f7/Weapon_Fillet_Blade.png/revision/latest/scale-to-width-down/60?cb=20201116033941"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f9499642e6"
+  },
+  "weapon": "Harbinger Of Dawn",
+  "atk": 29,
+  "star": 3,
+  "type": "sword",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/2/23/Weapon_Harbinger_of_Dawn.png/revision/latest/scale-to-width-down/60?cb=20201119233056"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f9499642e7"
+  },
+  "weapon": "Traveler’s Handy Sword",
+  "atk": 30,
+  "star": 3,
+  "type": "sword",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/c/c9/Weapon_Traveler%27s_Handy_Sword.png/revision/latest/scale-to-width-down/60?cb=20201116035456"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f9499642e8"
+  },
+  "weapon": "Sword Of Descension",
+  "atk": 29,
+  "star": 4,
+  "type": "sword",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/1/17/Weapon_Sword_of_Descension.png/revision/latest/scale-to-width-down/60?cb=20201116035338"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f9499642e9"
+  },
+  "weapon": "Cinnabar Spindle",
+  "atk": 31,
+  "star": 4,
+  "type": "sword",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/d/dc/Weapon_Cinnabar_Spindle.png/revision/latest/scale-to-width-down/60?cb=20211125225624"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f9499642ea"
+  },
+  "weapon": "Favonius Sword",
+  "atk": 31,
+  "star": 4,
+  "type": "sword",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/9/90/Weapon_Favonius_Sword.png/revision/latest/scale-to-width-down/60?cb=20201116033811"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f9499642eb"
+  },
+  "weapon": "Amenoma Kageuchi",
+  "atk": 31,
+  "star": 4,
+  "type": "sword",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/e/ea/Weapon_Amenoma_Kageuchi.png/revision/latest/scale-to-width-down/60?cb=20210723074436"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f9499642ec"
+  },
+  "weapon": "Sacrificial Sword",
+  "atk": 31,
+  "star": 4,
+  "type": "sword",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/a/a0/Weapon_Sacrificial_Sword.png/revision/latest/scale-to-width-down/60?cb=20201120010840"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f9499642ed"
+  },
+  "weapon": "Festering Desire",
+  "atk": 32,
+  "star": 4,
+  "type": "sword",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/7/70/Weapon_Festering_Desire.png/revision/latest/scale-to-width-down/60?cb=20201223042935"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f9499642ee"
+  },
+  "weapon": "Iron Sting",
+  "atk": 32,
+  "star": 4,
+  "type": "sword",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/3/35/Weapon_Iron_Sting.png/revision/latest/scale-to-width-down/60?cb=20201116034058"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f9499642ef"
+  },
+  "weapon": "Lion’s Roar",
+  "atk": 32,
+  "star": 4,
+  "type": "sword",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/e/e6/Weapon_Lion%27s_Roar.png/revision/latest/scale-to-width-down/60?cb=20201119232745"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f9499642f0"
+  },
+  "weapon": "Royal Longsword",
+  "atk": 32,
+  "star": 4,
+  "type": "sword",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/c/cd/Weapon_Royal_Longsword.png/revision/latest/scale-to-width-down/60?cb=20201116034952"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f9499642f1"
+  },
+  "weapon": "The Black Sword",
+  "atk": 32,
+  "star": 4,
+  "type": "sword",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/c/cf/Weapon_The_Black_Sword.png/revision/latest/scale-to-width-down/60?cb=20201116035352"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f9499642f2"
+  },
+  "weapon": "The Flute",
+  "atk": 32,
+  "star": 4,
+  "type": "sword",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/6/63/Weapon_The_Flute.png/revision/latest/scale-to-width-down/60?cb=20201119203316"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f9499642f3"
+  },
+  "weapon": "Blackcliff Longsword",
+  "atk": 34,
+  "star": 4,
+  "type": "sword",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/6/6f/Weapon_Blackcliff_Longsword.png/revision/latest/scale-to-width-down/60?cb=20201116033216"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f9499642f4"
+  },
+  "weapon": "Prototype Rancour",
+  "atk": 34,
+  "star": 4,
+  "type": "sword",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/e/ef/Weapon_Prototype_Rancour.png/revision/latest/scale-to-width-down/60?cb=20201116034823"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f9499642f5"
+  },
+  "weapon": "The Alley Flash",
+  "atk": 35,
+  "star": 4,
+  "type": "sword",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/8/83/Weapon_The_Alley_Flash.png/revision/latest/scale-to-width-down/60?cb=20210317151138"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f9499642f6"
+  },
+  "weapon": "Primordial Jade Cutter",
+  "atk": 34,
+  "star": 5,
+  "type": "sword",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/2/2a/Weapon_Primordial_Jade_Cutter.png/revision/latest/scale-to-width-down/60?cb=20210319202419"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f9499642f7"
+  },
+  "weapon": "Freedom-Sworn",
+  "atk": 36,
+  "star": 5,
+  "type": "sword",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/3/39/Weapon_Freedom-Sworn.png/revision/latest/scale-to-width-down/60?cb=20210629202549"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f9499642f8"
+  },
+  "weapon": "Skyward Blade",
+  "atk": 36,
+  "star": 5,
+  "type": "sword",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/0/03/Weapon_Skyward_Blade.png/revision/latest/scale-to-width-down/60?cb=20201116035239"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f9499642f9"
+  },
+  "weapon": "Summit Shaper",
+  "atk": 36,
+  "star": 5,
+  "type": "sword",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/c/ca/Weapon_Summit_Shaper.png/revision/latest/scale-to-width-down/60?cb=20201223042936"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f9499642fa"
+  },
+  "weapon": "Aquila Favonia",
+  "atk": 38,
+  "star": 5,
+  "type": "sword",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/6/6a/Weapon_Aquila_Favonia.png/revision/latest/scale-to-width-down/60?cb=20201120002750"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f9499642fb"
+  },
+  "weapon": "Mistsplitter Reforged",
+  "atk": 38,
+  "star": 5,
+  "type": "sword",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/0/09/Weapon_Mistsplitter_Reforged.png/revision/latest/scale-to-width-down/60?cb=20210721035408"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f9499642fc"
+  },
+  "weapon": "Haran Geppaku Futsu",
+  "atk": 36,
+  "star": 5,
+  "type": "sword",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/8/85/Weapon_Haran_Geppaku_Futsu.png/revision/latest/scale-to-width-down/60?cb=20220330041349"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f9499642fd"
+  },
+  "weapon": "Key Of Khaj-Nisut",
+  "atk": 34,
+  "star": 5,
+  "type": "sword",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/5/52/Weapon_Key_of_Khaj-Nisut.png/revision/latest/scale-to-width-down/60?cb=20221014113946"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f9499642fe"
+  },
+  "weapon": "Light Of Foliar Incision",
+  "atk": 34,
+  "star": 5,
+  "type": "sword",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/d/de/Weapon_Light_of_Foliar_Incision.png/revision/latest/scale-to-width-down/60?cb=20230120084947"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f9499642ff"
+  },
+  "weapon": "Kagotsurube Isshin",
+  "atk": 32,
+  "star": 4,
+  "type": "sword",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/9/96/Weapon_Kagotsurube_Isshin.png/revision/latest/scale-to-width-down/60?cb=20220713062537"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964300"
+  },
+  "weapon": "Prized Isshin Blade",
+  "atk": 32,
+  "star": 4,
+  "type": "sword",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/a/a2/Weapon_Prized_Isshin_Blade_Awakened.png/revision/latest/scale-to-width-down/60?cb=20220713065648"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964301"
+  },
+  "weapon": "Sapwood Blade",
+  "atk": 34,
+  "star": 4,
+  "type": "sword",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/0/00/Weapon_Sapwood_Blade.png/revision/latest/scale-to-width-down/60?cb=20220824051553"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964302"
+  },
+  "weapon": "Toukabou Shigure",
+  "atk": 32,
+  "star": 4,
+  "type": "sword",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/b/b5/Weapon_Toukabou_Shigure.png/revision/latest/scale-to-width-down/60?cb=20221215041830"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964303"
+  },
+  "weapon": "Xiphos’ Moonlight",
+  "atk": 32,
+  "star": 4,
+  "type": "sword",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/8/8a/Weapon_Xiphos%27_Moonlight.png/revision/latest/scale-to-width-down/60?cb=20221014114116"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964304"
+  },
+  "weapon": "Hunter’s Bow",
+  "atk": 13,
+  "star": 1,
+  "type": "bow",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/4/44/Weapon_Hunter%27s_Bow.png/revision/latest/scale-to-width-down/60?cb=20201116034023"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964305"
+  },
+  "weapon": "Seasoned Hunter’s Bow",
+  "atk": 23,
+  "star": 2,
+  "type": "bow",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/8/82/Weapon_Seasoned_Hunter%27s_Bow.png/revision/latest/scale-to-width-down/60?cb=20201116035113"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964306"
+  },
+  "weapon": "Slingshot",
+  "atk": 28,
+  "star": 3,
+  "type": "bow",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/c/ca/Weapon_Slingshot.png/revision/latest/scale-to-width-down/60?cb=20201116035308"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964307"
+  },
+  "weapon": "Recurve Bow",
+  "atk": 28,
+  "star": 3,
+  "type": "bow",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/b/b5/Weapon_Recurve_Bow.png/revision/latest/scale-to-width-down/60?cb=20201120005927"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964308"
+  },
+  "weapon": "Sharpshooter’s Oath",
+  "atk": 29,
+  "star": 3,
+  "type": "bow",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/5/52/Weapon_Sharpshooter%27s_Oath.png/revision/latest/scale-to-width-down/60?cb=20201116035135"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964309"
+  },
+  "weapon": "Messenger",
+  "atk": 30,
+  "star": 3,
+  "type": "bow",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/3/38/Weapon_Messenger.png/revision/latest/scale-to-width-down/60?cb=20201116034227"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f94996430a"
+  },
+  "weapon": "Raven Bow",
+  "atk": 30,
+  "star": 3,
+  "type": "bow",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/d/d0/Weapon_Raven_Bow.png/revision/latest/scale-to-width-down/60?cb=20201116034840"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f94996430b"
+  },
+  "weapon": "Compound Bow",
+  "atk": 31,
+  "star": 4,
+  "type": "bow",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/3/32/Weapon_Compound_Bow.png/revision/latest/scale-to-width-down/60?cb=20201116033506"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f94996430c"
+  },
+  "weapon": "Favonius Warbow",
+  "atk": 31,
+  "star": 4,
+  "type": "bow",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/8/85/Weapon_Favonius_Warbow.png/revision/latest/scale-to-width-down/60?cb=20201120003145"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f94996430d"
+  },
+  "weapon": "Hamayumi",
+  "atk": 31,
+  "star": 4,
+  "type": "bow",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/d/d9/Weapon_Hamayumi.png/revision/latest/scale-to-width-down/60?cb=20210726032818"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f94996430e"
+  },
+  "weapon": "Mitternachts Waltz",
+  "atk": 32,
+  "star": 4,
+  "type": "bow",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/7/77/Weapon_Mitternachts_Waltz.png/revision/latest/scale-to-width-down/60?cb=20210611013556"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f94996430f"
+  },
+  "weapon": "Windblume Ode",
+  "atk": 32,
+  "star": 4,
+  "type": "bow",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/3/38/Weapon_Windblume_Ode.png/revision/latest/scale-to-width-down/60?cb=20210317075422"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964310"
+  },
+  "weapon": "Predator",
+  "atk": 32,
+  "star": 4,
+  "type": "bow",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/2/2e/Weapon_Predator.png/revision/latest/scale-to-width-down/60?cb=20211228193811"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964311"
+  },
+  "weapon": "Prototype Crescent",
+  "atk": 32,
+  "star": 4,
+  "type": "bow",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/4/43/Weapon_Prototype_Crescent.png/revision/latest/scale-to-width-down/60?cb=20201116034737"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964312"
+  },
+  "weapon": "Royal Bow",
+  "atk": 32,
+  "star": 4,
+  "type": "bow",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/9/99/Weapon_Royal_Bow.png/revision/latest/scale-to-width-down/60?cb=20201120002134"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964313"
+  },
+  "weapon": "Rust",
+  "atk": 32,
+  "star": 4,
+  "type": "bow",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/1/1c/Weapon_Rust.png/revision/latest/scale-to-width-down/60?cb=20201120002437"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964314"
+  },
+  "weapon": "The Stringless",
+  "atk": 32,
+  "star": 4,
+  "type": "bow",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/7/71/Weapon_The_Stringless.png/revision/latest/scale-to-width-down/60?cb=20201116035406"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964315"
+  },
+  "weapon": "The Viridescent Hunt",
+  "atk": 32,
+  "star": 4,
+  "type": "bow",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/f/ff/Weapon_The_Viridescent_Hunt.png/revision/latest/scale-to-width-down/60?cb=20201120010331"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964316"
+  },
+  "weapon": "Blackcliff Warbow",
+  "atk": 34,
+  "star": 4,
+  "type": "bow",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/b/b8/Weapon_Blackcliff_Warbow.png/revision/latest/scale-to-width-down/60?cb=20201103093753"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964317"
+  },
+  "weapon": "Mouun’s Moon",
+  "atk": 34,
+  "star": 4,
+  "type": "bow",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/4/42/Weapon_Mouun%27s_Moon.png/revision/latest/scale-to-width-down/60?cb=20211106232751"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964318"
+  },
+  "weapon": "Sacrificial Bow",
+  "atk": 34,
+  "star": 4,
+  "type": "bow",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/e/ec/Weapon_Sacrificial_Bow.png/revision/latest/scale-to-width-down/60?cb=20201120002607"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964319"
+  },
+  "weapon": "Alley Hunter",
+  "atk": 34,
+  "star": 4,
+  "type": "bow",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/0/0a/Weapon_Alley_Hunter.png/revision/latest/scale-to-width-down/60?cb=20220316031100"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f94996431a"
+  },
+  "weapon": "Amos’ Bow",
+  "atk": 36,
+  "star": 5,
+  "type": "bow",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/d/de/Weapon_Amos%27_Bow.png/revision/latest/scale-to-width-down/60?cb=20201120010513"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f94996431b"
+  },
+  "weapon": "Elegy For The End",
+  "atk": 36,
+  "star": 5,
+  "type": "bow",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/a/a5/Weapon_Elegy_for_the_End.png/revision/latest/scale-to-width-down/60?cb=20210317075424"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f94996431c"
+  },
+  "weapon": "Thundering Pulse",
+  "atk": 36,
+  "star": 5,
+  "type": "bow",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/7/77/Weapon_Thundering_Pulse.png/revision/latest/scale-to-width-down/60?cb=20210811094805"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f94996431d"
+  },
+  "weapon": "Polar Star",
+  "atk": 36,
+  "star": 5,
+  "type": "bow",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/4/44/Weapon_Polar_Star.png/revision/latest/scale-to-width-down/60?cb=20211013042349"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f94996431e"
+  },
+  "weapon": "Skyward Harp",
+  "atk": 38,
+  "star": 5,
+  "type": "bow",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/1/19/Weapon_Skyward_Harp.png/revision/latest/scale-to-width-down/60?cb=20201116035246"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f94996431f"
+  },
+  "weapon": "Aqua Simulacra",
+  "atk": 34,
+  "star": 5,
+  "type": "bow",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/c/cd/Weapon_Aqua_Simulacra.png/revision/latest/scale-to-width-down/60?cb=20220531054835"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964320"
+  },
+  "weapon": "Hunter’s Path",
+  "atk": 34,
+  "star": 5,
+  "type": "bow",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/d/dd/Weapon_Hunter%27s_Path.png/revision/latest/scale-to-width-down/60?cb=20220824051509"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964321"
+  },
+  "weapon": "End Of The Line",
+  "atk": 32,
+  "star": 4,
+  "type": "bow",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/7/71/Weapon_End_of_the_Line.png/revision/latest/scale-to-width-down/60?cb=20220824051424"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964322"
+  },
+  "weapon": "Fading Twilight",
+  "atk": 34,
+  "star": 4,
+  "type": "bow",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/2/2b/Weapon_Fading_Twilight.png/revision/latest/scale-to-width-down/60?cb=20220531054819"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964323"
+  },
+  "weapon": "Ibis Piercer",
+  "atk": 34,
+  "star": 4,
+  "type": "bow",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/c/ce/Weapon_Ibis_Piercer.png/revision/latest/scale-to-width-down/60?cb=20230525055328"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964324"
+  },
+  "weapon": "King’s Squire",
+  "atk": 31,
+  "star": 4,
+  "type": "bow",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/a/a2/Weapon_King%27s_Squire.png/revision/latest/scale-to-width-down/60?cb=20220824051523"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964325"
+  },
+  "weapon": "Waster Greatsword",
+  "atk": 13,
+  "star": 1,
+  "type": "claymore",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/4/4c/Weapon_Waster_Greatsword.png/revision/latest/scale-to-width-down/60?cb=20201120001015"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964326"
+  },
+  "weapon": "Forest Regalia",
+  "atk": 34,
+  "star": 4,
+  "type": "claymore",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/5/51/Weapon_Forest_Regalia.png/revision/latest/scale-to-width-down/60?cb=20220824051440"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964327"
+  },
+  "weapon": "Mailed Flower",
+  "atk": 34,
+  "star": 4,
+  "type": "claymore",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/c/c7/Weapon_Mailed_Flower.png/revision/latest/scale-to-width-down/60?cb=20230303084648"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964328"
+  },
+  "weapon": "Makhaira Aquamarine",
+  "atk": 32,
+  "star": 4,
+  "type": "claymore",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/9/90/Weapon_Makhaira_Aquamarine.png/revision/latest/scale-to-width-down/60?cb=20220928040258"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964329"
+  },
+  "weapon": "Old Merc’s Pal",
+  "atk": 23,
+  "star": 2,
+  "type": "claymore",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/0/0b/Weapon_Old_Merc%27s_Pal.png/revision/latest/scale-to-width-down/60?cb=20201116034249"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f94996432a"
+  },
+  "weapon": "Bloodtainted Greatsword",
+  "atk": 28,
+  "star": 3,
+  "type": "claymore",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/4/4a/Weapon_Bloodtainted_Greatsword.png/revision/latest/scale-to-width-down/60?cb=20201119233531"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f94996432b"
+  },
+  "weapon": "Ferrous Shadow",
+  "atk": 29,
+  "star": 3,
+  "type": "claymore",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/e/e9/Weapon_Ferrous_Shadow.png/revision/latest/scale-to-width-down/60?cb=20201120003242"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f94996432c"
+  },
+  "weapon": "White Iron Greatsword",
+  "atk": 29,
+  "star": 3,
+  "type": "claymore",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/5/56/Weapon_White_Iron_Greatsword.png/revision/latest/scale-to-width-down/60?cb=20201119201015"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f94996432d"
+  },
+  "weapon": "Debate Club",
+  "atk": 29,
+  "star": 3,
+  "type": "claymore",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/7/74/Weapon_Debate_Club.png/revision/latest/scale-to-width-down/60?cb=20201116033616"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f94996432e"
+  },
+  "weapon": "Skyrider Greatsword",
+  "atk": 29,
+  "star": 3,
+  "type": "claymore",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/6/6e/Weapon_Skyrider_Greatsword.png/revision/latest/scale-to-width-down/60?cb=20201116035158"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f94996432f"
+  },
+  "weapon": "Luxurious Sea-Lord",
+  "atk": 31,
+  "star": 4,
+  "type": "claymore",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/a/ab/Weapon_Luxurious_Sea-Lord.png/revision/latest/scale-to-width-down/60?cb=20210901044903"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964330"
+  },
+  "weapon": "Favonius Greatsword",
+  "atk": 31,
+  "star": 4,
+  "type": "claymore",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/9/9c/Weapon_Favonius_Greatsword.png/revision/latest/scale-to-width-down/60?cb=20201119235934"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964331"
+  },
+  "weapon": "Lithic Blade",
+  "atk": 31,
+  "star": 4,
+  "type": "claymore",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/3/3a/Weapon_Lithic_Blade.png/revision/latest/scale-to-width-down/60?cb=20210225201003"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964332"
+  },
+  "weapon": "Rainslasher",
+  "atk": 32,
+  "star": 4,
+  "type": "claymore",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/d/d4/Weapon_Rainslasher.png/revision/latest/scale-to-width-down/60?cb=20201119235128"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964333"
+  },
+  "weapon": "Blackcliff Slasher",
+  "atk": 32,
+  "star": 4,
+  "type": "claymore",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/d/d7/Weapon_Blackcliff_Slasher.png/revision/latest/scale-to-width-down/60?cb=20201116033252"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964334"
+  },
+  "weapon": "Serpent Spine",
+  "atk": 32,
+  "star": 4,
+  "type": "claymore",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/8/88/Weapon_Serpent_Spine.png/revision/latest/scale-to-width-down/60?cb=20201116035126"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964335"
+  },
+  "weapon": "Katsuragikiri Nagamasa",
+  "atk": 32,
+  "star": 4,
+  "type": "claymore",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/2/2e/Weapon_Katsuragikiri_Nagamasa.png/revision/latest/scale-to-width-down/60?cb=20211103232839"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964336"
+  },
+  "weapon": "The Bell",
+  "atk": 32,
+  "star": 4,
+  "type": "claymore",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/6/6e/Weapon_The_Bell.png/revision/latest/scale-to-width-down/60?cb=20201116035344"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964337"
+  },
+  "weapon": "Whiteblind",
+  "atk": 32,
+  "star": 4,
+  "type": "claymore",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/0/04/Weapon_Whiteblind.png/revision/latest/scale-to-width-down/60?cb=20201116035607"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964338"
+  },
+  "weapon": "Prototype Archaic",
+  "atk": 34,
+  "star": 4,
+  "type": "claymore",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/a/ab/Weapon_Prototype_Archaic.png/revision/latest/scale-to-width-down/60?cb=20201116034721"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964339"
+  },
+  "weapon": "Sacrificial Greatsword",
+  "atk": 34,
+  "star": 4,
+  "type": "claymore",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/1/17/Weapon_Sacrificial_Greatsword.png/revision/latest/scale-to-width-down/60?cb=20201120004023"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f94996433a"
+  },
+  "weapon": "Snow-Tombed Starsilver",
+  "atk": 34,
+  "star": 4,
+  "type": "claymore",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/4/49/Weapon_Snow-Tombed_Starsilver.png/revision/latest/scale-to-width-down/60?cb=20201223042944"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f94996433b"
+  },
+  "weapon": "Royal Greatsword",
+  "atk": 34,
+  "star": 4,
+  "type": "claymore",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/b/bf/Weapon_Royal_Greatsword.png/revision/latest/scale-to-width-down/60?cb=20201116034928"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f94996433c"
+  },
+  "weapon": "Akuomaru",
+  "atk": 34,
+  "star": 4,
+  "type": "claymore",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/c/c5/Weapon_Akuoumaru.png/revision/latest/scale-to-width-down/60?cb=20211013044027"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f94996433d"
+  },
+  "weapon": "Redhorn Stonethresher",
+  "atk": 34,
+  "star": 5,
+  "type": "claymore",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/d/d4/Weapon_Redhorn_Stonethresher.png/revision/latest/scale-to-width-down/60?cb=20211214105242"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f94996433e"
+  },
+  "weapon": "The Unforged",
+  "atk": 36,
+  "star": 5,
+  "type": "claymore",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/f/f7/Weapon_The_Unforged.png/revision/latest/scale-to-width-down/60?cb=20201129060814"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f94996433f"
+  },
+  "weapon": "Wolf’s Gravestone",
+  "atk": 36,
+  "star": 5,
+  "type": "claymore",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/4/4f/Weapon_Wolf%27s_Gravestone.png/revision/latest/scale-to-width-down/60?cb=20201116035623"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964340"
+  },
+  "weapon": "Skyward Pride",
+  "atk": 38,
+  "star": 5,
+  "type": "claymore",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/0/0b/Weapon_Skyward_Pride.png/revision/latest/scale-to-width-down/60?cb=20201116035255"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964341"
+  },
+  "weapon": "Song Of Broken Pines",
+  "atk": 39,
+  "star": 5,
+  "type": "claymore",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/d/dd/Weapon_Song_of_Broken_Pines.png/revision/latest/scale-to-width-down/60?cb=20210518151739"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964342"
+  },
+  "weapon": "Beacon Of The Reed Sea",
+  "atk": 36,
+  "star": 5,
+  "type": "claymore",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/6/6c/Weapon_Beacon_of_the_Reed_Sea.png/revision/latest/scale-to-width-down/60?cb=20230301030800"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964343"
+  },
+  "weapon": "Akuoumaru",
+  "atk": 32,
+  "star": 4,
+  "type": "claymore",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/c/c5/Weapon_Akuoumaru.png/revision/latest/scale-to-width-down/60?cb=20211013044027"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964344"
+  },
+  "weapon": "Apprentice’s Notes",
+  "atk": 13,
+  "star": 1,
+  "type": "catalyst",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/c/cf/Weapon_Apprentice%27s_Notes.png/revision/latest/scale-to-width-down/60?cb=20201119233859"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964345"
+  },
+  "weapon": "Pocket Grimoire",
+  "atk": 23,
+  "star": 2,
+  "type": "catalyst",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/1/16/Weapon_Pocket_Grimoire.png/revision/latest/scale-to-width-down/60?cb=20201119204545"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964346"
+  },
+  "weapon": "Magic Guide",
+  "atk": 28,
+  "star": 3,
+  "type": "catalyst",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/3/39/Weapon_Magic_Guide.png/revision/latest/scale-to-width-down/60?cb=20201119232047"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964347"
+  },
+  "weapon": "Thrilling Tales Of Dragon Slayers",
+  "atk": 29,
+  "star": 3,
+  "type": "catalyst",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/1/19/Weapon_Thrilling_Tales_of_Dragon_Slayers.png/revision/latest/scale-to-width-down/60?cb=20201119201736"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964348"
+  },
+  "weapon": "Otherworldly Story",
+  "atk": 29,
+  "star": 3,
+  "type": "catalyst",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/1/11/Weapon_Otherworldly_Story.png/revision/latest/scale-to-width-down/60?cb=20201116034636"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964349"
+  },
+  "weapon": "Twin Nephrite",
+  "atk": 30,
+  "star": 3,
+  "type": "catalyst",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/e/e3/Weapon_Twin_Nephrite.png/revision/latest/scale-to-width-down/60?cb=20201119201412"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f94996434a"
+  },
+  "weapon": "Emerald Orb",
+  "atk": 30,
+  "star": 3,
+  "type": "catalyst",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/7/7c/Weapon_Emerald_Orb.png/revision/latest/scale-to-width-down/60?cb=20201120003056"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f94996434b"
+  },
+  "weapon": "Dodoco Tales",
+  "atk": 31,
+  "star": 4,
+  "type": "catalyst",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/5/51/Weapon_Dodoco_Tales.png/revision/latest/scale-to-width-down/60?cb=20210613085809"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f94996434c"
+  },
+  "weapon": "Eye Of Perception",
+  "atk": 31,
+  "star": 4,
+  "type": "catalyst",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/6/6c/Weapon_Eye_of_Perception.png/revision/latest/scale-to-width-down/60?cb=20201116033703"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f94996434d"
+  },
+  "weapon": "Sacrificial Fragments",
+  "atk": 31,
+  "star": 4,
+  "type": "catalyst",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/6/6c/Weapon_Sacrificial_Fragments.png/revision/latest/scale-to-width-down/60?cb=20220316013323"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f94996434e"
+  },
+  "weapon": "Prototype Amber",
+  "atk": 32,
+  "star": 4,
+  "type": "catalyst",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/2/2a/Weapon_Prototype_Amber.png/revision/latest/scale-to-width-down/60?cb=20201116034808"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f94996434f"
+  },
+  "weapon": "Solar Pearl",
+  "atk": 32,
+  "star": 4,
+  "type": "catalyst",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/f/fc/Weapon_Solar_Pearl.png/revision/latest/scale-to-width-down/60?cb=20201116035322"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964350"
+  },
+  "weapon": "The Widsith",
+  "atk": 32,
+  "star": 4,
+  "type": "catalyst",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/f/f0/Weapon_The_Widsith.png/revision/latest/scale-to-width-down/60?cb=20201119201814"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964351"
+  },
+  "weapon": "Frostbearer",
+  "atk": 32,
+  "star": 4,
+  "type": "catalyst",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/1/1c/Weapon_Frostbearer.png/revision/latest/scale-to-width-down/60?cb=20210209065948"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964352"
+  },
+  "weapon": "Hakushin Ring",
+  "atk": 34,
+  "star": 4,
+  "type": "catalyst",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/e/ee/Weapon_Hakushin_Ring.png/revision/latest/scale-to-width-down/60?cb=20210723074418"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964353"
+  },
+  "weapon": "Mappa Mare",
+  "atk": 34,
+  "star": 4,
+  "type": "catalyst",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/4/4d/Weapon_Mappa_Mare.png/revision/latest/scale-to-width-down/60?cb=20201116034208"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964354"
+  },
+  "weapon": "Royal Grimoire",
+  "atk": 34,
+  "star": 4,
+  "type": "catalyst",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/9/99/Weapon_Royal_Grimoire.png/revision/latest/scale-to-width-down/60?cb=20201120000114"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964355"
+  },
+  "weapon": "Wine And Song",
+  "atk": 34,
+  "star": 4,
+  "type": "catalyst",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/c/c6/Weapon_Wine_and_Song.png/revision/latest/scale-to-width-down/60?cb=20210317183126"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964356"
+  },
+  "weapon": "Memory Of Dust",
+  "atk": 36,
+  "star": 5,
+  "type": "catalyst",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/c/ca/Weapon_Memory_of_Dust.png/revision/latest/scale-to-width-down/60?cb=20201119232148"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964357"
+  },
+  "weapon": "Everlasting Moonglow",
+  "atk": 36,
+  "star": 5,
+  "type": "catalyst",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/e/e1/Weapon_Everlasting_Moonglow.png/revision/latest/scale-to-width-down/60?cb=20210921104126"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964358"
+  },
+  "weapon": "Lost Prayer To The Sacred Winds",
+  "atk": 36,
+  "star": 5,
+  "type": "catalyst",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/9/98/Weapon_Lost_Prayer_to_the_Sacred_Winds.png/revision/latest/scale-to-width-down/60?cb=20201116034132"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964359"
+  },
+  "weapon": "Skyward Atlas",
+  "atk": 38,
+  "star": 5,
+  "type": "catalyst",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/3/33/Weapon_Skyward_Atlas.png/revision/latest/scale-to-width-down/60?cb=20201116035225"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f94996435a"
+  },
+  "weapon": "A Thousand Floating Dreams",
+  "atk": 34,
+  "star": 5,
+  "type": "catalyst",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/4/4c/Weapon_A_Thousand_Floating_Dreams.png/revision/latest/scale-to-width-down/60?cb=20221102030910"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f94996435b"
+  },
+  "weapon": "Jadefall’s Splendor",
+  "atk": 36,
+  "star": 5,
+  "type": "catalyst",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/7/7a/Weapon_Jadefall%27s_Splendor.png/revision/latest/scale-to-width-down/60?cb=20230506001509"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f94996435c"
+  },
+  "weapon": "Kagura’s Verity",
+  "atk": 36,
+  "star": 5,
+  "type": "catalyst",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/b/b7/Weapon_Kagura%27s_Verity.png/revision/latest/scale-to-width-down/60?cb=20220216070811"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f94996435d"
+  },
+  "weapon": "Tulaytullah’s Remembrance",
+  "atk": 38,
+  "star": 5,
+  "type": "catalyst",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/f/fc/Weapon_Tulaytullah%27s_Remembrance.png/revision/latest/scale-to-width-down/60?cb=20221207111309"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f94996435e"
+  },
+  "weapon": "Blackcliff Agate",
+  "atk": 32,
+  "star": 4,
+  "type": "catalyst",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/a/a6/Weapon_Blackcliff_Agate.png/revision/latest/scale-to-width-down/60?cb=20201119233950"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f94996435f"
+  },
+  "weapon": "Favonius Codex",
+  "atk": 32,
+  "star": 4,
+  "type": "catalyst",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/3/36/Weapon_Favonius_Codex.png/revision/latest/scale-to-width-down/60?cb=20201116033719"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964360"
+  },
+  "weapon": "Fruit Of Fulfillment",
+  "atk": 32,
+  "star": 4,
+  "type": "catalyst",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/9/98/Weapon_Fruit_of_Fulfillment.png/revision/latest/scale-to-width-down/60?cb=20220824051455"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964361"
+  },
+  "weapon": "Oathsworn Eye",
+  "atk": 34,
+  "star": 4,
+  "type": "catalyst",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/a/af/Weapon_Oathsworn_Eye.png/revision/latest/scale-to-width-down/60?cb=20220217053540"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964362"
+  },
+  "weapon": "Wandering Evenstar",
+  "atk": 32,
+  "star": 4,
+  "type": "catalyst",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/4/44/Weapon_Wandering_Evenstar.png/revision/latest/scale-to-width-down/60?cb=20221014114058"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964363"
+  },
+  "weapon": "Beginner’s Protector",
+  "atk": 13,
+  "star": 1,
+  "type": "polearm",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/f/fc/Weapon_Beginner%27s_Protector.png/revision/latest/scale-to-width-down/60?cb=20201116033115"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964364"
+  },
+  "weapon": "Iron Point",
+  "atk": 23,
+  "star": 2,
+  "type": "polearm",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/2/25/Weapon_Iron_Point.png/revision/latest/scale-to-width-down/60?cb=20201116034039"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964365"
+  },
+  "weapon": "Black Tassel",
+  "atk": 28,
+  "star": 3,
+  "type": "polearm",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/4/43/Weapon_Black_Tassel.png/revision/latest/scale-to-width-down/60?cb=20201116033134"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964366"
+  },
+  "weapon": "White Tassel",
+  "atk": 29,
+  "star": 3,
+  "type": "polearm",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/1/1f/Weapon_White_Tassel.png/revision/latest/scale-to-width-down/60?cb=20201116035549"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964367"
+  },
+  "weapon": "Halberd",
+  "atk": 30,
+  "star": 3,
+  "type": "polearm",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/4/41/Weapon_Halberd.png/revision/latest/scale-to-width-down/60?cb=20201116033956"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964368"
+  },
+  "weapon": "Deathmatch",
+  "atk": 31,
+  "star": 4,
+  "type": "polearm",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/6/69/Weapon_Deathmatch.png/revision/latest/scale-to-width-down/60?cb=20201116154647"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964369"
+  },
+  "weapon": "Dragon’s Bane",
+  "atk": 31,
+  "star": 4,
+  "type": "polearm",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/2/24/Weapon_Dragon%27s_Bane.png/revision/latest/scale-to-width-down/60?cb=20201116033629"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f94996436a"
+  },
+  "weapon": "Dragonspine Spear",
+  "atk": 31,
+  "star": 4,
+  "type": "polearm",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/1/1a/Weapon_Dragonspine_Spear.png/revision/latest/scale-to-width-down/60?cb=20201223042936"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f94996436b"
+  },
+  "weapon": "Blackcliff Pole",
+  "atk": 32,
+  "star": 4,
+  "type": "polearm",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/d/d5/Weapon_Blackcliff_Pole.png/revision/latest/scale-to-width-down/60?cb=20201116153435"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f94996436c"
+  },
+  "weapon": "\"The Catch\"",
+  "atk": 32,
+  "star": 4,
+  "type": "polearm",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/f/f5/Weapon_The_Catch.png/revision/latest/scale-to-width-down/60?cb=20210901044833"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f94996436d"
+  },
+  "weapon": "Prototype Starglitter",
+  "atk": 32,
+  "star": 4,
+  "type": "polearm",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/7/7e/Weapon_Prototype_Starglitter.png/revision/latest/scale-to-width-down/60?cb=20201116034758"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f94996436e"
+  },
+  "weapon": "Royal Spear",
+  "atk": 34,
+  "star": 4,
+  "type": "polearm",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/f/fd/Weapon_Royal_Spear.png/revision/latest/scale-to-width-down/60?cb=20201202041704"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f94996436f"
+  },
+  "weapon": "Crescent Pike",
+  "atk": 34,
+  "star": 4,
+  "type": "polearm",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/4/4c/Weapon_Crescent_Pike.png/revision/latest/scale-to-width-down/60?cb=20201116033544"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964370"
+  },
+  "weapon": "Favonius Lance",
+  "atk": 34,
+  "star": 4,
+  "type": "polearm",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/5/57/Weapon_Favonius_Lance.png/revision/latest/scale-to-width-down/60?cb=20201116154512"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964371"
+  },
+  "weapon": "Kitain Cross Spear",
+  "atk": 34,
+  "star": 4,
+  "type": "polearm",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/1/13/Weapon_Kitain_Cross_Spear.png/revision/latest/scale-to-width-down/60?cb=20210723074313"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964372"
+  },
+  "weapon": "Lithic Spear",
+  "atk": 34,
+  "star": 4,
+  "type": "polearm",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/2/2a/Weapon_Lithic_Spear.png/revision/latest/scale-to-width-down/60?cb=20210225200953"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964373"
+  },
+  "weapon": "Wavebreaker’s Fin",
+  "atk": 35,
+  "star": 4,
+  "type": "polearm",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/6/66/Weapon_Wavebreaker%27s_Fin.png/revision/latest/scale-to-width-down/60?cb=20211112091108"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964374"
+  },
+  "weapon": "Vortex Vanquiser",
+  "atk": 36,
+  "star": 5,
+  "type": "polearm",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/d/d6/Weapon_Vortex_Vanquisher.png/revision/latest/scale-to-width-down/60?cb=20201129060822"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964375"
+  },
+  "weapon": "Staff Of Homa",
+  "atk": 36,
+  "star": 5,
+  "type": "polearm",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/1/17/Weapon_Staff_of_Homa.png/revision/latest/scale-to-width-down/60?cb=20210225200935"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964376"
+  },
+  "weapon": "Engulfing Lightning",
+  "atk": 36,
+  "star": 5,
+  "type": "polearm",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/2/21/Weapon_Engulfing_Lightning.png/revision/latest/scale-to-width-down/60?cb=20210901044846"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964377"
+  },
+  "weapon": "Calamity Queller",
+  "atk": 39,
+  "star": 5,
+  "type": "polearm",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/8/8b/Weapon_Calamity_Queller.png/revision/latest/scale-to-width-down/60?cb=20220105045145"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964378"
+  },
+  "weapon": "Primordial Jade Winged-Spear",
+  "atk": 38,
+  "star": 5,
+  "type": "polearm",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/8/80/Weapon_Primordial_Jade_Winged-Spear.png/revision/latest/scale-to-width-down/60?cb=20201116152024"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f949964379"
+  },
+  "weapon": "Skyward Spine",
+  "atk": 38,
+  "star": 5,
+  "type": "polearm",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/6/69/Weapon_Skyward_Spine.png/revision/latest/scale-to-width-down/60?cb=20201116035301"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f94996437a"
+  },
+  "weapon": "Staff Of The Scarlet Sands",
+  "atk": 34,
+  "star": 5,
+  "type": "polearm",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/4/44/Weapon_Staff_of_the_Scarlet_Sands.png/revision/latest/scale-to-width-down/60?cb=20220928035520"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f94996437b"
+  },
+  "weapon": "Missive Windspear",
+  "atk": 32,
+  "star": 4,
+  "type": "polearm",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/9/9b/Weapon_Missive_Windspear.png/revision/latest/scale-to-width-down/60?cb=20220929104022"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f94996437c"
+  },
+  "weapon": "Moonpiercer",
+  "atk": 34,
+  "star": 4,
+  "type": "polearm",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/a/a4/Weapon_Moonpiercer.png/revision/latest/scale-to-width-down/60?cb=20220824051538"
+},
+{
+  "_id": {
+    "$oid": "64c068646e89f0f94996437d"
+  },
+  "weapon": "Vortex Vanquisher",
+  "atk": 36,
+  "star": 5,
+  "type": "polearm",
+  "image": "https://static.wikia.nocookie.net/gensin-impact/images/d/d6/Weapon_Vortex_Vanquisher.png/revision/latest/scale-to-width-down/60?cb=20201129060822"
+}]

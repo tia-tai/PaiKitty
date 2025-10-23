@@ -1,0 +1,98 @@
+[{
+  "_id": {
+    "$oid": "64d2372dfdcba9dc1019e9c8"
+  },
+  "boss": "Oceanid",
+  "ele": "hydro",
+  "hp": 118,
+  "atk": 110,
+  "def": 98,
+  "spe": 126,
+  "ability": "Supercharge",
+  "image": "https://cdn.discordapp.com/attachments/1123068558457458781/1138267147064324147/mhEyzqx2hLJNGRAi52SiaDEnltUkdCsf7v8XgPd0THoTK3AAAAAASUVORK5CYII.png",
+  "drop": "Wanderer’s Troupe"
+},
+{
+  "_id": {
+    "$oid": "64d237cefdcba9dc1019e9c9"
+  },
+  "boss": "La Signora",
+  "ele": "pyro",
+  "hp": 127,
+  "atk": 106,
+  "def": 112,
+  "spe": 102,
+  "ability": "Firework",
+  "image": "https://cdn.discordapp.com/attachments/1123068558457458781/1138268509827244182/8nmn3TQfEAAAAASUVORK5CYII.png",
+  "drop": "Crimson Witch Of Flames"
+},
+{
+  "_id": {
+    "$oid": "64d2383bfdcba9dc1019e9ca"
+  },
+  "boss": "Maguu Kenki",
+  "ele": "anemo",
+  "hp": 125,
+  "atk": 126,
+  "def": 116,
+  "spe": 140,
+  "ability": "Afterburner",
+  "image": "https://cdn.discordapp.com/attachments/1123068558457458781/1138269731208577124/z1WnS7v8P8DMZHFVsr0TqwAAAAASUVORK5CYII.png",
+  "drop": "Gladiator’s Finale"
+},
+{
+  "_id": {
+    "$oid": "64d238b8fdcba9dc1019e9cb"
+  },
+  "boss": "Andrius",
+  "ele": "cryo",
+  "hp": 120,
+  "atk": 112,
+  "def": 106,
+  "spe": 142,
+  "ability": "Frostbite",
+  "image": "https://cdn.discordapp.com/attachments/1123068558457458781/1138270740785934397/P6tDTgXMI4wVETY3t52XSFKLk6YaUY84z3LJC2t2jyyym8YC6ojPiTXAfmoDvcvdiijuCXeag77f8FgM4qKXr4YuwAAAAASUVORK5CYII.png",
+  "drop": "Blizzard Strayer"
+},
+{
+  "_id": {
+    "$oid": "64d23928fdcba9dc1019e9cc"
+  },
+  "boss": "Azhdaha",
+  "ele": "geo",
+  "hp": 146,
+  "atk": 123,
+  "def": 138,
+  "spe": 86,
+  "ability": "Nuke",
+  "image": "https://cdn.discordapp.com/attachments/1123068558457458781/1138272450480722021/S6M6HNfb8bAAAAAASUVORK5CYII.png",
+  "drop": "Tenacity Of The Millelith"
+},
+{
+  "_id": {
+    "$oid": "64d2399cfdcba9dc1019e9cd"
+  },
+  "boss": "Mikoto",
+  "ele": "electro",
+  "hp": 138,
+  "atk": 139,
+  "def": 130,
+  "spe": 131,
+  "ability": "Supercharge",
+  "image": "https://cdn.discordapp.com/attachments/1123068558457458781/1138275423256592444/380Esa69Ewh4gAAAABJRU5ErkJggg.png",
+  "drop": "Thundering Fury"
+},
+{
+  "_id": {
+    "$oid": "64d23a02fdcba9dc1019e9ce"
+  },
+  "boss": "Jadeplume Terrorshroom",
+  "ele": "dendro",
+  "hp": 119,
+  "atk": 117,
+  "def": 132,
+  "spe": 108,
+  "ability": "Firework",
+  "image": "https://cdn.discordapp.com/attachments/1123068558457458781/1138276267326722151/weX3M1PwcjbSwAAAABJRU5ErkJggg.png",
+  "drop": "Deepwood Memories"
+}]

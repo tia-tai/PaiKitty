@@ -1,0 +1,640 @@
+[{
+  "_id": {
+    "$oid": "64c1c12c53ee3798cd5c76a3"
+  },
+  "character": "Amber",
+  "origin": "Genshin Impact",
+  "hp": 62,
+  "atk": 91,
+  "def": 88,
+  "spe": 70,
+  "star": 4,
+  "element": "pyro",
+  "ability": "Ignition",
+  "type": "bow",
+  "image": "https://cdn.discordapp.com/attachments/925823271113474159/1127698868927205486/w8oMrD4TTRKhwAAAABJRU5ErkJggg.png"
+},
+{
+  "_id": {
+    "$oid": "64c1c12c53ee3798cd5c76a4"
+  },
+  "character": "Kaeya",
+  "origin": "Genshin Impact",
+  "hp": 84,
+  "atk": 98,
+  "def": 105,
+  "spe": 75,
+  "star": 4,
+  "element": "cryo",
+  "ability": "Frostbite",
+  "type": "sword",
+  "image": "https://cdn.discordapp.com/attachments/925823271113474159/1127619248462778388/AQz8Q1KOpMEAAAAAElFTkSuQmCC.png"
+},
+{
+  "_id": {
+    "$oid": "64c1c12c53ee3798cd5c76a5"
+  },
+  "character": "Raiden Shogun",
+  "origin": "Genshin Impact",
+  "hp": 100,
+  "atk": 115,
+  "def": 106,
+  "spe": 108,
+  "star": 5,
+  "element": "electro",
+  "ability": "Supercharge",
+  "type": "polearm",
+  "image": "https://cdn.discordapp.com/attachments/925823271113474159/1127811790760316998/pBT8RQXIAAAAAABJRU5ErkJggg.png"
+},
+{
+  "_id": {
+    "$oid": "64c1c12c53ee3798cd5c76a6"
+  },
+  "character": "Venti",
+  "origin": "Genshin Impact",
+  "hp": 83,
+  "atk": 96,
+  "def": 93,
+  "spe": 114,
+  "star": 5,
+  "element": "anemo",
+  "ability": "Eclipse",
+  "type": "bow",
+  "image": "https://cdn.discordapp.com/attachments/925823271113474159/1127800499752681502/LOPoCqQCiBAAAAAElFTkSuQmCC.png"
+},
+{
+  "_id": {
+    "$oid": "64c1c12c53ee3798cd5c76a7"
+  },
+  "character": "Zhongli",
+  "origin": "Genshin Impact",
+  "hp": 115,
+  "atk": 89,
+  "def": 100,
+  "spe": 106,
+  "star": 5,
+  "element": "geo",
+  "ability": "Nuke",
+  "type": "polearm",
+  "image": "https://cdn.discordapp.com/attachments/925823271113474159/1127715099403104347/uB4nWW7oCA4AAAAASUVORK5CYII.png"
+},
+{
+  "_id": {
+    "$oid": "64c1c12c53ee3798cd5c76a8"
+  },
+  "character": "Hu Tao",
+  "origin": "Genshin Impact",
+  "hp": 117,
+  "atk": 113,
+  "def": 120,
+  "spe": 109,
+  "star": 5,
+  "element": "pyro",
+  "ability": "Afterburner",
+  "type": "polearm",
+  "image": "https://cdn.discordapp.com/attachments/925823271113474159/1128781910798250146/8AVSGzzdOgnGQAAAAASUVORK5CYII.png"
+},
+{
+  "_id": {
+    "$oid": "64c1c12c53ee3798cd5c76a9"
+  },
+  "character": "Xiao",
+  "origin": "Genshin Impact",
+  "hp": 98,
+  "atk": 115,
+  "def": 110,
+  "spe": 114,
+  "star": 5,
+  "element": "anemo",
+  "ability": "Afterburner",
+  "type": "polearm",
+  "image": "https://cdn.discordapp.com/attachments/925823271113474159/1127806975917441094/6roBbKmwtWwAAAABJRU5ErkJggg.png"
+},
+{
+  "_id": {
+    "$oid": "64c1c12c53ee3798cd5c76aa"
+  },
+  "character": "Eula",
+  "origin": "Genshin Impact",
+  "hp": 100,
+  "atk": 105,
+  "def": 98,
+  "spe": 84,
+  "star": 5,
+  "element": "cryo",
+  "ability": "Endeavor",
+  "type": "claymore",
+  "image": "https://cdn.discordapp.com/attachments/925823271113474159/1128785240270319687/HX2zzmcLgdJ63AAAAAElFTkSuQmCC.png"
+},
+{
+  "_id": {
+    "$oid": "64c1c12c53ee3798cd5c76ab"
+  },
+  "character": "Ganyu",
+  "origin": "Genshin Impact",
+  "hp": 85,
+  "atk": 111,
+  "def": 83,
+  "spe": 107,
+  "star": 5,
+  "element": "cryo",
+  "ability": "Frostbite",
+  "type": "bow",
+  "image": "https://cdn.discordapp.com/attachments/925823271113474159/1128785967642329110/VEwvf8X4PZcwK0zpcAAAAASUVORK5CYII.png"
+},
+{
+  "_id": {
+    "$oid": "64c1c12c53ee3798cd5c76ac"
+  },
+  "character": "Albedo",
+  "origin": "Genshin Impact",
+  "hp": 99,
+  "atk": 90,
+  "def": 114,
+  "spe": 94,
+  "star": 5,
+  "element": "geo",
+  "ability": "Supercharge",
+  "type": "sword",
+  "image": "https://cdn.discordapp.com/attachments/925823271113474159/1128778615153229847/AK9myjDN4m0gAAAAAElFTkSuQmCC.png"
+},
+{
+  "_id": {
+    "$oid": "64c1c12c53ee3798cd5c76ad"
+  },
+  "character": "Aether",
+  "origin": "Genshin Impact",
+  "hp": 86,
+  "atk": 81,
+  "def": 95,
+  "spe": 93,
+  "star": 5,
+  "element": "anemo",
+  "ability": "Purification",
+  "type": "sword",
+  "image": "https://cdn.discordapp.com/attachments/925823271113474159/1127805772189929552/P8DFxCnd2mjGZkAAAAASUVORK5CYII.png"
+},
+{
+  "_id": {
+    "$oid": "64c1c12c53ee3798cd5c76ae"
+  },
+  "character": "Ayaka",
+  "origin": "Genshin Impact",
+  "hp": 100,
+  "atk": 115,
+  "def": 106,
+  "spe": 116,
+  "star": 5,
+  "element": "cryo",
+  "ability": "Supercharge",
+  "type": "sword",
+  "image": "https://cdn.discordapp.com/attachments/925823271113474159/1128784452357722182/AbZVQPzwsKVAAAAAElFTkSuQmCC.png"
+},
+{
+  "_id": {
+    "$oid": "64c1c12c53ee3798cd5c76af"
+  },
+  "character": "Klee",
+  "origin": "Genshin Impact",
+  "hp": 84,
+  "atk": 102,
+  "def": 82,
+  "spe": 81,
+  "star": 5,
+  "element": "pyro",
+  "ability": "Supercharge",
+  "type": "catalyst",
+  "image": "https://cdn.discordapp.com/attachments/925823271113474159/1127640859463143614/D8QrEYNxpRqcRkgUh5SogV4S6kFEKuncFwIaZ1n7KBQT7gjMhFZC9mmhC74hv3nwSWWypo0kf8Ph440mq1K2EAAAAAASUVORK5CYII.png"
+},
+{
+  "_id": {
+    "$oid": "64c1c12c53ee3798cd5c76b0"
+  },
+  "character": "Kokomi",
+  "origin": "Genshin Impact",
+  "hp": 105,
+  "atk": 83,
+  "def": 93,
+  "spe": 85,
+  "star": 5,
+  "element": "hydro",
+  "ability": "Rejuvenation",
+  "type": "catalyst",
+  "image": "https://cdn.discordapp.com/attachments/925823271113474159/1127788126836899921/Fk32r079P8CP7lGo3XncmMAAAAASUVORK5CYII.png"
+},
+{
+  "_id": {
+    "$oid": "64c1c12c53ee3798cd5c76b1"
+  },
+  "character": "Yoimiya",
+  "origin": "Genshin Impact",
+  "hp": 85,
+  "atk": 122,
+  "def": 79,
+  "spe": 107,
+  "star": 5,
+  "element": "pyro",
+  "ability": "Firework",
+  "type": "bow",
+  "image": "https://cdn.discordapp.com/attachments/925823271113474159/1128780751039631440/RkKF62w0Kr0AAAAASUVORK5CYII.png"
+},
+{
+  "_id": {
+    "$oid": "64c1c12c53ee3798cd5c76b2"
+  },
+  "character": "Kazuha",
+  "origin": "Genshin Impact",
+  "hp": 104,
+  "atk": 98,
+  "def": 114,
+  "spe": 97,
+  "star": 5,
+  "element": "anemo",
+  "ability": "Endeavor",
+  "type": "sword",
+  "image": "https://cdn.discordapp.com/attachments/925823271113474159/1127797786432241695/excb8zd45HOnAGggAAAABJRU5ErkJggg.png"
+},
+{
+  "_id": {
+    "$oid": "64c1c12c53ee3798cd5c76b3"
+  },
+  "character": "Qiqi",
+  "origin": "Genshin Impact",
+  "hp": 98,
+  "atk": 92,
+  "def": 118,
+  "spe": 81,
+  "star": 5,
+  "element": "cryo",
+  "ability": "Rejuvenation",
+  "type": "sword",
+  "image": "https://cdn.discordapp.com/attachments/925823271113474159/1127559949124382720/A9xk4rbXqqg9AAAAAElFTkSuQmCC.png"
+},
+{
+  "_id": {
+    "$oid": "64c1c12c53ee3798cd5c76b4"
+  },
+  "character": "Keqing",
+  "origin": "Genshin Impact",
+  "hp": 101,
+  "atk": 103,
+  "def": 106,
+  "spe": 118,
+  "star": 5,
+  "element": "electro",
+  "ability": "Endeavor",
+  "type": "sword",
+  "image": "https://cdn.discordapp.com/attachments/925823271113474159/1127810486273048667/8P3BxA7xMsiIAAAAASUVORK5CYII.png"
+},
+{
+  "_id": {
+    "$oid": "64c1c12c53ee3798cd5c76b5"
+  },
+  "character": "Jean",
+  "origin": "Genshin Impact",
+  "hp": 108,
+  "atk": 87,
+  "def": 114,
+  "spe": 93,
+  "star": 5,
+  "element": "anemo",
+  "ability": "Rejuvenation",
+  "type": "sword",
+  "image": "https://cdn.discordapp.com/attachments/925823271113474159/1127792451495665714/6lYPRDT1w8xBDpsAAAAASUVORK5CYII.png"
+},
+{
+  "_id": {
+    "$oid": "64c1c12c53ee3798cd5c76b6"
+  },
+  "character": "Beidou",
+  "origin": "Genshin Impact",
+  "hp": 104,
+  "atk": 99,
+  "def": 95,
+  "spe": 68,
+  "star": 4,
+  "element": "electro",
+  "ability": "Svalinn",
+  "type": "claymore",
+  "image": "https://cdn.discordapp.com/attachments/925823271113474159/1127813316450975845/AU6Dr1neCKK0AAAAAElFTkSuQmCC.png"
+},
+{
+  "_id": {
+    "$oid": "64c1c12c53ee3798cd5c76b7"
+  },
+  "character": "Bennett",
+  "origin": "Genshin Impact",
+  "hp": 99,
+  "atk": 74,
+  "def": 103,
+  "spe": 83,
+  "star": 4,
+  "element": "pyro",
+  "ability": "Ignition",
+  "type": "sword",
+  "image": "https://cdn.discordapp.com/attachments/925823271113474159/1127702240392659047/cAAAAASUVORK5CYII.png"
+},
+{
+  "_id": {
+    "$oid": "64c1c12c53ee3798cd5c76b8"
+  },
+  "character": "Fischl",
+  "origin": "Genshin Impact",
+  "hp": 65,
+  "atk": 101,
+  "def": 83,
+  "spe": 107,
+  "star": 4,
+  "element": "electro",
+  "ability": "Firework",
+  "type": "bow",
+  "image": "https://cdn.discordapp.com/attachments/925823271113474159/1127814267043856384/H2eo0XPaToDCAAAAAElFTkSuQmCC.png"
+},
+{
+  "_id": {
+    "$oid": "64c1c12c53ee3798cd5c76b9"
+  },
+  "character": "Noelle",
+  "origin": "Genshin Impact",
+  "hp": 99,
+  "atk": 73,
+  "def": 105,
+  "spe": 66,
+  "star": 4,
+  "element": "geo",
+  "ability": "Svalinn",
+  "type": "claymore",
+  "image": "https://cdn.discordapp.com/attachments/925823271113474159/1127726321288609812/wYMvAAAAAElFTkSuQmCC.png"
+},
+{
+  "_id": {
+    "$oid": "64c1c12c53ee3798cd5c76ba"
+  },
+  "character": "Ningguang",
+  "origin": "Genshin Impact",
+  "hp": 71,
+  "atk": 95,
+  "def": 82,
+  "spe": 67,
+  "star": 4,
+  "element": "geo",
+  "ability": "Eclipse",
+  "type": "catalyst",
+  "image": "https://cdn.discordapp.com/attachments/925823271113474159/1127773401302437969/wMmmHyUZ6heIwAAAABJRU5ErkJggg.png"
+},
+{
+  "_id": {
+    "$oid": "64c1c12c53ee3798cd5c76bb"
+  },
+  "character": "Rosaria",
+  "origin": "Genshin Impact",
+  "hp": 84,
+  "atk": 104,
+  "def": 94,
+  "spe": 96,
+  "star": 4,
+  "element": "cryo",
+  "ability": "Endeavor",
+  "type": "polearm",
+  "image": "https://cdn.discordapp.com/attachments/925823271113474159/1127566176936009799/iV4RRLFSAAAAABJRU5ErkJggg.png"
+},
+{
+  "_id": {
+    "$oid": "64c1c12c53ee3798cd5c76bc"
+  },
+  "character": "Xiangling",
+  "origin": "Genshin Impact",
+  "hp": 87,
+  "atk": 96,
+  "def": 94,
+  "spe": 81,
+  "star": 4,
+  "element": "pyro",
+  "ability": "Endeavor",
+  "type": "polearm",
+  "image": "https://cdn.discordapp.com/attachments/925823271113474159/1128780150796984400/8fk2pRKhNWWAMAAAAASUVORK5CYII.png"
+},
+{
+  "_id": {
+    "$oid": "64c1c12c53ee3798cd5c76bd"
+  },
+  "character": "Alhaitham",
+  "origin": "Genshin Impact",
+  "hp": 101,
+  "atk": 104,
+  "def": 113,
+  "spe": 119,
+  "star": 5,
+  "element": "dendro",
+  "ability": "Supercharge",
+  "type": "sword",
+  "image": "https://cdn.discordapp.com/attachments/925823271113474159/1127775443639095327/P1321pH91I7NAAAAAElFTkSuQmCC.png"
+},
+{
+  "_id": {
+    "$oid": "64c1c12c53ee3798cd5c76be"
+  },
+  "character": "Collei",
+  "origin": "Genshin Impact",
+  "hp": 62,
+  "atk": 70,
+  "def": 81,
+  "spe": 85,
+  "star": 4,
+  "element": "dendro",
+  "ability": "Endeavor",
+  "type": "bow",
+  "image": "https://cdn.discordapp.com/attachments/925823271113474159/1127781971972603924/RXeyA4LHoggAAAAASUVORK5CYII.png"
+},
+{
+  "_id": {
+    "$oid": "64c1c12c53ee3798cd5c76bf"
+  },
+  "character": "Dehya",
+  "origin": "Genshin Impact",
+  "hp": 120,
+  "atk": 94,
+  "def": 84,
+  "spe": 83,
+  "star": 5,
+  "element": "pyro",
+  "ability": "Nuke",
+  "type": "claymore",
+  "image": "https://cdn.discordapp.com/attachments/925823271113474159/1127635829918019604/EBl2aCJpUAAAAASUVORK5CYII.png"
+},
+{
+  "_id": {
+    "$oid": "64c1c12c53ee3798cd5c76c0"
+  },
+  "character": "Faruzan",
+  "origin": "Genshin Impact",
+  "hp": 61,
+  "atk": 84,
+  "def": 88,
+  "spe": 90,
+  "star": 4,
+  "element": "anemo",
+  "ability": "Endeavor",
+  "type": "bow",
+  "image": "https://cdn.discordapp.com/attachments/925823271113474159/1127803191866699776/AHxq6zbhkMePAAAAAElFTkSuQmCC.png"
+},
+{
+  "_id": {
+    "$oid": "64c1c12c53ee3798cd5c76c1"
+  },
+  "character": "Heizou",
+  "origin": "Genshin Impact",
+  "hp": 68,
+  "atk": 96,
+  "def": 91,
+  "spe": 93,
+  "star": 4,
+  "element": "anemo",
+  "ability": "Supercharge",
+  "type": "catalyst",
+  "image": "https://cdn.discordapp.com/attachments/925823271113474159/1127804549747449948/phsi6BsPCTc37gAtr799f8Hac13NpJQeRMAAAAASUVORK5CYII.png"
+},
+{
+  "_id": {
+    "$oid": "64c1c12c53ee3798cd5c76c2"
+  },
+  "character": "Kirara",
+  "origin": "Genshin Impact",
+  "hp": 97,
+  "atk": 99,
+  "def": 66,
+  "spe": 81,
+  "star": 4,
+  "element": "dendro",
+  "ability": "Firework",
+  "type": "sword",
+  "image": "https://cdn.discordapp.com/attachments/925823271113474159/1127779993083203625/QfIuNLPllgAAAABJRU5ErkJggg.png"
+},
+{
+  "_id": {
+    "$oid": "64c1c12c53ee3798cd5c76c3"
+  },
+  "character": "Kuki Shinobu",
+  "origin": "Genshin Impact",
+  "hp": 98,
+  "atk": 103,
+  "def": 92,
+  "spe": 82,
+  "star": 4,
+  "element": "electro",
+  "ability": "Nuke",
+  "type": "sword",
+  "image": "https://cdn.discordapp.com/attachments/925823271113474159/1127815645891932241/8C7bS8BmhTjCYAAAAASUVORK5CYII.png"
+},
+{
+  "_id": {
+    "$oid": "64c1c12c53ee3798cd5c76c4"
+  },
+  "character": "Nahida",
+  "origin": "Genshin Impact",
+  "hp": 84,
+  "atk": 96,
+  "def": 83,
+  "spe": 81,
+  "star": 5,
+  "element": "dendro",
+  "ability": "Endeavor",
+  "type": "catalyst",
+  "image": "https://cdn.discordapp.com/attachments/925823271113474159/1127776615062044732/XyHN04pMwoSAAAAAElFTkSuQmCC.png"
+},
+{
+  "_id": {
+    "$oid": "64c1c12c53ee3798cd5c76c5"
+  },
+  "character": "Nilou",
+  "origin": "Genshin Impact",
+  "hp": 120,
+  "atk": 82,
+  "def": 100,
+  "spe": 91,
+  "star": 5,
+  "element": "hydro",
+  "ability": "Nuke",
+  "type": "sword",
+  "image": "https://cdn.discordapp.com/attachments/925823271113474159/1127789586052042872/xfPLzBl6F8yygAAAAASUVORK5CYII.png"
+},
+{
+  "_id": {
+    "$oid": "64c1c12c53ee3798cd5c76c6"
+  },
+  "character": "Shenhe",
+  "origin": "Genshin Impact",
+  "hp": 104,
+  "atk": 105,
+  "def": 109,
+  "spe": 110,
+  "star": 5,
+  "element": "cryo",
+  "ability": "Afterburner",
+  "type": "polearm",
+  "image": "https://cdn.discordapp.com/attachments/925823271113474159/1128783620795007016/w5z23T3TFEmqgAAAABJRU5ErkJggg.png"
+},
+{
+  "_id": {
+    "$oid": "64c1c12c53ee3798cd5c76c7"
+  },
+  "character": "Scaramouche",
+  "origin": "Genshin Impact",
+  "hp": 85,
+  "atk": 101,
+  "def": 81,
+  "spe": 96,
+  "star": 5,
+  "element": "anemo",
+  "ability": "Supercharge",
+  "type": "catalyst",
+  "image": "https://cdn.discordapp.com/attachments/925823271113474159/1127799155155275797/z8wBSChByqxCgAAAABJRU5ErkJggg.png"
+},
+{
+  "_id": {
+    "$oid": "64c1c12c53ee3798cd5c76c8"
+  },
+  "character": "Yae Miko",
+  "origin": "Genshin Impact",
+  "hp": 82,
+  "atk": 112,
+  "def": 81,
+  "spe": 91,
+  "star": 5,
+  "element": "electro",
+  "ability": "Firework",
+  "type": "catalyst",
+  "image": "https://cdn.discordapp.com/attachments/925823271113474159/1127812699045236777/DyLlCEL0WAqkAAAAAElFTkSuQmCC.png"
+},
+{
+  "_id": {
+    "$oid": "64c1c12c53ee3798cd5c76c9"
+  },
+  "character": "Yelan",
+  "origin": "Genshin Impact",
+  "hp": 105,
+  "atk": 85,
+  "def": 84,
+  "spe": 114,
+  "star": 5,
+  "element": "hydro",
+  "ability": "Nuke",
+  "type": "bow",
+  "image": "https://cdn.discordapp.com/attachments/925823271113474159/1127790785899794483/wtrJkGdbmvmAAAAABJRU5ErkJggg.png"
+},
+{
+  "_id": {
+    "$oid": "64c1c12c53ee3798cd5c76ca"
+  },
+  "character": "Ayato",
+  "origin": "Genshin Impact",
+  "hp": 102,
+  "atk": 104,
+  "def": 114,
+  "spe": 118,
+  "star": 5,
+  "element": "hydro",
+  "ability": "Endeavor",
+  "type": "sword",
+  "image": "https://cdn.discordapp.com/attachments/925823271113474159/1127784958832934992/wdsTfQgPRM1wAAAABJRU5ErkJggg.png"
+}]

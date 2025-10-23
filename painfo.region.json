@@ -1,0 +1,192 @@
+[{
+  "_id": {
+    "$oid": "64ee7f3b1d02e5865f7ce25a"
+  },
+  "region": 1,
+  "name": "Teyvet (Genshin Impact)",
+  "description": "Oh no! Bro I'm stuck in this world.",
+  "max": 1.3,
+  "image": "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.alittlebithuman.com%2Fwp-content%2Fuploads%2F2021%2F06%2Fgenshin-impact-open-world-screenshot.jpg&f=1&nofb=1&ipt=617adc06134a8032fa28eaa3fcb997a65c12b93b2e4520fcfff3716d3c5abc1d&ipo=images",
+  "floor": {
+    "1.01": {
+      "boss": "Slime",
+      "level": 1,
+      "con": 0,
+      "evo": 1
+    },
+    "1.02": {
+      "boss": "Hilichurl",
+      "level": 2,
+      "con": 0,
+      "evo": 1
+    },
+    "1.03": {
+      "boss": "Specter",
+      "level": 3,
+      "con": 0,
+      "evo": 1
+    },
+    "1.04": {
+      "boss": "Whopperflower",
+      "level": 4,
+      "con": 0,
+      "evo": 1
+    },
+    "1.05": {
+      "boss": "Rifthound",
+      "level": 5,
+      "con": 0,
+      "evo": 1
+    },
+    "1.06": {
+      "boss": "Abyss Mage",
+      "level": 6,
+      "con": 0,
+      "evo": 1
+    },
+    "1.07": {
+      "boss": "Fatui",
+      "level": 7,
+      "con": 0,
+      "evo": 1
+    },
+    "1.08": {
+      "boss": "Geovishap",
+      "level": 8,
+      "con": 0,
+      "evo": 1
+    },
+    "1.09": {
+      "boss": "Kairagi",
+      "level": 9,
+      "con": 0,
+      "evo": 1
+    },
+    "1.1": {
+      "boss": "Abyss Herald",
+      "level": 10,
+      "con": 0,
+      "evo": 1
+    },
+    "1.11": {
+      "boss": "Slime",
+      "level": 11,
+      "con": 1,
+      "evo": 1
+    },
+    "1.12": {
+      "boss": "Hilichurl",
+      "level": 12,
+      "con": 1,
+      "evo": 1
+    },
+    "1.13": {
+      "boss": "Specter",
+      "level": 13,
+      "con": 1,
+      "evo": 1
+    },
+    "1.14": {
+      "boss": "Whopperflower",
+      "level": 14,
+      "con": 1,
+      "evo": 1
+    },
+    "1.15": {
+      "boss": "Rifthound",
+      "level": 15,
+      "con": 1,
+      "evo": 1
+    },
+    "1.16": {
+      "boss": "Abyss Mage",
+      "level": 16,
+      "con": 1,
+      "evo": 1
+    },
+    "1.17": {
+      "boss": "Fatui",
+      "level": 17,
+      "con": 1,
+      "evo": 1
+    },
+    "1.18": {
+      "boss": "Geovishap",
+      "level": 18,
+      "con": 1,
+      "evo": 1
+    },
+    "1.19": {
+      "boss": "Kairagi",
+      "level": 19,
+      "con": 1,
+      "evo": 1
+    },
+    "1.2": {
+      "boss": "Abyss Herald",
+      "level": 20,
+      "con": 1,
+      "evo": 1
+    },
+    "1.21": {
+      "boss": "Slime",
+      "level": 22,
+      "con": 2,
+      "evo": 1
+    },
+    "1.22": {
+      "boss": "Hilichurl",
+      "level": 24,
+      "con": 2,
+      "evo": 1
+    },
+    "1.23": {
+      "boss": "Specter",
+      "level": 26,
+      "con": 2,
+      "evo": 1
+    },
+    "1.24": {
+      "boss": "Whopperflower",
+      "level": 28,
+      "con": 2,
+      "evo": 1
+    },
+    "1.25": {
+      "boss": "Rifthound",
+      "level": 30,
+      "con": 2,
+      "evo": 1
+    },
+    "1.26": {
+      "boss": "Abyss Mage",
+      "level": 32,
+      "con": 2,
+      "evo": 1
+    },
+    "1.27": {
+      "boss": "Fatui",
+      "level": 34,
+      "con": 2,
+      "evo": 1
+    },
+    "1.28": {
+      "boss": "Geovishap",
+      "level": 36,
+      "con": 2,
+      "evo": 1
+    },
+    "1.29": {
+      "boss": "Kairagi",
+      "level": 38,
+      "con": 2,
+      "evo": 1
+    },
+    "1.3": {
+      "boss": "Abyss Herald",
+      "level": 40,
+      "con": 2,
+      "evo": 1
+    }
+  }
+}]

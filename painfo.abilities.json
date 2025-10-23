@@ -1,0 +1,77 @@
+[{
+  "_id": {
+    "$oid": "64e933ec464367b67a94b7a8"
+  },
+  "ability": "Afterburner",
+  "description": "At the start of the battle, increase your ATK by __75%__. Every round, your ATK will decrease by __5%__"
+},
+{
+  "_id": {
+    "$oid": "64e9344a464367b67a94b7a9"
+  },
+  "ability": "Rejuvenation",
+  "description": "Every 3 rounds, you will recover __14%__ of your MAX HP"
+},
+{
+  "_id": {
+    "$oid": "64e9347d464367b67a94b7aa"
+  },
+  "ability": "Svalinn",
+  "description": "At the start of the battle, you will generate a shield with durability equal to __14%__ of your MAX HP. Every 4 rounds, your shield regenerates durability equal to __14%__ of your MAX HP"
+},
+{
+  "_id": {
+    "$oid": "64e934d1464367b67a94b7ab"
+  },
+  "ability": "Purification",
+  "description": "Every 6 rounds, remove all status effects affecting you"
+},
+{
+  "_id": {
+    "$oid": "64e934ee464367b67a94b7ac"
+  },
+  "ability": "Ignition",
+  "description": "Every 3 rounds, you have a __18%__ chance to **Burn** your enemy for 2 rounds. Burn will deal 6% of your enemy's MAX HP every round and halves their ATK"
+},
+{
+  "_id": {
+    "$oid": "64e9353e464367b67a94b7ad"
+  },
+  "ability": "Frostbite",
+  "description": "Every 3 rounds, you have a __18%__ chance to **Freeze** your enemy for 2 rounds. Freeze halves the speed and defense of your enemy"
+},
+{
+  "_id": {
+    "$oid": "64e9356e464367b67a94b7ae"
+  },
+  "ability": "Supercharge",
+  "description": "Every 5 rounds, increase your ATK by __100%__. When the round ends, your attack returns to normal"
+},
+{
+  "_id": {
+    "$oid": "64e93594464367b67a94b7af"
+  },
+  "ability": "Endeavor",
+  "description": "Every 4 rounds, increase your ATK by __20%__, but decrease your HP by __20%__"
+},
+{
+  "_id": {
+    "$oid": "64e935c4464367b67a94b7b0"
+  },
+  "ability": "Nuke",
+  "description": "Every 5 rounds, you deal __40%__ of your MAX HP as damage"
+},
+{
+  "_id": {
+    "$oid": "64e935e0464367b67a94b7b1"
+  },
+  "ability": "Firework",
+  "description": "Every 6 rounds, you set up projectiles, dealing __14%__ of your ATK as damage for the next 4 rounds"
+},
+{
+  "_id": {
+    "$oid": "64e9361d464367b67a94b7b2"
+  },
+  "ability": "Eclipse",
+  "description": "Every 5 rounds, you get to inflict **Blindness** onto your enemy for 2 rounds. Blindness decreases the enemy's accuracy by __28%__"
+}]
